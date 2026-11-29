@@ -12,6 +12,7 @@
 - 新迁移 0011，保留既有用户及历史评测，支持旧项目归档恢复。整库恢复与跨结构回退按当前发布包操作手册执行。
 - 衔接原有订单客服、节点 Prompt 和模型调用观测修改。 [交付范围](V0.15_READY_DELIVERY.md) · [安装与运维手册](TEAM_DEPLOYMENT.md)
 - 真实业务试点、独立标签校准和用户效率继续等待业务资源。
+- `734e224` 的核心 CI 215 项 Python、23 项浏览器及 PostgreSQL 集成通过，固定镜像团队包六项隔离安装与恢复验收通过。 [CI](https://github.com/mml665/AgentEval/actions/runs/46275417405) · [发布包](https://github.com/mml665/AgentEval/actions/runs/46275428585)
 
 ## 0.14 团队优化 PRD 的 P2 交付
 

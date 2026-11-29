@@ -55,7 +55,7 @@
 
 ## 第一次使用
 
-团队部署使用通过验收的固定镜像发布包。包内提供 install、check、start、stop、init-admin、upgrade、backup、restore 命令，默认个人账户。完整步骤见 [团队安装与操作手册](docs/TEAM_DEPLOYMENT.md)。
+团队部署可下载 [0.15 固定镜像发布包](https://github.com/mml665/AgentEval/actions/runs/46275428585/artifacts/15315634409)。包内提供 install、check、start、stop、init-admin、upgrade、backup、restore 命令，默认个人账户。完整步骤见 [团队安装与操作手册](docs/TEAM_DEPLOYMENT.md)。
 
 Windows 源码体验可运行 `scripts/install-local.ps1` 安装依赖与构建前端，再运行 `scripts/start-local.ps1 -TeamLocal -InitializeAdmin`。以后启动去掉 InitializeAdmin。
 

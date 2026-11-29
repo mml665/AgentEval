@@ -24,7 +24,7 @@ jobs:
           COMMIT: ${{ inputs.verified_commit || github.sha }}
         run: |
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
-          git diff --exit-code "$COMMIT" HEAD -- . +            ':(exclude)scripts/package_acceptance.py' ':(exclude).github/workflows/publish-package.yml'
+          git diff --exit-code "$COMMIT" HEAD -- . ':(exclude)scripts/package_acceptance.py' ':(exclude).github/workflows/publish-package.yml'
           result=$(gh run list --workflow ci.yml --commit "$COMMIT" --status success --limit 1 --json databaseId --jq 'length')
           test "$result" = 1
       - uses: docker/setup-buildx-action@v3

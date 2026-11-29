@@ -4,7 +4,7 @@
 
 ## 获取固定包
 
-在仓库 Actions 中找到 **Publish fixed team package**，下载通过验收的 `agenteval-team-提交号` 工件并解压。该工作流只接受同一提交已经通过 Core evaluation checks 的代码，推送 GHCR 镜像后将摘要写入 `image.txt`。同时查看 `team-package-acceptance` 的报告。首次访问受限 GHCR 包时，由部署管理员使用有 read:packages 权限的账户执行 `docker login ghcr.io`，完成后再安装。
+下载 [0.15 已验收发布包](https://github.com/mml665/AgentEval/actions/runs/46275428585/artifacts/15315634409) 并解压。也可在仓库 Actions 中找到 **Publish fixed team package**，选择通过验收的 `agenteval-team-提交号` 工件。该工作流检查当前提交的核心 CI，或核对应用与部署源码和指定已通过 CI 的提交完全一致；验收脚本单独在包验收中执行。镜像摘要写入 `image.txt`，验证报告为 `team-package-acceptance`。首次访问受限 GHCR 包时，由部署管理员使用有 read:packages 权限的账户执行 `docker login ghcr.io`，完成后再安装。
 
 在管理员可写且受访问控制的目录存放发布包、配置和备份。用同一个 `-Directory` 和 `-Instance` 管理同一安装。脚本对已有配置复用密钥和数据库密码。
 
