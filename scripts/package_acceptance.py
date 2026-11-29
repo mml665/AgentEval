@@ -30,10 +30,24 @@ def main():
     ports = [free_port(), free_port()]
     report = {"checks": [], "image": image, "volumes_preserved": True}
 
+    def sanitized(value):
+        secret_values = [os.getenv("AGENTEVAL_BOOTSTRAP_PASSWORD", "")]
+        for directory in directories:
+            file = directory / ".env"
+            if file.is_file():
+                secret_values.extend(line.split("=", 1)[1] for line in file.read_text().splitlines()
+                    if "=" in line and any(part in line.split("=", 1)[0] for part in ("KEY", "PASSWORD", "TOKEN", "SECRET")))
+        secret_values.append(password)
+        for secret in secret_values:
+            if secret:
+                value = value.replace(secret, "[REDACTED]")
+        return value[-6000:]
+
     def command(parts, env=None):
         result = subprocess.run(parts, capture_output=True, text=True, encoding="utf-8", timeout=240, env=env)
         if result.returncode:
-            raise RuntimeError("Package command failed: " + parts[0])
+            operation = parts[parts.index("-Action") + 1] if "-Action" in parts else parts[0]
+            raise RuntimeError("Package command failed: " + operation + "\n" + sanitized(result.stdout + result.stderr))
         return result.stdout
 
     with tempfile.TemporaryDirectory(prefix="ae-package-") as folder:
@@ -108,7 +122,14 @@ def main():
             report["checks"].append("failed_image_upgrade_preserves_current_service")
             report["status"] = "passed"
         except Exception as exc:
-            report.update(status="failed", error_type=type(exc).__name__)
+            report.update(status="failed", error_type=type(exc).__name__, error=sanitized(str(exc)))
+            report["service_diagnostics"] = []
+            for index in range(2):
+                if (directories[index] / ".env").is_file():
+                    try:
+                        report["service_diagnostics"].append(sanitized(compose(index, "logs", "--no-color", "--tail", "60", "api", "db")))
+                    except Exception:
+                        pass
         finally:
             for index in range(2):
                 if (directories[index] / ".env").is_file():
