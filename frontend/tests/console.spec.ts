@@ -1069,3 +1069,66 @@ test('notifications and scoped trends work in light and system themes', async ({
   await expect(page.getByLabel('主题', { exact: true })).toHaveValue('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
+
+test('initial password change and personal offline sample complete through the browser', async ({ page, request }) => {
+  const username = `initial-${Date.now()}`, temporary = 'browser-temporary-password-only', password = 'browser-new-private-password-only';
+  const created = await request.post('/api/v1/team/users', { headers: { Authorization: `Bearer ${token}` },
+    data: { username, display_name: '首次使用成员', password: temporary, require_password_change: true } });
+  expect(created.ok(), await created.text()).toBeTruthy();
+  await page.goto('/');
+  await page.getByRole('button', { name: '使用个人账号登录', exact: true }).click();
+  await page.getByLabel('用户名', { exact: true }).fill(username);
+  await page.getByLabel('密码', { exact: true }).fill(temporary);
+  await page.getByRole('button', { name: '登录团队工作台', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '请修改初始密码' })).toBeVisible();
+  await page.getByLabel('当前密码', { exact: true }).fill(temporary);
+  await page.getByLabel('新密码', { exact: true }).fill(password);
+  await page.getByLabel('确认新密码', { exact: true }).fill(password);
+  await page.getByRole('button', { name: '修改密码并重新登录' }).click();
+  await page.getByRole('button', { name: '使用个人账号登录', exact: true }).click();
+  await page.getByLabel('用户名', { exact: true }).fill(username);
+  await page.getByLabel('密码', { exact: true }).fill(password);
+  await page.getByRole('button', { name: '登录团队工作台', exact: true }).click();
+  await page.getByRole('button', { name: '创建演示项目', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '质量工作台', exact: true })).toBeVisible();
+  await expect(page.locator('.metric-card').filter({ hasText: '评测通过率' }).locator('strong')).toHaveText('50%');
+  const first = await (await page.request.post('/api/v1/onboarding/sample', {
+    headers: { 'X-CSRF-Token': (await (await page.request.get('/api/v1/auth/session')).json()).csrf_token, Origin: new URL(page.url()).origin }
+  })).json();
+  expect(first.status).toBe('completed');
+  const stored = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
+  expect(stored).not.toContain(password);
+  await page.getByRole('navigation').getByRole('link', { name: '个人账户', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '个人账户' })).toBeVisible();
+});
+
+test('scoring templates keep invalid schema text and show the actual grading method', async ({ page, request }) => {
+  const f = await fixture(async (path, data) => {
+    const response = await request.post(`/api/v1/${path}`, { headers: { Authorization: `Bearer ${token}` }, data });
+    expect(response.ok(), await response.text()).toBeTruthy();
+    return response.json();
+  }, '评分模板项目');
+  await page.goto(`/#/start?project_id=${f.project.id}`);
+  await page.getByLabel('访问令牌').fill(token);
+  await page.getByRole('button', { name: '进入工作台' }).click();
+  await page.getByLabel('部署插件', { exact: true }).selectOption('example.order.v1');
+  await page.getByLabel('执行副作用', { exact: true }).selectOption('read_only');
+  await page.getByRole('button', { name: '校验接入并继续' }).click();
+  await page.getByLabel('任务模板', { exact: true }).selectOption('structured');
+  await expect(page.getByLabel('回答评分方式', { exact: true })).toHaveValue('schema');
+  await page.getByText('高级 JSON Schema', { exact: true }).click();
+  await page.getByLabel('结构校验 JSON', { exact: true }).fill('{"type":');
+  await page.getByRole('button', { name: '下一步：准备测试用例' }).click();
+  await page.getByRole('button', { name: '填入订单演示用例', exact: true }).click();
+  await page.getByRole('button', { name: '预检并核对配置' }).click();
+  await expect(page.getByRole('alert')).toContainText('JSON Schema 必须是有效对象');
+  await page.getByRole('button', { name: '上一步', exact: true }).click();
+  await expect(page.getByLabel('结构校验 JSON', { exact: true })).toHaveValue('{"type":');
+  await page.getByText('高级 JSON Schema', { exact: true }).click();
+  await page.getByLabel('结构校验 JSON', { exact: true }).fill('{"type":"object","required":["order_id","status"]}');
+  await page.getByRole('button', { name: '下一步：准备测试用例' }).click();
+  await page.getByRole('button', { name: '预检并核对配置' }).click();
+  await expect(page.getByText(/评分项 answer（json_schema）/)).toBeVisible();
+  await page.getByRole('button', { name: '执行评测并查看分析' }).click();
+  await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
+});

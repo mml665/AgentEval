@@ -295,7 +295,10 @@ def create_app(settings=None):
         if receipt:
             from agenteval.db import OnboardingReceipt
             session.add(OnboardingReceipt(run_id=run.id, **receipt))
-        session.commit()
+        if session.info.get("defer_run_commit"):
+            session.flush()
+        else:
+            session.commit()
         if settings.execution_mode == "local":
             tasks.add_task(runner.execute, run.id, batch.id)
         return {**serialize(run), "grading_batch_id": batch.id}
@@ -467,6 +470,8 @@ def create_app(settings=None):
     install_workflows(router, settings, sessions, database, get, serialize, create_run)
     from agenteval.insights import install as install_insights
     install_insights(router, database, get)
+    from agenteval.readiness import install as install_readiness
+    install_readiness(router, settings, sessions, database, get, serialize, create_run, operation_health)
     app.include_router(router)
     # Hash routes stay in the browser, so API 404s never fall back to index.html.
     # Public static files contain no credentials or business data.

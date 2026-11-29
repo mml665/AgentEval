@@ -66,6 +66,13 @@ def main():
             }).raise_for_status().json()
             assert sum(day["passed"] for day in trend["series"]) > 0
             assert client.get(f"/api/v1/quality/project-overview/{value['project_id']}").json()["open_issues"] == 1
+            sample = post("onboarding/sample", {})
+            sample = post("onboarding/sample", {})
+            assert sample["status"] == "completed"
+            repeated = post("onboarding/sample", {})
+            assert repeated["run_ids"] == sample["run_ids"] and repeated["comparison_id"] == sample["comparison_id"]
+            sample_comparison = client.get("/api/v1/regressions/" + sample["comparison_id"]).raise_for_status().json()
+            assert sample_comparison["report"]["candidate"]["success_rate"] == .5
             for state, decision_id in value["decisions"].items():
                 response = client.get(f"/api/v1/release-decisions/{decision_id}/export")
                 assert response.status_code == 200 and response.json()["status"] == state

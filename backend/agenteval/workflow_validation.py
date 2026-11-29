@@ -79,7 +79,14 @@ def inspect_document(document, specs=(), capabilities=None):
 
 
 def guided_profile(body):
-    preset = {"answer": [{"instance_id": "answer", "id": "exact_match"}], "tools": [{"instance_id": "tools", "id": "tool_call"}],
+    scoring = body.answer_scoring
+    answer = {
+        "exact": {"id": "exact_match", "config": {"actual_path": scoring.actual_path, "expected_path": scoring.expected_path}},
+        "schema": {"id": "json_schema", "config": {"actual_path": scoring.actual_path, "schema": scoring.output_schema}},
+        "rules": {"id": "json_schema", "config": {"actual_path": scoring.actual_path, "schema": {"type": "string", "minLength": scoring.min_length}}},
+        "semantic": {"id": "llm_judge", "config": {"rubric": scoring.rubric, "actual_path": scoring.actual_path, "expected_path": scoring.expected_path}},
+    }[scoring.method]
+    preset = {"answer": [{"instance_id": "answer", **answer}], "tools": [{"instance_id": "tools", "id": "tool_call"}],
         "trajectory": [{"instance_id": "trajectory", "id": "trajectory"}], "retrieval": [{"instance_id": metric, "id": "rag", "config": {"metric": metric, "k": 5}} for metric in ("recall", "mrr", "ndcg")],
         "state": [{"instance_id": "state", "id": "state_assertion"}]}
     return ProfileCreate(project_id=body.project_id or "new", name="向导评分方案", version="1",

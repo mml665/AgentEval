@@ -20,6 +20,23 @@ class AgentFailure(Exception):
 
 
 def validate_agent_config(adapter_type, configuration, settings):
+    if "prompts" in configuration:
+        prompts = configuration["prompts"]
+        if adapter_type != "http" and not (adapter_type == "python" and configuration.get("plugin_id") == "agentops.support.v1"):
+            raise ValueError("This plugin does not consume versioned node prompts")
+        if not isinstance(prompts, dict) or not 1 <= len(prompts) <= 16:
+            raise ValueError("Expected 1 to 16 named node prompts for an Agent")
+        for node, prompt in prompts.items():
+            if (not isinstance(node, str) or not node.strip() or len(node) > 100
+                    or not isinstance(prompt, dict) or set(prompt) != {"version", "text"}
+                    or any(not isinstance(prompt[k], str) or not prompt[k].strip() for k in prompt)
+                    or len(prompt["version"]) > 64 or len(prompt["text"]) > 8000):
+                raise ValueError("Each named prompt requires a version (1–64 characters) and text (1–8000)")
+        if configuration.get("plugin_id") == "agentops.support.v1" and (
+            set(prompts) != {"ResponseWriter"} or prompts["ResponseWriter"]["text"].count("{reply}") != 1
+        ):
+            raise ValueError("Offline support accepts one ResponseWriter template containing {reply} once")
+        configuration = {key: value for key, value in configuration.items() if key != "prompts"}
     if adapter_type in ("python", "langgraph", "component"):
         registry = PLUGINS
         if adapter_type == "langgraph":
@@ -70,6 +87,8 @@ def plugin_environment(settings):
 
 async def invoke(adapter_type, configuration, request, timeout, settings, trace_buffer=None, headers=None):
     validate_agent_config(adapter_type, configuration, settings)
+    if "prompts" in configuration:
+        request = {**request, "prompts": configuration["prompts"]}
     if adapter_type in ("python", "langgraph", "component"):
         process = await asyncio.create_subprocess_exec(
             sys.executable, "-m", "agenteval.plugin_host",

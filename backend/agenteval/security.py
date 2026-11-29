@@ -21,7 +21,7 @@ MUTATING_EVENTS = {"developer_update", "scope_changed", "bulk_confirm", "bulk_ig
 SCOPED_ROUTES = {
     "/quality/scope-options/{project_id}", "/quality/scope-selection/{project_id}",
     "/quality/notifications/{project_id}", "/quality/trends/{project_id}", "/quality/ci-gate",
-    "/workspace-versions/{project_id}",
+    "/workspace-versions/{project_id}", "/onboarding/probe",
     "/onboarding/preview", "/onboarding/reuse-preview", "/onboarding/reuse", "/onboarding/requests/{request_key}", "/onboarding/drafts/{project_id}",
     "/evaluations/{run_id}/reuse-config", "/benchmarks/{benchmark_id}/preview", "/benchmarks/{benchmark_id}/publish", "/benchmark-versions/{version_id}/diff", "/quality/baselines/{project_id}",
     "/protection/policy/{project_id}", "/protection/grants/{project_id}", "/protection/storage/{project_id}", "/protection/evaluations/{run_id}/raw",
@@ -39,7 +39,7 @@ SCOPED_ROUTES = {
     "/quality/policy/{project_id}", "/quality/workbench/{project_id}", "/quality/project-overview/{project_id}",
     "/release-decisions", "/release-decisions/{decision_id}", "/release-decisions/{decision_id}/export", "/team/members", "/team/credentials",
 }
-SELF_ROUTES = {"/auth/sessions", "/auth/sessions/{session_id}/revoke"}
+SELF_ROUTES = {"/auth/sessions", "/auth/sessions/{session_id}/revoke", "/auth/password", "/onboarding/sample"}
 
 
 @event.listens_for(Session, "before_flush")
@@ -120,10 +120,12 @@ class Principal:
     roles: dict
     session_id: str | None = None
     csrf_token: str = ""
+    must_change_password: bool = False
 
     def actor(self): return {"kind": self.kind, "id": self.id, "display_name": self.display_name}
     def view(self): return {**self.actor(), "is_admin": self.admin, "project_roles": self.roles,
-        "session_id": self.session_id, "csrf_token": self.csrf_token, "legacy": self.kind == "legacy_team"}
+        "session_id": self.session_id, "csrf_token": self.csrf_token, "legacy": self.kind == "legacy_team",
+        "must_change_password": self.must_change_password}
 
 
 class Security:
@@ -160,7 +162,7 @@ class Security:
             if not user or not user.active: raise HTTPException(401, detail={"code": "SESSION_REVOKED"})
             roles = {r.project_id: r.role for r in session.scalars(select(ProjectMembership).where(ProjectMembership.user_id == user.id))}
             value.last_seen = now; session.commit()
-            return Principal("user", user.id, user.display_name, user.is_admin, roles, value.id, value.csrf_token)
+            return Principal("user", user.id, user.display_name, user.is_admin, roles, value.id, value.csrf_token, user.must_change_password)
 
     def project_for(self, session, model, key):
         if not isinstance(key, str) or len(key) > 128: raise HTTPException(422, detail={"code": "INVALID_RESOURCE_ID"})
@@ -189,6 +191,8 @@ class Security:
             if not secrets.compare_digest(request.headers.get("x-csrf-token", "").encode(), principal.csrf_token.encode()):
                 raise HTTPException(403, detail={"code": "CSRF_REJECTED"})
         route = request.scope["route"].path.removeprefix("/api/v1")
+        if principal.must_change_password and route not in ("/auth/password", "/auth/sessions", "/auth/sessions/{session_id}/revoke"):
+            raise HTTPException(403, detail={"code": "PASSWORD_CHANGE_REQUIRED"})
         body = await request.json() if write and request.headers.get("content-type", "").startswith("application/json") else {}
         if not isinstance(body, dict): body = {}
         public_metadata = {"/capabilities", "/evaluators", "/environments", "/components", "/onboarding/options", "/openapi.json"}

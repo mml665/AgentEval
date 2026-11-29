@@ -5,6 +5,10 @@ export class APIError extends Error {
 }
 
 const messages: Record<string, string> = {
+  CURRENT_PASSWORD_REJECTED: '当前密码不正确，请重新输入。',
+  PASSWORD_MUST_DIFFER: '新密码需与当前密码不同。',
+  PASSWORD_CHANGE_REQUIRED: '请先修改初始密码，再继续使用。',
+
   CASE_DOCUMENT_INVALID: '用例预检失败，请按下方行号、case_key 和字段位置修复；未发布任何版本。',
   BENCHMARK_IDENTITY_MISMATCH: '只能比较同一 Benchmark 身份下的两个固定版本。',
   BASELINE_REVISION_CONFLICT: '显式基线已被更新，请刷新范围后再保存。',

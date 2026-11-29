@@ -196,8 +196,10 @@ def _evaluate(spec, case, response):
     if spec.id == "exact_match":
         actual = pointer(response, spec.config.get("actual_path", "/output"))
         expected = pointer(case, spec.config.get("expected_path", "/assertions/expected_output"))
-        return result(spec, "scored", float(canonical(actual) == canonical(expected)),
-                      {"actual": actual, "expected": expected})
+        passed = canonical(actual) == canonical(expected)
+        return result(spec, "scored", float(passed),
+                      {"actual": actual, "expected": expected},
+                      "精确匹配通过" if passed else "输出与参考值的精确匹配失败；此评分项仅按固定值比较。")
     if spec.id == "json_schema":
         actual = pointer(response, spec.config.get("actual_path", "/output"))
         errors = [e.message for e in Draft202012Validator(spec.config["schema"]).iter_errors(actual)]

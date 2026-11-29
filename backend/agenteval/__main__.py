@@ -7,7 +7,7 @@ from alembic.config import Config
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m agenteval")
-    parser.add_argument("command", choices=["init-db", "init-admin", "serve", "worker", "dispatch", "archive-project", "verify-archive", "restore-archive"])
+    parser.add_argument("command", choices=["check", "init-db", "init-admin", "serve", "worker", "dispatch", "archive-project", "verify-archive", "restore-archive"])
     parser.add_argument("--project-id")
     parser.add_argument("--archive-file")
     parser.add_argument("--reason", default="")
@@ -17,7 +17,31 @@ def main():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    if args.command == "init-db":
+    if args.command == "check":
+        import json
+        from sqlalchemy import select
+        from agenteval.config import Settings
+        from agenteval.db import ServiceHeartbeat, make_database
+        from agenteval.health import LoopHealth, status
+        from agenteval.readiness import diagnostics
+        settings = Settings()
+        engine, sessions = make_database(settings.database_url)
+        def running_health():
+            local = LoopHealth("api-maintenance")
+            with sessions() as session:
+                heartbeat = session.scalar(select(ServiceHeartbeat).where(ServiceHeartbeat.role == "api-maintenance")
+                    .order_by(ServiceHeartbeat.last_seen.desc()).limit(1))
+                if heartbeat:
+                    local.state, local.last_success = heartbeat.state, heartbeat.last_success
+            return status(sessions, settings, local)
+        try:
+            result = diagnostics(settings, sessions, running_health)
+            print(json.dumps(result, ensure_ascii=False))
+            if not result["ready"]:
+                raise SystemExit(1)
+        finally:
+            engine.dispose()
+    elif args.command == "init-db":
         command.upgrade(Config(str(Path(__file__).resolve().parents[2] / "alembic.ini")), "head")
     elif args.command in ("archive-project", "verify-archive", "restore-archive"):
         import json

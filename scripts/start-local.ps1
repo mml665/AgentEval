@@ -1,8 +1,15 @@
-﻿param([int]$Port = 8000)
+﻿param([int]$Port = 8000, [switch]$TeamLocal, [switch]$InitializeAdmin)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $repoRoot
 try {
+    if ($TeamLocal) {
+        $localConfig = Join-Path $repoRoot '.env.local'
+        if (-not (Test-Path -LiteralPath $localConfig)) { throw '请先执行 scripts/install-local.ps1。' }
+        foreach ($line in [IO.File]::ReadAllLines($localConfig)) {
+            if ($line -match '^(AGENTEVAL_[A-Z0-9_]+)=(.*)$') { [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process') }
+        }
+    }
     $portProbe = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, $Port)
     try { $portProbe.Start() } catch { throw "端口 $Port 已被占用。请使用 -Port 指定其他端口。" } finally { $portProbe.Stop() }
     $pythonPath = Join-Path $repoRoot '.venv/Scripts/python.exe'
@@ -31,6 +38,10 @@ try {
     $env:PYTHONPATH = Join-Path $repoRoot 'backend'
     & $pythonPath -m agenteval init-db
     if ($LASTEXITCODE -ne 0) { throw '数据库迁移失败。' }
+    if ($InitializeAdmin) {
+        & $pythonPath -m agenteval init-admin --username admin
+        if ($LASTEXITCODE -ne 0) { throw '管理员初始化失败，请检查账户是否已存在。' }
+    }
     if ($env:AGENTEVAL_AUTH_MODE -eq 'team') {
         Write-Host "打开 http://127.0.0.1:$Port ，使用已由 init-admin 初始化的个人账户登录。"
     } else {

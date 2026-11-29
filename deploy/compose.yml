@@ -1,0 +1,88 @@
+name: agenteval
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agenteval
+      POSTGRES_USER: agenteval
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Install the release configuration first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "agenteval", "-d", "agenteval"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    image: ${AGENTEVAL_IMAGE:?Use the immutable image supplied with the release}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${AGENTEVAL_API_PORT:-8000}:8000"
+    environment: &runtime
+      AGENTEVAL_AUTH_MODE: team
+      AGENTEVAL_LEGACY_TOKEN_ENABLED: "0"
+      AGENTEVAL_DATABASE_URL: postgresql+psycopg://agenteval:${POSTGRES_PASSWORD}@db:5432/agenteval
+      AGENTEVAL_EXECUTION_MODE: celery
+      AGENTEVAL_BROKER_URL: redis://redis:6379/0
+      AGENTEVAL_SESSION_ORIGINS: ${AGENTEVAL_SESSION_ORIGINS:?Set the exact browser origin}
+      AGENTEVAL_SESSION_COOKIE_SECURE: ${AGENTEVAL_SESSION_COOKIE_SECURE:-1}
+      AGENTEVAL_TRUSTED_PROXY_IPS: ${AGENTEVAL_TRUSTED_PROXY_IPS:-}
+      AGENTEVAL_CREDENTIAL_FINGERPRINT_KEY: ${AGENTEVAL_CREDENTIAL_FINGERPRINT_KEY:?Install the release configuration first}
+      AGENTEVAL_ARCHIVE_SIGNING_KEY: ${AGENTEVAL_ARCHIVE_SIGNING_KEY:?Install the release configuration first}
+      AGENTEVAL_AGENT_SECRET_HTTP_MAIN: ${AGENTEVAL_AGENT_SECRET_HTTP_MAIN:-}
+      AGENTEVAL_HTTP_ALLOWLIST: ${AGENTEVAL_HTTP_ALLOWLIST:-}
+      AGENTEVAL_ENVIRONMENT_ROOT: /app/data/environments
+      AGENTEVAL_JUDGE_ENDPOINT: ${AGENTEVAL_JUDGE_ENDPOINT:-}
+      AGENTEVAL_JUDGE_MODEL: ${AGENTEVAL_JUDGE_MODEL:-}
+      AGENTEVAL_JUDGE_API_KEY: ${AGENTEVAL_JUDGE_API_KEY:-}
+      AGENTEVAL_JUDGE_MAX_CALLS: ${AGENTEVAL_JUDGE_MAX_CALLS:-100}
+      AGENTEVAL_JUDGE_INPUT_MICRO_USD_PER_MILLION: ${AGENTEVAL_JUDGE_INPUT_MICRO_USD_PER_MILLION:--1}
+      AGENTEVAL_JUDGE_OUTPUT_MICRO_USD_PER_MILLION: ${AGENTEVAL_JUDGE_OUTPUT_MICRO_USD_PER_MILLION:--1}
+      AGENTEVAL_JUDGE_MAX_MICRO_USD: ${AGENTEVAL_JUDGE_MAX_MICRO_USD:-0}
+      AGENTEVAL_JUDGE_RESERVE_INPUT_TOKENS: ${AGENTEVAL_JUDGE_RESERVE_INPUT_TOKENS:-65536}
+    volumes:
+      - environment-data:/app/data/environments
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    image: ${AGENTEVAL_IMAGE}
+    restart: unless-stopped
+    environment: *runtime
+    command: ["python", "-m", "agenteval", "worker"]
+    volumes:
+      - environment-data:/app/data/environments
+    depends_on:
+      api:
+        condition: service_healthy
+  dispatcher:
+    image: ${AGENTEVAL_IMAGE}
+    restart: unless-stopped
+    environment: *runtime
+    command: ["python", "-m", "agenteval", "dispatch"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres-data:
+  redis-data:
+  environment-data:

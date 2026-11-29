@@ -1,4 +1,6 @@
 .venv/
+.env.local
+deploy/backup-*/
 .uv-cache/
 __pycache__/
 .pytest_cache/

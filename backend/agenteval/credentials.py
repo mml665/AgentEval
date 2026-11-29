@@ -8,7 +8,7 @@ from fastapi import Depends, HTTPException, Request
 from sqlalchemy import select
 
 from agenteval.db import Agent, AgentVersion, Benchmark, BenchmarkVersion, CredentialVersion, Project, TestCase
-from agenteval.team_contracts import NewCredential, TestHttp
+from agenteval.team_contracts import NewCredential, TestHttp, InlineHttpTest
 
 FORBIDDEN_HEADERS = {"host", "cookie", "set-cookie", "connection", "content-length", "content-type", "transfer-encoding",
     "proxy-authorization", "origin", "traceparent", "tracestate", "baggage"}
@@ -56,14 +56,37 @@ def public(row):
         "header_name": row.header_name, "revoked": row.revoked, "created_at": row.created_at}
 
 
+async def perform_test(version, input_value, case_key, timeout, headers, settings):
+    import asyncio
+    from uuid import uuid4
+    import httpx
+    from agenteval.adapters import AgentFailure
+    from agenteval.tracing import invoke_traced
+    call_id = str(uuid4())
+    capture = {"_http_headers": headers}
+    request = {"run_id": call_id, "trial_id": call_id, "execution_id": call_id, "session_id": call_id,
+        "input": input_value, "case_key": case_key, "trace_enabled": True}
+    try:
+        async with asyncio.timeout(timeout):
+            result = await invoke_traced("http", version.configuration, request, timeout, settings, capture)
+    except AgentFailure as exc:
+        return {"status": "failed", "code": exc.code, "checks": {"address": "verified", "protocol": "not_verified"}, "stored_as_evaluation": False}
+    except (TimeoutError, httpx.TimeoutException):
+        return {"status": "unknown", "code": "HTTP_TEST_TIMEOUT", "remote_outcome": "unknown", "stored_as_evaluation": False}
+    except httpx.RequestError:
+        return {"status": "unknown", "code": "HTTP_CONNECTION_FAILED", "remote_outcome": "unknown", "stored_as_evaluation": False}
+    observations = result.get("observations", {})
+    if not isinstance(observations, dict): observations = {}
+    missing = [c for c in version.capabilities if c not in result.get("observations_complete", []) or not isinstance(observations.get(c), list)]
+    return {"status": "protocol_verified" if not missing else "missing_observations", "missing_channels": missing,
+        "checks": {"address": "verified", "network": "reachable", "authentication": "request_accepted" if capture["_http_headers"] else "not_configured", "protocol": "verified", "observations": "missing" if missing else "declared_channels_present" if version.capabilities else "not_declared"},
+        "result": result, "trace": capture.get("spans", []), "stored_as_evaluation": False,
+        "scope": "Explicit test call in a user-confirmed test environment; not scoring, state verification or release evidence."}
+
+
 def install(router, settings, database, get):
     @router.post("/onboarding/test-call")
     async def test_call(body: TestHttp, session=Depends(database)):
-        import asyncio
-        from uuid import uuid4
-        import httpx
-        from agenteval.adapters import AgentFailure
-        from agenteval.tracing import invoke_traced
         version = get(session, AgentVersion, body.agent_version_id)
         agent = get(session, Agent, version.agent_id)
         benchmark = get(session, BenchmarkVersion, body.benchmark_version_id)
@@ -71,26 +94,22 @@ def install(router, settings, database, get):
         if agent.adapter_type != "http" or case.benchmark_version_id != benchmark.id or get(session, Benchmark, benchmark.benchmark_id).project_id != agent.project_id:
             raise HTTPException(422, detail={"code": "TEST_CALL_SCOPE_MISMATCH"})
         validate_reference(session, settings, agent.project_id, version.configuration)
-        call_id = str(uuid4())
-        capture = {"_http_headers": resolve(session, settings, agent.project_id, version.configuration)}
-        request = {"run_id": call_id, "trial_id": call_id, "execution_id": call_id, "session_id": call_id,
-            "input": case.definition["input"], "case_key": case.case_key, "trace_enabled": True}
+        return await perform_test(version, case.definition["input"], case.case_key, body.timeout_seconds,
+            resolve(session, settings, agent.project_id, version.configuration), settings)
+
+    @router.post("/onboarding/probe")
+    async def inline_test(body: InlineHttpTest, session=Depends(database)):
+        from types import SimpleNamespace
+        from agenteval.adapters import validate_agent_config
+        get(session, Project, body.project_id)
         try:
-            async with asyncio.timeout(body.timeout_seconds):
-                result = await invoke_traced("http", version.configuration, request, body.timeout_seconds, settings, capture)
-        except AgentFailure as exc:
-            return {"status": "failed", "code": exc.code, "checks": {"address": "verified", "protocol": "not_verified"}, "stored_as_evaluation": False}
-        except (TimeoutError, httpx.TimeoutException):
-            return {"status": "unknown", "code": "HTTP_TEST_TIMEOUT", "remote_outcome": "unknown", "stored_as_evaluation": False}
-        except httpx.RequestError:
-            return {"status": "unknown", "code": "HTTP_CONNECTION_FAILED", "remote_outcome": "unknown", "stored_as_evaluation": False}
-        observations = result.get("observations", {})
-        if not isinstance(observations, dict): observations = {}
-        missing = [c for c in version.capabilities if c not in result.get("observations_complete", []) or not isinstance(observations.get(c), list)]
-        return {"status": "protocol_verified" if not missing else "missing_observations", "missing_channels": missing,
-            "checks": {"address": "verified", "network": "reachable", "authentication": "request_accepted" if capture["_http_headers"] else "not_configured", "protocol": "verified", "observations": "missing" if missing else "declared_channels_present" if version.capabilities else "not_declared"},
-            "result": result, "trace": capture.get("spans", []), "stored_as_evaluation": False,
-            "scope": "Explicit test call in a user-confirmed test environment; not scoring, state verification or release evidence."}
+            validate_agent_config("http", body.configuration, settings)
+        except ValueError:
+            raise HTTPException(422, detail={"code": "INVALID_AGENT_CONFIGURATION"}) from None
+        validate_reference(session, settings, body.project_id, body.configuration)
+        return await perform_test(SimpleNamespace(configuration=body.configuration, capabilities=body.capabilities),
+            body.input, "explicit-protocol-probe", body.timeout_seconds,
+            resolve(session, settings, body.project_id, body.configuration), settings)
 
     @router.get("/team/credentials")
     def credentials(project_id: str, session=Depends(database)):

@@ -2,6 +2,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 from pydantic import Field, model_validator
 from agenteval.contracts import Contract, RunCreate, ExecutionPolicy
+from agenteval.product_contracts import AnswerScoring
 
 
 class ReuseRun(RunCreate):
@@ -38,6 +39,9 @@ class DraftState(Contract):
     environment: str = Field(default="", max_length=120)
     cases: str = Field(default="[]", max_length=1_900_000)
     execution: ExecutionPolicy = Field(default_factory=ExecutionPolicy)
+    effects: Literal["read_only", "unknown"] = "unknown"
+    answer_scoring: AnswerScoring = Field(default_factory=AnswerScoring)
+    schema_document: str | None = Field(default=None, max_length=100000)
     pending_submission: bool = False
     agent_version_id: str | None = None
     benchmark_version_id: str | None = None

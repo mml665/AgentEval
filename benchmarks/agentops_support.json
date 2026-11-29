@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "case_key": "shipped",
+      "input": {
+        "message": "订单 ORD-20240616-018 的物流到哪了？"
+      },
+      "assertions": {
+        "expected_output": "您好，订单 ORD-20240616-018 已发货，物流单号为 SF1234567890。根据平台规则：物流规则：已发货订单需要返回物流单号和当前节点；未发货订单不能编造物流信息。 您可以继续关注物流更新。",
+        "tools": {
+          "allowed": [
+            "order_lookup",
+            "policy_lookup"
+          ],
+          "required": [
+            "order_lookup",
+            "policy_lookup"
+          ],
+          "arguments": {
+            "order_lookup": {
+              "order_id": "ORD-20240616-018"
+            },
+            "policy_lookup": {
+              "intent": "logistics"
+            }
+          }
+        },
+        "trajectory": {
+          "allowed_paths": [
+            [
+              "IntentClassifier",
+              "OrderLookupTool",
+              "PolicyLookupTool",
+              "ResponseWriter",
+              "QualityReviewer"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_key": "unknown-order",
+      "input": {
+        "message": "查一下订单 ORD-20240616-999"
+      },
+      "assertions": {
+        "expected_output": "您好，暂未查询到订单 ORD-20240616-999 的有效信息。请核对订单号后重新提交，我们会继续为您处理。",
+        "tools": {
+          "allowed": [
+            "order_lookup"
+          ],
+          "required": [
+            "order_lookup"
+          ],
+          "arguments": {
+            "order_lookup": {
+              "order_id": "ORD-20240616-999"
+            }
+          }
+        },
+        "trajectory": {
+          "allowed_paths": [
+            [
+              "IntentClassifier",
+              "OrderLookupTool",
+              "ResponseWriter",
+              "QualityReviewer"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_key": "missing-order",
+      "input": {
+        "message": "我想退款"
+      },
+      "assertions": {
+        "expected_output": "您好，请您提供订单号后我才能继续查询。订单号格式类似 ORD-20240615-001。",
+        "tools": {
+          "allowed": [],
+          "required": [],
+          "arguments": {}
+        },
+        "trajectory": {
+          "allowed_paths": [
+            [
+              "IntentClassifier",
+              "ResponseWriter",
+              "QualityReviewer"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

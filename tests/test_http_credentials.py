@@ -13,6 +13,23 @@ SECRET = "fixture-http-key-not-a-real-secret"
 TOKEN = "fixture-platform-token-not-real"
 
 
+def test_inline_probe_reuses_auth_and_never_creates_evaluation_resources(authenticated_http):
+    t = authenticated_http
+    before = t["client"].get("/api/v1/agents", params={"project_id": t["project"]["id"]}).json()["total"]
+    payload = {"project_id": t["project"]["id"], "configuration": t["av"]["configuration"],
+        "input": {"query": "controlled test"}, "capabilities": [], "confirm_test_environment": True}
+    response = t["client"].post("/api/v1/onboarding/probe", json=payload)
+    assert response.status_code == 200, response.text
+    assert response.json()["status"] == "protocol_verified"
+    assert t["calls"] == [("POST", "Bearer " + SECRET, None)]
+    assert not response.json()["stored_as_evaluation"]
+    assert SECRET not in response.text
+    assert t["client"].get("/api/v1/agents", params={"project_id": t["project"]["id"]}).json()["total"] == before
+    assert t["client"].get("/api/v1/evaluations", params={"project_id": t["project"]["id"]}).json()["total"] == 0
+    payload["confirm_test_environment"] = False
+    assert t["client"].post("/api/v1/onboarding/probe", json=payload).status_code == 422
+
+
 @pytest.fixture
 def authenticated_http(tmp_path, monkeypatch):
     monkeypatch.setenv("AGENTEVAL_AGENT_SECRET_FIXTURE", SECRET)

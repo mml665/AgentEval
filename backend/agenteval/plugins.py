@@ -49,6 +49,8 @@ def failing_agent(request):
 PLUGINS = {"example.order.v1": order_agent, "example.order.v2": order_agent_regressed,
            "example.slow": slow_agent, "example.failing": failing_agent}
 from agenteval.refund_agents import refund_python, refund_liar, calibration_echo
+from agenteval.agentops_support import support_agent
+PLUGINS["agentops.support.v1"] = support_agent
 PLUGINS.update({"example.refund.python": refund_python, "example.refund.liar": refund_liar,
                 "calibration.echo": calibration_echo})
 

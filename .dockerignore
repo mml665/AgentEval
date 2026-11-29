@@ -3,6 +3,10 @@
 .uv-cache
 .build
 .env
+.env.local
+**/deployment.env
+**/database.dump
+**/environments.tar.gz
 .pytest_cache
 __pycache__
 data

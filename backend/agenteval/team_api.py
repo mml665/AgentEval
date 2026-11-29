@@ -8,11 +8,12 @@ from sqlalchemy import select, func
 from agenteval.db import (LoginThrottle, MachineToken, Project, ProjectMembership, SecurityAudit,
     TeamUser, UserSession)
 from agenteval.security import digest, hash_password, lock_security, verify_password
-from agenteval.team_contracts import Login, Membership, NewMachine, NewUser, PasswordChange, UserState
+from agenteval.team_contracts import Login, Membership, NewMachine, NewUser, PasswordChange, PersonalPasswordChange, UserState
 
 
 def public_user(user):
-    return {"id": user.id, "username": user.username, "display_name": user.display_name, "active": user.active, "is_admin": user.is_admin}
+    return {"id": user.id, "username": user.username, "display_name": user.display_name, "active": user.active, "is_admin": user.is_admin,
+            "must_change_password": user.must_change_password}
 
 
 def install(app, router, security, settings, sessions, database, get, serialize):
@@ -87,6 +88,43 @@ def install(app, router, security, settings, sessions, database, get, serialize)
 
     app.include_router(auth)
 
+    @router.post("/auth/password")
+    def personal_password(body: PersonalPasswordChange, request: Request, response: Response):
+        principal = request.state.principal
+        if principal.kind != "user":
+            raise HTTPException(403, detail={"code": "PERSONAL_SESSION_REQUIRED"})
+        with sessions() as session:
+            lock_security(session)
+            user = get(session, TeamUser, principal.id)
+            current = get(session, UserSession, principal.session_id)
+            if current.revoked or current.expires_at <= time.time() or not user.active:
+                raise HTTPException(401, detail={"code": "SESSION_REVOKED"})
+            key = digest("password:" + user.id)
+            throttle = session.scalar(select(LoginThrottle).where(LoginThrottle.key == key))
+            now = time.time()
+            if throttle is None:
+                throttle = LoginThrottle(key=key, attempts=0, window_end=now + 300)
+                session.add(throttle)
+            if throttle.window_end <= now:
+                throttle.attempts, throttle.window_end = 0, now + 300
+            if throttle.attempts >= 10:
+                raise HTTPException(429, detail={"code": "LOGIN_RATE_LIMITED"})
+            throttle.attempts += 1
+            if not verify_password(body.current_password, user.password_hash):
+                session.commit()
+                raise HTTPException(403, detail={"code": "CURRENT_PASSWORD_REJECTED"})
+            if body.password == body.current_password:
+                raise HTTPException(422, detail={"code": "PASSWORD_MUST_DIFFER"})
+            user.password_hash = hash_password(body.password)
+            user.must_change_password = False
+            for row in session.scalars(select(UserSession).where(UserSession.user_id == user.id)):
+                row.revoked = True
+            session.add(SecurityAudit(actor=principal.actor(), action="PERSONAL_PASSWORD_CHANGED",
+                project_ids=[], resource_ids={"user_id": user.id}, status=200))
+            session.commit()
+        response.delete_cookie(security.cookie_name, path="/", secure=settings.session_cookie_secure, httponly=True, samesite="strict")
+        return {"password_changed": True, "sessions_revoked": True}
+
     @router.get("/auth/sessions")
     def session_list(request: Request, session=Depends(database)):
         principal = request.state.principal
@@ -109,7 +147,8 @@ def install(app, router, security, settings, sessions, database, get, serialize)
     def create_user(body: NewUser, session=Depends(database)):
         if not session.scalar(select(TeamUser.id).where(TeamUser.is_admin.is_(True), TeamUser.active.is_(True)).limit(1)):
             raise HTTPException(409, detail={"code": "TEAM_INITIALIZATION_REQUIRED"})
-        user = TeamUser(username=body.username, display_name=body.display_name, is_admin=body.is_admin, password_hash=hash_password(body.password))
+        user = TeamUser(username=body.username, display_name=body.display_name, is_admin=body.is_admin,
+                        password_hash=hash_password(body.password), must_change_password=body.require_password_change)
         session.add(user); session.commit(); return public_user(user)
 
     @router.post("/team/users/{user_id}/state")
@@ -127,6 +166,7 @@ def install(app, router, security, settings, sessions, database, get, serialize)
     def change_password(user_id: str, body: PasswordChange):
         with sessions() as session:
             lock_security(session); user = get(session, TeamUser, user_id); user.password_hash = hash_password(body.password)
+            user.must_change_password = True
             for row in session.scalars(select(UserSession).where(UserSession.user_id == user.id)): row.revoked = True
             session.commit()
         return {"password_changed": True, "sessions_revoked": True}

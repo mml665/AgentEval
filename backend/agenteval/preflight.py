@@ -67,5 +67,6 @@ def check_material(settings, agent, version, benchmark, benchmark_version, profi
         "case_count": len(cases), "planned_trials": len(cases) * profile.definition["execution"]["repetitions"],
         "execution": profile.definition["execution"], "judge": {"initial_calls": len(judge_specs) * len(cases) * profile.definition["execution"]["repetitions"],
             "possible_calls_with_retry": min(settings.judge_max_calls, 2 * len(judge_specs) * len(cases) * profile.definition["execution"]["repetitions"]), "budget": settings.judge_max_calls},
+        "scoring": [{"instance_id": spec.instance_id, **metadata(spec)} for spec in specs],
         "gate": profile.definition["gate"], "environment": profile.definition.get("environment"),
         "scope": "Fixed resource versions; preview never invokes an Agent or creates resources."}

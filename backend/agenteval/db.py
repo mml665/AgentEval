@@ -305,6 +305,7 @@ class TeamUser(Entity):
     password_hash: Mapped[str]
     is_admin: Mapped[bool] = mapped_column(default=False)
     active: Mapped[bool] = mapped_column(default=True)
+    must_change_password: Mapped[bool] = mapped_column(default=False, server_default="false")
 
 
 class ProjectMembership(Entity):
@@ -393,6 +394,13 @@ class EvaluationDraft(Entity):
     user_id: Mapped[str] = mapped_column(ForeignKey("team_users.id"))
     revision: Mapped[int] = mapped_column(default=1)
     payload: Mapped[dict] = mapped_column(JSON)
+
+
+class SampleWorkspace(Entity):
+    __tablename__ = "sample_workspaces"
+    owner_key: Mapped[str] = mapped_column(unique=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"))
+    resources: Mapped[dict] = mapped_column(JSON)
 
 
 class EvidenceGrant(Entity):

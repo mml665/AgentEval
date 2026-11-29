@@ -1,0 +1,60 @@
+name: Publish fixed team package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful checks on this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          result=$(gh run list --workflow ci.yml --commit "$COMMIT" --status success --limit 1 --json databaseId --jq 'length')
+          test "$result" = 1
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/mml665/agenteval:sha-${{ github.sha }}
+          build-args: SOURCE_REVISION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Assemble immutable package
+        env:
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          mkdir -p .build/team-package
+          cp deploy/compose.yml deploy/agenteval.ps1 docs/TEAM_DEPLOYMENT.md .build/team-package/
+          printf '%s\n' "ghcr.io/mml665/agenteval@$IMAGE_DIGEST" > .build/team-package/image.txt
+          printf '%s\n' "$COMMIT" > .build/team-package/commit.txt
+          python -c 'import tomllib,pathlib; print(tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["version"])' > .build/team-package/version.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install httpx==0.28.1
+      - name: Verify clean package lifecycle
+        run: python scripts/package_acceptance.py --package .build/team-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agenteval-team-${{ github.sha }}
+          path: .build/team-package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: team-package-acceptance
+          path: .build/package-acceptance.json

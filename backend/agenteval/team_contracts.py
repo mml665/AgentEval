@@ -16,6 +16,7 @@ class NewUser(Login):
     password: str = Field(min_length=12, max_length=256, repr=False)
     display_name: str = Field(min_length=1, max_length=120)
     is_admin: bool = False
+    require_password_change: bool = False
 
 
 class UserState(Contract):
@@ -24,6 +25,10 @@ class UserState(Contract):
 
 class PasswordChange(Contract):
     password: str = Field(min_length=12, max_length=256, repr=False)
+
+
+class PersonalPasswordChange(PasswordChange):
+    current_password: str = Field(min_length=1, max_length=256, repr=False)
 
 
 class Membership(Contract):
@@ -50,5 +55,14 @@ class TestHttp(Contract):
     agent_version_id: str
     benchmark_version_id: str
     case_id: str
+    confirm_test_environment: Literal[True]
+    timeout_seconds: float = Field(default=10, ge=.1, le=30)
+
+
+class InlineHttpTest(Contract):
+    project_id: str
+    configuration: dict
+    input: dict
+    capabilities: list[Literal["tool_calls", "workflow_steps", "retrieval_results"]] = Field(default_factory=list, max_length=3)
     confirm_test_environment: Literal[True]
     timeout_seconds: float = Field(default=10, ge=.1, le=30)

@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.lock
 COPY backend ./backend
 COPY alembic.ini pyproject.toml ./
 COPY examples ./examples
+COPY benchmarks ./benchmarks
 COPY --from=web /build/frontend/dist ./frontend/dist
 ENV PYTHONPATH=/app/backend
 RUN useradd --create-home agenteval && mkdir -p /app/data/environments && chown -R agenteval:agenteval /app

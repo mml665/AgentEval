@@ -2,7 +2,7 @@
 
 面向 Agent 开发团队的自动化质量评测与回归决策平台。
 
-**当前版本 0.14.0 · 最后更新 2026-11-13。** 帮助团队回答新版本是否更好、哪里退化、证据是什么、是否具备发布条件。主线为“接入 → 评测 → 诊断 → 修复 → 回归 → 发布建议”。
+**当前版本 0.15.0 · 最后更新 2026-11-29。** 帮助团队回答新版本是否更好、哪里退化、证据是什么、是否具备发布条件。主线为“接入 → 评测 → 诊断 → 修复 → 回归 → 发布建议”。
 
 | 能力 | 当前状态与边界 |
 |---|---|
@@ -30,6 +30,8 @@
 
 主题可在登录页和侧栏切换，支持深色、浅色和跟随系统。
 
+- [0.15 可直接使用版本交付](docs/V0.15_READY_DELIVERY.md)
+- [本轮产品开发清单](docs/READY_TO_USE_PLAN_2026-11-29.md)
 - [0.14 CI 门禁、通知、Judge 金额预算、趋势和主题](docs/V0.14_TEAM_AUTOMATION.md)
 - [AE-201 键盘与无障碍](docs/AE-201_ACCESSIBILITY.md)
 - [0.13 证据容量与留存](docs/V0.13_EVIDENCE_INVENTORY.md)
@@ -53,6 +55,40 @@
 
 ## 第一次使用
 
+团队部署使用通过验收的固定镜像发布包。包内提供 install、check、start、stop、init-admin、upgrade、backup、restore 命令，默认个人账户。完整步骤见 [团队安装与操作手册](docs/TEAM_DEPLOYMENT.md)。
+
+Windows 源码体验可运行 `scripts/install-local.ps1` 安装依赖与构建前端，再运行 `scripts/start-local.ps1 -TeamLocal -InitializeAdmin`。以后启动去掉 InitializeAdmin。
+
+登录后在“开始评测”点击“体验离线订单样例”，平台自动创建该账户的独立样例项目，持久化通过和失败两个版本的评测与比较。重复点击复用原结果。普通业务项目只在明确导入时使用样例数据。
+
+“开始评测”支持结构化输出、自然语言问答、工具和 RAG 模板。回答评分明确区分精确匹配、结构校验、文本规则与语义 Judge，预检列出实际评分方式和证据要求。语义模式需配置模型。HTTP 接入可在正式创建前试跑一条用例，接口需先由管理员配置允许清单及凭据。
+
+
+### 用 AgentOps Lab 订单客服跑一次评测
+
+在“开始评测”选择 **Python 可信插件 → `agentops.support.v1`**，声明“工具调用”和“工作流步骤”，执行副作用选“只读”。验证目标选“回答”和“轨迹”，导入 [订单客服 Benchmark](benchmarks/agentops_support.json) 后提交。用例覆盖已发货订单、未知订单及缺少订单号，分别预期调用两个、一个和零个工具。打开执行详情可核对节点、工具实参及结果。通过 API 创建评测方案时，还可加入 `tool_selection` 校验各分支允许和必需的工具。
+
+该插件移植了 AgentOps Lab 的离线订单样例、客服规则和回复模板，使用固定演示时钟，按 AgentEval 的执行尝试记录 Trace。客服自检文本保存在 `QualityReviewer` 节点，平台依据 Benchmark 独立评分。运行无需启动 AgentOps 服务或配置模型凭据。
+
+### 接入其他 Agent
+
+**节点 Prompt 与版本回归。** 在“Agent 管理 → 发布版本”填写节点 Prompt 快照，例如 `{"ResponseWriter":{"version":"v2","text":"客服回复：{reply}"}}`。离线订单客服会应用该回复模板。对于 HTTP Agent，平台将快照作为请求顶层的 `prompts` 字段发送，接入方按节点读取相应模板。原有版本继续使用发布时的配置。分别运行基线与候选，用同一 Benchmark 和评分方案发起版本比较，两侧可查看节点、模板版本及内容摘要；配置了模板和实际执行了模板可以分别从版本页和节点 Trace 核对。
+
+**记录模型调用。** 已使用 AgentEval Recorder 的 Python Agent 或 HTTP 服务可在实际请求模型的位置使用下列代码。Trace 的“已观测模型调用”按次展示模型、模板版本、输入输出 Token 和耗时。Token 据提供商返回值填写，缺失值显示为“—”。
+
+```python
+from agenteval.tracing import model_call
+
+template = request["prompts"]["ResponseWriter"]
+with model_call(model_name, prompt_version=template["version"]) as usage:
+    result = client.chat.completions.create(model=model_name, messages=[
+        {"role": "system", "content": template["text"]},
+        {"role": "user", "content": request["input"]["message"]},
+    ])
+    if result.usage:
+        usage.update(input_tokens=result.usage.prompt_tokens, output_tokens=result.usage.completion_tokens)
+```
+
 安装并启动后，打开工作台的“开始评测”：
 
 1. 连接 HTTP Agent 或选择部署好的 Python/LangGraph 插件。HTTP 使用 HEAD 检查响应；声明能力将在实际执行中核验。
@@ -63,7 +99,7 @@
 
 预览保留历史“AgentEval 0.8.0 产品闭环演示”等项目，包含阻断、修复与可发布、探索比较证据不足的记录。它使用本地退款集成样例，不代表真实业务 Agent 已验收。首次有效评测时间 ≤15 分钟等建议指标仍需真实用户试用测量。
 
-## 本地启动
+## 兼容模式的手动本地启动
 
 要求 Python 3.11+；本地验证环境为 Windows / Python 3.12。所有命令在仓库根目录执行。默认使用 SQLite，无需 Docker 或模型密钥。
 

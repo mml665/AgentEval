@@ -146,6 +146,27 @@ def record_tool(name, arguments, operation, call_id):
                 recorder.calls.append(call)
 
 
+@contextmanager
+def model_call(model, *, prompt_version=None):
+    """Time one real model call. Fill usage from its response when available."""
+    usage = {}
+    recorder = active_recorder.get()
+    if recorder is None:
+        yield usage
+        return
+    with recorder.span("model.call", "llm") as span:
+        span.set_attribute("gen_ai.request.model", model)
+        if prompt_version:
+            span.set_attribute("prompt.version", prompt_version)
+        try:
+            yield usage
+        finally:
+            for key in ("input_tokens", "output_tokens"):
+                count = usage.get(key)
+                if type(count) is int and 0 <= count < 2 ** 63:
+                    span.set_attribute("gen_ai.usage." + key, count)
+
+
 def event(name, value):
     if active_recorder.get():
         raw = json.dumps(value, ensure_ascii=False)

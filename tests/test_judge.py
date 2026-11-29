@@ -12,6 +12,19 @@ from agenteval.db import Base
 TOKEN = "test-token-for-local-tests-only"
 
 
+def test_guided_semantic_mode_dispatches_actual_judge_protocol(client, judge_server):
+    from test_product_workflow import guided_body
+    body = guided_body()
+    body["answer_scoring"] = {"method": "semantic", "rubric": "Accept equivalent meaning using reference evidence"}
+    response = client.post("/api/v1/onboarding/evaluations", json=body)
+    assert response.status_code == 202, response.text
+    run = response.json()
+    assert len(judge_server["requests"]) == 1
+    data = json.loads(judge_server["requests"][0]["messages"][1]["content"])
+    assert data["rubric"] == body["answer_scoring"]["rubric"]
+    assert client.get(f"/api/v1/evaluations/{run['id']}/report").json()["success_rate"] == 1
+
+
 def test_calibration_api_binds_labels_to_fixed_judge_batch(client, setup_run):
     s = setup_run
     profile = s["post"]("profile-versions", {"project_id": s["project"]["id"], "name": "Calibration", "version": "1",

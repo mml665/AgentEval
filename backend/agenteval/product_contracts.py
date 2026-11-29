@@ -3,6 +3,15 @@ from pydantic import Field, model_validator
 from agenteval.contracts import Contract, AgentVersionCreate, BenchmarkVersionCreate, ExecutionPolicy, Gate
 
 
+class AnswerScoring(Contract):
+    method: Literal["exact", "schema", "rules", "semantic"] = "exact"
+    actual_path: str = Field(default="/output", max_length=500)
+    expected_path: str = Field(default="/assertions/expected_output", max_length=500)
+    output_schema: dict = Field(default_factory=lambda: {"type": "object"})
+    min_length: int = Field(default=1, ge=0, le=100000)
+    rubric: str = Field(default="核对回答是否满足问题和参考答案，允许同义表达。只根据给出的证据评分。", min_length=1, max_length=4000)
+
+
 class ConnectionCheck(Contract):
     project_id: str | None = None
     adapter_type: Literal["http", "python", "langgraph"]
@@ -21,6 +30,7 @@ class GuidedRun(Contract):
     environment_id: str | None = None
     execution: ExecutionPolicy = Field(default_factory=ExecutionPolicy)
     gate: Gate = Field(default_factory=Gate)
+    answer_scoring: AnswerScoring = Field(default_factory=AnswerScoring)
 
     @model_validator(mode="after")
     def unique_goals(self):

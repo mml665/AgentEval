@@ -1,6 +1,7 @@
 services:
   redis:
     image: redis:7
+    restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis-data:/data
@@ -11,6 +12,7 @@ services:
       retries: 10
   db:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_DB: agenteval
       POSTGRES_USER: agenteval
@@ -24,11 +26,12 @@ services:
       retries: 10
   api:
     build: .
+    restart: unless-stopped
     ports:
       - "127.0.0.1:${AGENTEVAL_API_PORT:-8000}:8000"
     environment: &runtime
       AGENTEVAL_API_TOKEN: ${AGENTEVAL_API_TOKEN:-}
-      AGENTEVAL_AUTH_MODE: ${AGENTEVAL_AUTH_MODE:-legacy}
+      AGENTEVAL_AUTH_MODE: ${AGENTEVAL_AUTH_MODE:-team}
       AGENTEVAL_LEGACY_TOKEN_ENABLED: ${AGENTEVAL_LEGACY_TOKEN_ENABLED:-0}
       AGENTEVAL_SESSION_COOKIE_SECURE: ${AGENTEVAL_SESSION_COOKIE_SECURE:-1}
       AGENTEVAL_SESSION_ORIGINS: ${AGENTEVAL_SESSION_ORIGINS:-https://localhost}
