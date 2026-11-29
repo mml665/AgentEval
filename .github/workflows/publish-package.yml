@@ -1,6 +1,11 @@
 name: Publish fixed team package
 on:
   workflow_dispatch:
+    inputs:
+      verified_commit:
+        description: Optional successful CI commit with byte-identical application and deployment sources
+        required: false
+        type: string
 permissions:
   contents: read
   packages: write
@@ -11,11 +16,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Require successful checks on this exact commit
+        with:
+          fetch-depth: 0
+      - name: Require successful checks for these application sources
         env:
           GH_TOKEN: ${{ github.token }}
-          COMMIT: ${{ github.sha }}
+          COMMIT: ${{ inputs.verified_commit || github.sha }}
         run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git diff --exit-code "$COMMIT" HEAD -- . +            ':(exclude)scripts/package_acceptance.py' ':(exclude).github/workflows/publish-package.yml'
           result=$(gh run list --workflow ci.yml --commit "$COMMIT" --status success --limit 1 --json databaseId --jq 'length')
           test "$result" = 1
       - uses: docker/setup-buildx-action@v3

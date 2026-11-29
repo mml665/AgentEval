@@ -1,6 +1,6 @@
 """Exercise the published package with Docker and PowerShell, using isolated instances."""
 import argparse
-import hashlib
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -64,12 +64,13 @@ def main():
             return command(["docker", "compose", "--project-name", names[index], "--env-file", str(directories[index] / ".env"),
                             "-f", str(package / "compose.yml"), *parts], env)
 
+        @contextmanager
         def client(index):
-            c = httpx.Client(base_url=f"http://127.0.0.1:{ports[index]}/api/v1/",
-                            headers={"Origin": f"http://127.0.0.1:{ports[0]}"}, timeout=20)
-            c.post("auth/login", json={"username": "admin", "password": password}).raise_for_status()
-            c.headers["X-CSRF-Token"] = c.get("auth/session").raise_for_status().json()["csrf_token"]
-            return c
+            with httpx.Client(base_url=f"http://127.0.0.1:{ports[index]}/api/v1/",
+                             headers={"Origin": f"http://127.0.0.1:{ports[0]}"}, timeout=20) as c:
+                c.post("auth/login", json={"username": "admin", "password": password}).raise_for_status()
+                c.headers["X-CSRF-Token"] = c.get("auth/session").raise_for_status().json()["csrf_token"]
+                yield c
 
         try:
             manage(0, "install", "-Origin", f"http://127.0.0.1:{ports[0]}")
