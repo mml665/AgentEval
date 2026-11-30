@@ -1,5 +1,7 @@
 # AgentEval 产品需求文档（PRD）
 
+2026-11-30 更新说明。当前产品定位与下一阶段范围见 [统一 AI 评测平台 PRD V2.0](AI_EVALUATION_PLATFORM_PRD_V2.0.md)，配套 [功能规格](AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)。本文保留 Agent MVP 阶段的需求与历史设计依据，已交付状态见 [构建状态](BUILD_STATUS.md)。
+
 **项目名称：** 面向异构 Agent 的自动化评测与回归分析平台  
 **文档版本：** V1.1  
 **目标产品版本：** MVP V1.0  

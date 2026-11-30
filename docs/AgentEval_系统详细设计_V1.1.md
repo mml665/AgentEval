@@ -1,5 +1,7 @@
 # AgentEval 系统详细设计文档
 
+2026-11-30 扩展说明。统一 AI 评测平台的目标、兼容迁移和开发验收见 [PRD V2.0](AI_EVALUATION_PLATFORM_PRD_V2.0.md) 与 [功能规格 V1.0](AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)。本文继续作为 Agent MVP 的历史设计依据，新增模型对象与双空间按配套功能规格增量设计。
+
 **文档版本：** V1.1  
 **对应产品版本：** MVP V1.0  
 **状态：** 目标设计基线；M1 实现范围与验证状态见 [构建状态](BUILD_STATUS.md)  
