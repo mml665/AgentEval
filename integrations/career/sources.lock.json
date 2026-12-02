@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-02",
+  "purpose": "Real Agent acceptance; no third-party application code vendored",
+  "projects": [
+    {
+      "key": "career",
+      "repository": "https://github.com/mml665/career-rag-agent",
+      "revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+      "license": {
+        "repository_license_file": null,
+        "conclusion": "No LICENSE at selected revision; user-owned integration authorized by task; no general redistribution grant inferred"
+      },
+      "runtime": "Independent Python 3.10.20 environment; actual dependency versions in preflight JSON",
+      "integration": "HTTP bridge imports pinned clean external checkout",
+      "phase": "A_partial",
+      "scope": [
+        "Real tools; deterministic and LLM autonomy separated",
+        "Independent upstream BM25 control",
+        "Full vector/BM25/rerank blocked by provider access"
+      ],
+      "data": "No local private profile or production database copied"
+    },
+    {
+      "key": "gpt_researcher",
+      "repository": "https://github.com/assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "version": "0.17.0",
+      "license": {
+        "repository_license_file": "Apache-2.0",
+        "package_metadata": "MIT",
+        "conclusion": "Conflict recorded; clarify before redistribution"
+      },
+      "runtime": "Python >=3.12; separate LLM/search/scraper configuration",
+      "integration": "Separate HTTP service planned with research_observer and real source documents",
+      "phase": "source_review_only",
+      "source_evidence": [
+        "pyproject.toml",
+        "LICENSE",
+        "gpt_researcher/agent.py",
+        "gpt_researcher/observability.py",
+        "tests/test_research_observability.py"
+      ],
+      "limits": [
+        "Observer errors are suppressed upstream; some events do not prove complete collection",
+        "No real task executed; wait for Career acceptance before deployment"
+      ]
+    },
+    {
+      "key": "browser_use",
+      "repository": "https://github.com/browser-use/browser-use",
+      "revision": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+      "version": "1.0.11",
+      "license": {
+        "repository_license_file": "MIT",
+        "package_metadata": "MIT"
+      },
+      "runtime": "Python >=3.11,<4; browser-harness 0.1.14; separate browser/test-site environments",
+      "integration": "Pinned 1.0 REPL/CDP engine; distinguish model requests and browser actions",
+      "phase": "source_review_only",
+      "source_evidence": [
+        "pyproject.toml",
+        "LICENSE",
+        "MIGRATING.md",
+        "browser_use/agent/service.py",
+        "browser_use/agent/views.py"
+      ],
+      "limits": [
+        "0.x callbacks and history/screenshots accessors removed",
+        "Actual result.messages and workspace artifacts required; independent persistent test-site verifier not built",
+        "No browser run; wait for Career acceptance"
+      ]
+    }
+  ]
+}
