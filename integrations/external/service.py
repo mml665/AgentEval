@@ -46,7 +46,8 @@ async def execute_recorded(kind, request, root, documents, recorder):
                 raw = (documents / "documents" / source["file"]).read_bytes()
                 if hashlib.sha256(raw).hexdigest() != source["sha256"]:
                     raise ValueError("Source snapshot changed")
-                corpus.append(Document(page_content=raw.decode(), metadata={"source": source["url"]}))
+                # This pinned loader defaults metadata_source_index to title.
+                corpus.append(Document(page_content=raw.decode(), metadata={"source": source["url"], "title": source["url"]}))
             config = {"FAST_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "SMART_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "STRATEGIC_LLM": "openai:" + os.environ["OPENAI_MODEL"],
@@ -62,9 +63,13 @@ async def execute_recorded(kind, request, root, documents, recorder):
                 report_source="langchain_documents", documents=corpus, config_path=str(path),
                 research_observer=observe, verbose=False)
             await asyncio.wait_for(agent.conduct_research(), 180)
+            context = json.dumps(agent.context, ensure_ascii=False)
+            (attempt / "research-context.json").write_text(context, encoding="utf-8")
             answer = await asyncio.wait_for(agent.write_report(), 90)
             output = {"answer": answer, "sources": agent.get_research_sources()}
             runtime = {"mode": "fixed_public_documents_real_research", "observer_events": events,
+                       "context_sha256": hashlib.sha256(context.encode()).hexdigest(), "context_characters": len(context),
+                       "input_sources": manifest["sources"],
                        "reported_cost": agent.research_costs, "cost_basis": "upstream estimate, not provider invoice"}
         else:
             from browser_use import Agent, Browser, ChatOpenAI
