@@ -20,6 +20,7 @@ def run(source, on_check=None):
               "source_revision": REVISION, "credential_present": bool(dashscope_api_key()),
               "model": os.getenv("OPENAI_MODEL", DEFAULT_CHAT_MODEL),
               "embedding_model": os.getenv("OPENAI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL),
+              "rerank_model": os.getenv("DASHSCOPE_RERANK_MODEL", "qwen3-vl-rerank"),
               "python": platform.python_version(), "budget": {"chat_requests": 1, "embedding_requests": 1,
               "rerank_requests": 1, "automatic_retries": 0, "max_chat_output_tokens": 1500, "monetary_cost": None,
               "cost_note": "No verified provider price or invoice supplied; do not infer zero cost."},
@@ -34,7 +35,9 @@ def run(source, on_check=None):
     for name, operation in operations:
         started = time.monotonic()
         row = {"name": name, "status": "not_run"}
-        if not report["credential_present"]:
+        if name == "embedding" and "rerank" in report["embedding_model"].lower():
+            row.update(status="blocked", reason="RERANK_MODEL_CANNOT_GENERATE_EMBEDDINGS")
+        elif not report["credential_present"]:
             row.update(status="blocked", reason="MODEL_CREDENTIAL_MISSING")
         else:
             try:
@@ -47,6 +50,8 @@ def run(source, on_check=None):
                     row["dimension"] = len(value)
                 else:
                     row["result_count"] = len(value)
+                    if recorder.component_requests:
+                        row["provider_request"] = recorder.component_requests[-1]
             except Exception as exc:
                 row.update(status="failed", error=safe_error(exc))
         row["elapsed_seconds"] = round(time.monotonic() - started, 3)
@@ -67,10 +72,8 @@ def main():
     parser.add_argument("--model", help="Explicit pilot chat model override; does not edit the business .env")
     args = parser.parse_args()
     # Match the service's credential/config allowlist. Never persist dotenv content.
-    from dotenv import dotenv_values
-    for key, value in dotenv_values(args.env_file).items():
-        if value and key.startswith(("DASHSCOPE_", "OPENAI_", "RAG_")):
-            os.environ.setdefault(key, value)
+    from integrations.career.configuration import configure_from_file
+    configure_from_file(args.env_file)
     if args.model:
         os.environ["OPENAI_MODEL"] = args.model
     args.output.parent.mkdir(parents=True, exist_ok=True)

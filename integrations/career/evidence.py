@@ -49,7 +49,7 @@ class Evidence:
         if int(self.trace_id, 16) == 0 or int(self.parent, 16) == 0:
             raise ValueError("Zero trace identities are invalid")
         self.spans, self.calls, self.steps, self.retrieval = [], [], [], []
-        self.stack, self.requests = [], []
+        self.stack, self.requests, self.component_requests = [], [], []
         self.complete = True
         self.fallbacks = []
 
@@ -82,4 +82,5 @@ class Evidence:
                 "observations_complete": channels, "trace_spans": self.spans,
                 "evidence_provenance": {"tool_calls": "business_instrumentation",
                     "workflow_steps": "business_instrumentation", "retrieval_results": "business_instrumentation"},
-                "runtime": {"model_requests": self.requests, "fallbacks": self.fallbacks}, **extra}
+                "runtime": {"model_requests": self.requests, "component_requests": self.component_requests,
+                            "fallbacks": self.fallbacks}, **extra}

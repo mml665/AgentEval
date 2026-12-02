@@ -26,7 +26,7 @@ from agenteval.db import Base
 from integrations.career.service import REVISION
 
 
-def run(endpoint, output, include_model=False):
+def run(endpoint, output, include_model=False, hybrid=False):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     parsed = urlsplit(endpoint)
@@ -101,17 +101,17 @@ def run(endpoint, output, include_model=False):
         ], ["tool_calls", "workflow_steps"])
 
         if include_model:
-            evaluate("public-document-qa-bm25-control", "/execute", [{
+            evaluate("public-document-qa-hybrid" if hybrid else "public-document-qa-bm25-control", "/execute", [{
                 "case_key": "public-fastapi-dependency", "input": {
                     "user_input": "请调用 ask_knowledge 查询资料：FastAPI 的 Dependency Injection 系统有哪些特点？请引用资料文件名，不要凭记忆回答。",
-                    "routing_mode": "llm_autonomy", "retrieval_mode": "bm25_only_control", "max_iterations": 3},
+                    "routing_mode": "llm_autonomy", "retrieval_mode": "hybrid_live" if hybrid else "bm25_only_control", "max_iterations": 3},
                 "assertions": {"tools": {"required": ["ask_knowledge"], "allowed": ["ask_knowledge"]},
                     "trajectory": {"required_steps": ["ask_knowledge"]},
                     "tool_calls": [{"call_id": "expected-ask", "name": "ask_knowledge",
                         "arguments_schema": {"type": "object", "required": ["question"],
                                              "properties": {"question": {"type": "string", "minLength": 1}}},
                         "result_schema": {"type": "string", "minLength": 1}}]},
-                "tags": ["real_public_data", "development", "bm25_only_control"]}], [
+                "tags": ["real_public_data", "development", "hybrid_live" if hybrid else "bm25_only_control"]}], [
                     {"instance_id": "citation_presence_only", "id": "json_schema", "config": {
                         "actual_path": "/output/answer", "schema": {"type": "string", "pattern": "fastapi-features\\.md"}}},
                     {"instance_id": "sequence", "id": "trajectory"},
@@ -145,15 +145,20 @@ def run(endpoint, output, include_model=False):
                 "data_type": "real_public_data", "split": "development", "human_review": "pending"})
         records.append({"experiment": "component-casefold", "run": candidate, "report": candidate_report,
                         "results": candidate_results, "evidence": candidate_traces})
+        if hybrid:
+            evaluate("independent-hybrid-component", "/component/hybrid", component_cases,
+                [{"instance_id": "recall", "id": "rag", "config": {"metric": "recall", "k": 1}}], ["retrieval_results"])
     code = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in Path("integrations/career").glob("*.py")}
     result = {"kind": "development_diagnostic", "created_at": datetime.now(timezone.utc).isoformat(),
         "platform_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "platform_worktree_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
         "bridge_files_sha256": code, "career_revision": REVISION, "include_real_model": include_model,
+        "hybrid_requested": hybrid,
         "running_bridge": health.json(),
         "duration_seconds": round(time.monotonic() - started, 3), "experiments": records,
         "component_comparison": comparison, "limits": ["SQLite local coordinator; not PostgreSQL/Redis/Celery acceptance",
-        "Constructed empty workflow state is not a real business sample", "Public-document QA and component use BM25-only control; not hybrid retrieval",
+        "Constructed empty workflow state is not a real business sample",
+        "Hybrid mode executed when requested; BM25 controls remain separately labelled",
         "Development labels; not frozen acceptance or independent human review", "One trial per case; no stability estimate",
         "Diagnostic recall threshold 1; not a business release threshold"],
         "acceptance": {"integration": "partial", "evaluation_validity": "insufficient_evidence",
@@ -173,5 +178,6 @@ if __name__ == "__main__":
     parser.add_argument("--endpoint", default="http://127.0.0.1:9011")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--include-model", action="store_true", help="Two routing modes; at most 3 outer model turns")
+    parser.add_argument("--hybrid", action="store_true", help="Use the real vector/BM25/rerank index; also run an independent hybrid component")
     args = parser.parse_args()
-    run(args.endpoint.rstrip("/"), args.output, args.include_model)
+    run(args.endpoint.rstrip("/"), args.output, args.include_model, args.hybrid)

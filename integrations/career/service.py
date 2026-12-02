@@ -150,6 +150,9 @@ def observed_classes(classes):
                     recorder = CURRENT.get()
                     if recorder is None:
                         return super()._embed_batch(texts)
+                    maximum = getattr(recorder, "max_embedding_requests", 100)
+                    if sum(span["name"] == "retrieval.embedding" for span in recorder.spans) >= maximum:
+                        raise RuntimeError("Embedding request budget exhausted")
                     with recorder.span("retrieval.embedding", "component", **{"gen_ai.request.model": self.model}):
                         return super()._embed_batch(texts)
             original = super()._embeddings()
@@ -172,18 +175,27 @@ def observed_classes(classes):
                     return results
             if recorder is None:
                 return super()._retrieve(*args, **kwargs)
+            if getattr(self, "require_index", False):
+                marker = self.config.docs_dir.parent / "index.json"
+                if not marker.is_file() or json.loads(marker.read_text(encoding="utf-8")).get("status") != "completed":
+                    raise RuntimeError("A completed real vector/BM25 index is required")
             with recorder.span("retrieval.hybrid", "component"):
                 results = super()._retrieve(*args, **kwargs)
                 recorder.retrieval.extend(doc.metadata.get("source", "unknown") for doc, _ in results)
                 return results
 
         def _dashscope_rerank(self, *args, **kwargs):
+            from integrations.career.provider import rerank
             recorder = CURRENT.get()
             if recorder is None:
-                return super()._dashscope_rerank(*args, **kwargs)
-            with recorder.span("retrieval.rerank", "component"):
+                return rerank(*args, **kwargs)[0]
+            with recorder.span("retrieval.rerank", "component",
+                               **{"gen_ai.request.model": os.getenv("DASHSCOPE_RERANK_MODEL", "qwen3-vl-rerank")}) as span:
                 try:
-                    return super()._dashscope_rerank(*args, **kwargs)
+                    rows, metadata = rerank(*args, **kwargs)
+                    span["attributes"]["provider.request_id"] = metadata.get("request_id") or "unavailable"
+                    recorder.component_requests.append({"span_id": span["span_id"], "kind": "rerank", **metadata})
+                    return rows
                 except Exception as exc:
                     recorder.fallbacks.append({"component": "rerank", "error": safe_error(exc),
                                                "fallback": "upstream_candidate_order"})
@@ -263,6 +275,7 @@ def create_app(source=None, state=None):
     root.mkdir(parents=True, exist_ok=True)
     Agent, Store, Rag, Config = observed_classes(load_source(source))
     config = Config(docs_dir=root / "documents", chroma_dir=root / "chroma", bm25_dir=root / "bm25",
+                    resume_upload_dir=root / "resume_uploads", job_upload_dir=root / "job_uploads",
                     upload_dir=root / "uploads", history_path=root / "history.jsonl", collection_name="acceptance")
     lock = Lock()
     bridge_hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
@@ -308,6 +321,31 @@ def create_app(source=None, state=None):
     def component_casefold(request: ComponentRequest):
         return component(request, True)
 
+    @app.post("/component/hybrid")
+    def component_hybrid(request: ComponentRequest):
+        if request.tool_faults:
+            raise HTTPException(422, "Remote tool fault injection is not implemented")
+        recorder = Evidence(request.traceparent)
+        rag = Rag(config)
+        rag.require_index = True
+        with recorder.span("component.hybrid.search", "component"):
+            items = rag.search(request.input.query, top_k=request.input.k)
+        documents = []
+        seen = set()
+        for item in items:
+            name = Path(item["source"]).name
+            if name not in seen:
+                seen.add(name)
+                documents.append({"id": name, "text": item["content"], "score": item["score"]})
+        recorder.retrieval = [item["id"] for item in documents]
+        response = recorder.response({"documents": documents})
+        response["observations_complete"] = ["retrieval_results"]
+        response["runtime"].update(mode="hybrid_live", retrieval_unit="source_document",
+            upstream_chunks=len(items), source_revision=REVISION,
+            observed_retrieval_stages=[{"stage": span["name"], "status": span["status"]}
+                for span in recorder.spans if span["name"].startswith("retrieval.")])
+        return response
+
     @app.get("/health")
     def health():
         from rag_agent import DEFAULT_CHAT_MODEL
@@ -328,6 +366,7 @@ def create_app(source=None, state=None):
             store = Store(data_dir=trial_root, db_path=trial_root / "career.db")
             rag = Rag(replace(config, history_path=trial_root / "history.jsonl"))
             rag.bm25_control = request.input.retrieval_mode == "bm25_only_control"
+            rag.require_index = True
             with recorder.span("career.run", "workflow", **{"run.id": request.run_id,
                     "trial.id": request.trial_id, "execution.id": request.execution_id,
                     "case.key": request.case_key, "routing.mode": request.input.routing_mode}):
@@ -365,11 +404,8 @@ def main():
     parser.add_argument("--model", help="Pilot-only chat model override")
     args = parser.parse_args()
     if args.env_file:
-        from dotenv import dotenv_values
-        values = dotenv_values(args.env_file)
-        for key, value in values.items():
-            if value and key.startswith(("DASHSCOPE_", "OPENAI_", "RAG_")):
-                os.environ.setdefault(key, value)
+        from integrations.career.configuration import configure_from_file
+        configure_from_file(args.env_file)
     if args.model:
         os.environ["OPENAI_MODEL"] = args.model
     import uvicorn
