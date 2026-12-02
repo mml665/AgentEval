@@ -8,11 +8,15 @@
 
 ## 2026-12-02 真实 Agent 验收：Career 阶段 A
 
+- 最新 `6f83745` 已修复显式配置被旧系统密钥覆盖，使用 deepseek-v4.1-flash / qwen3.7-text-embedding / qwen3-vl-rerank 三项真实预检通过。76 片段向量/BM25 索引实际执行 10 次向量请求；问答和独立组件均采集到成功的向量/BM25/融合/重排事件，无降级。[最新摘要](acceptance/2026-12-02/hybrid-summary.json)
+- 最新试跑 6 Trial / 3 逻辑任务，保留 BM25 基线失败；5 次 Chat、4,857 输入/903 输出 Token，2 次向量查询、2 次重排。只是小样本开发验证，人工冻结集、事实审查、系统性缺陷及整轮工程验收仍未完成。
+- 最新 `6f83745` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/46880094257) 已通过 233 项 Python、23 项浏览器及 PostgreSQL 集成；源代码、原始报告和下列历史试跑分别固定，不混为同一次实验。
+
 - 暂停无关扩展，新增独立部署的 Career HTTP 适配、固定版本公开文档快照、限额预检及真实协议/组件诊断；不迁入第三方业务代码，不读取私人履历或生产状态。
 - 用户指定 deepseek-v4.1-flash 实际完成模型自主工具调用，规则路由另列。独立 BM25 复现英文大小写问题，单因素规范化候选在同一开发用例上修复漏召回，平台保存逐调用证据及回归结果。
 - 固定 `17578a5` 干净工作区试跑含真实公开文档问答 BM25 对照，共 5 个 Trial / 3 个逻辑任务，5 次 Chat、6,609 输入/1,011 输出 Token，费用未知。[可追溯摘要](acceptance/2026-12-02/summary.json)；完整结果和早期失败证据留本机 .build。225 项全量及最终 11 项适配专项回归通过，远端结果以 CI 为准。
 - `17578a5` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/46877538454) 已成功：226 项 Python、23 项浏览器及 PostgreSQL 集成通过。这不等同于真实业务/三项目整轮验收通过。
-- 向量 qwen3.7-text-embedding 返回 403 / AllocationQuota.FreeTierOnly；gte-rerank 返回 403 / AccessDenied，完整混合检索未通过。没有两人独立标签，不能报告 100 条正式业务验收、Judge 一致性或发布达标。
+- 首轮向量 403 / AllocationQuota.FreeTierOnly、旧 gte-rerank / AccessDenied 的历史记录保留；当前三项服务及混合链路已跑通。没有两人独立标签，仍不能报告 100 条正式业务验收、Judge 一致性或发布达标。
 - GPT Researcher / Browser Use 仅固定源码、许可和适配差距审查，遵循 Career 完整验收后再部署的顺序。应用版本保持 0.15.0。[阶段结论与差距](REAL_AGENT_ACCEPTANCE_REVIEW_2026-12-02.md) · [复现](../integrations/career/README.md)
 
 ## 2026-11-30 统一 AI 评测平台产品规划

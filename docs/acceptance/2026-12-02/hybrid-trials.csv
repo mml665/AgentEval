@@ -1,0 +1,7 @@
+﻿experiment,case_key,trial_id,execution_id,verdict,data_type,split,human_review
+workflow-protocol,empty-jobs-llm_autonomy,3df99764-34a6-4f5b-a36d-3e322c25d389,bcadfb99-79cd-436b-b66d-269b9b6869f6,passed,constructed_test_data,development,pending
+workflow-protocol,empty-jobs-deterministic_first,9b7eae0e-3ea5-4fb6-a873-0200319eee51,e9c07f1b-e71f-4e8c-aabb-9688d7c44c05,passed,constructed_test_data,development,pending
+public-document-qa-hybrid,public-fastapi-dependency,f7070b18-d541-4212-a7c1-32bcf44b22e4,c47d6bd8-3585-4bff-950f-492960202009,passed,real_public_data,development,pending
+component-normalization,case-insensitive-dependency,5541759e-8416-492c-99fe-a49429f15fd2,f8348b91-79d7-4a43-9a69-e703289f74c1,failed,real_public_data,development,pending
+component-casefold,case-insensitive-dependency,bff92610-8eb3-4deb-83bd-c584c8a33c2e,524ebf53-465b-4a97-9e20-a34db9aa6916,passed,real_public_data,development,pending
+independent-hybrid-component,case-insensitive-dependency,2bf7acbf-89d7-4076-976b-223e9c1fbe41,3456789d-b5eb-46a3-b60e-42eed3e4db57,passed,real_public_data,development,pending

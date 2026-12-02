@@ -12,13 +12,19 @@
       },
       "runtime": "Independent Python 3.10.20 environment; actual dependency versions in preflight JSON",
       "integration": "HTTP bridge imports pinned clean external checkout",
-      "phase": "A_partial",
+      "phase": "A_real_hybrid_pilot_completed_partial_acceptance",
       "scope": [
         "Real tools; deterministic and LLM autonomy separated",
         "Independent upstream BM25 control",
-        "Full vector/BM25/rerank blocked by provider access"
+        "Real vector/BM25/rerank pilot completed; formal task coverage and review pending"
       ],
-      "data": "No local private profile or production database copied"
+      "data": "No local private profile or production database copied",
+      "runtime_proof_revision": "6f837456e7046f523bee09c3a9a47ba3b79b2dc9",
+      "models": {
+        "chat": "deepseek-v4.1-flash",
+        "embedding": "qwen3.7-text-embedding",
+        "rerank": "qwen3-vl-rerank"
+      }
     },
     {
       "key": "gpt_researcher",
