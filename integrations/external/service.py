@@ -15,6 +15,7 @@ from integrations.career.configuration import configure_from_file
 from integrations.career.evidence import Evidence, redact_secrets, safe_error
 
 PINS = {"researcher": "38bfe6814ef48dd9b8787b5f851a3c18236848ef", "browser": "f109c3840bbbc707277928d5ffc0b3d3626f261b"}
+ADAPTER_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
 async def execute(kind, request, root, documents):
@@ -27,7 +28,7 @@ async def execute(kind, request, root, documents):
         if isinstance(exc, ImportError):
             error["dependency_detail"] = redact_secrets(str(exc))[:1000]
         response = recorder.response({"error": error}, status="agent_failed")
-        response["runtime"].update(source_revision=PINS[kind], terminal_evidence_complete=False)
+        response["runtime"].update(source_revision=PINS[kind], terminal_evidence_complete=False, adapter_sha256=ADAPTER_SHA256)
         (root / (uuid4().hex + "-partial.json")).write_text(json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8")
         return response
 
@@ -94,7 +95,7 @@ async def execute_recorded(kind, request, root, documents, recorder):
     # Neither a high-level observer nor a final transcript proves all internal calls.
     response["observations_complete"] = []
     response["runtime"].update(runtime, source_revision=PINS[kind], provenance="business_framework",
-                                adapter_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                                adapter_sha256=ADAPTER_SHA256,
                                 model=os.environ["OPENAI_MODEL"])
     response = redact_secrets(response)
     (attempt / "response.json").write_text(json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -121,6 +122,13 @@ def main():
     sys.path.insert(0, str(args.source.resolve()))
     args.state.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
+    # SDK clients may be cached across requests. Keep their event loop alive.
+    loop = asyncio.new_event_loop()
+    def run_loop():
+        asyncio.set_event_loop(loop)
+        loop.run_forever()
+    loop_thread = threading.Thread(target=run_loop, daemon=True)
+    loop_thread.start()
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -132,7 +140,7 @@ def main():
             self.end_headers()
             self.wfile.write(body)
         def do_GET(self):
-            self.reply(200, {"agent": args.agent, "source_revision": sha})
+            self.reply(200, {"agent": args.agent, "source_revision": sha, "adapter_sha256": ADAPTER_SHA256})
         def do_POST(self):
             if self.path != "/execute" or not lock.acquire(blocking=False):
                 return self.reply(409, {"code": "UNAVAILABLE"})
@@ -143,7 +151,12 @@ def main():
                 request = json.loads(self.rfile.read(size))
                 if request.get("tool_faults"):
                     return self.reply(422, {"code": "REMOTE_FAULT_INJECTION_UNSUPPORTED"})
-                response = asyncio.run(execute(args.agent, request, args.state, args.documents))
+                future = asyncio.run_coroutine_threadsafe(execute(args.agent, request, args.state, args.documents), loop)
+                try:
+                    response = future.result(timeout=300)
+                except TimeoutError:
+                    future.cancel()
+                    raise
                 self.reply(200, response)
             except Exception as exc:
                 error = safe_error(exc)

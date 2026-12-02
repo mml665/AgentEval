@@ -42,5 +42,6 @@ async def test_external_failure_preserves_collected_span_and_marks_channels_inco
     assert result["observations_complete"] == []
     assert result["trace_spans"][0]["status"] == "error"
     assert result["runtime"]["terminal_evidence_complete"] is False
+    assert result["runtime"]["adapter_sha256"] == service.ADAPTER_SHA256
     persisted = json.loads(next(tmp_path.glob("*-partial.json")).read_text(encoding="utf-8"))
     assert persisted == result

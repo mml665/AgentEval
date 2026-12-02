@@ -1111,6 +1111,9 @@ test('scoring templates keep invalid schema text and show the actual grading met
   await page.goto(`/#/start?project_id=${f.project.id}`);
   await page.getByLabel('访问令牌').fill(token);
   await page.getByRole('button', { name: '进入工作台' }).click();
+  // Initial project loading remounts the wizard. Choose the plugin only after
+  // the requested scope has settled, so this test edits the intended form.
+  await expect(page.getByLabel('当前项目', { exact: true })).toHaveValue(f.project.id);
   await page.getByLabel('部署插件', { exact: true }).selectOption('example.order.v1');
   await page.getByLabel('执行副作用', { exact: true }).selectOption('read_only');
   await page.getByRole('button', { name: '校验接入并继续' }).click();
