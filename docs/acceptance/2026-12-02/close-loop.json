@@ -1,0 +1,957 @@
+{
+  "kind": "developer_component_lifecycle_diagnostic",
+  "source_pilot_revision": "6f837456e7046f523bee09c3a9a47ba3b79b2dc9",
+  "issue_status": "resolved",
+  "gates": {
+    "before_retest": {
+      "policy_version": "release-2.0",
+      "status": "blocked",
+      "reasons": [
+        "SUCCESS_RATE_THRESHOLD"
+      ],
+      "evidence_complete": true,
+      "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+      "baseline_batch_id": "f11206d8-a14d-4629-a74e-82afec8967a3",
+      "candidate_batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+      "baseline_run_id": "e35d0f4f-8741-4c9a-8bd9-cc8869da2636",
+      "candidate_run_id": "65f474f4-0cc7-4b62-b4a0-e20dcabc638b",
+      "blocking_issue_ids": [],
+      "success_rate_delta": -1.0,
+      "gate": {
+        "status": "failed",
+        "reasons": [
+          "SUCCESS_RATE_THRESHOLD"
+        ]
+      },
+      "incompatible_fields": []
+    },
+    "after_retest": {
+      "policy_version": "release-2.0",
+      "status": "ready",
+      "reasons": [],
+      "evidence_complete": true,
+      "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+      "baseline_batch_id": "f11206d8-a14d-4629-a74e-82afec8967a3",
+      "candidate_batch_id": "ab8f5b79-0f82-4e26-8c12-7f8669b7a0f9",
+      "baseline_run_id": "e35d0f4f-8741-4c9a-8bd9-cc8869da2636",
+      "candidate_run_id": "e4fef886-e64a-43a4-a744-ecb1cb40b184",
+      "blocking_issue_ids": [],
+      "success_rate_delta": 0.0,
+      "gate": {
+        "status": "passed",
+        "reasons": []
+      },
+      "incompatible_fields": []
+    },
+    "after_new_grading": {
+      "policy_version": "release-2.0",
+      "status": "insufficient",
+      "reasons": [
+        "NEWER_GRADING_BATCH_EXISTS"
+      ],
+      "evidence_complete": true,
+      "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+      "baseline_batch_id": "f11206d8-a14d-4629-a74e-82afec8967a3",
+      "candidate_batch_id": "ab8f5b79-0f82-4e26-8c12-7f8669b7a0f9",
+      "baseline_run_id": "e35d0f4f-8741-4c9a-8bd9-cc8869da2636",
+      "candidate_run_id": "e4fef886-e64a-43a4-a744-ecb1cb40b184",
+      "blocking_issue_ids": [],
+      "success_rate_delta": 0.0,
+      "gate": {
+        "status": "passed",
+        "reasons": []
+      },
+      "incompatible_fields": []
+    }
+  },
+  "regression_case": {
+    "benchmark_id": "1e248612-066d-4160-b295-cd81e0b79df8",
+    "version": "1",
+    "content_hash": "c4c04fba4cec85ea8bbc982891f16789a32b644c316388d391fde17cf62d323d",
+    "case_count": 1,
+    "id": "c1882043-f37a-467a-893f-4164f085e046",
+    "created_at": "2026-12-02T12:32:14.366167+00:00"
+  },
+  "events": [
+    {
+      "operation": "quality/issues/import",
+      "result": {
+        "items": [
+          {
+            "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+            "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+            "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+            "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+            "title": "case-insensitive-dependency",
+            "category": "output_correctness",
+            "severity": "warning",
+            "kind": "anomaly",
+            "merged_into_id": null,
+            "status": "open",
+            "revision": 0,
+            "owner": "",
+            "assignee_user_id": null,
+            "legacy_owner": null,
+            "confirmed_cause": "",
+            "evidence": {
+              "facts": [
+                {
+                  "kind": "execution",
+                  "status": "completed",
+                  "source": "platform_executor"
+                },
+                {
+                  "kind": "rag",
+                  "instance_id": "recall",
+                  "status": "scored",
+                  "passed": false,
+                  "score": 0.0,
+                  "evidence": {
+                    "metric": "recall",
+                    "ranked": [],
+                    "relevance": {
+                      "fastapi-features.md": 1,
+                      "fastapi-first-steps.md": 0,
+                      "fastapi-deployment.md": 0
+                    }
+                  },
+                  "provenance": {
+                    "schema_version": "1",
+                    "output": {
+                      "source": "agent_self_report",
+                      "independent": false
+                    },
+                    "observations": {
+                      "tool_calls": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "workflow_steps": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "retrieval_results": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      }
+                    },
+                    "trace": {
+                      "source": "execution_wrapper_and_agent_instrumentation",
+                      "independent_business_state": false
+                    },
+                    "environment": {
+                      "source": "platform_environment_adapter",
+                      "independent": true,
+                      "status": "unavailable"
+                    }
+                  },
+                  "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+                  "historical": false
+                }
+              ],
+              "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+              "cause_status": "awaiting_developer_confirmation",
+              "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+              "trace_completeness": "instrumented",
+              "environment_evidence": null,
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              }
+            },
+            "retest_batch_id": null,
+            "regression_version_id": null,
+            "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+            "created_at": "2026-12-02T12:20:13.549956"
+          }
+        ],
+        "source_batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/update",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+        "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+        "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+        "title": "case-insensitive-dependency",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "confirmed",
+        "revision": 1,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Upstream BM25 preserves case; query dependency injection misses Dependency Injection. Candidate casefold normalizes both before tokenization.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "rag",
+              "instance_id": "recall",
+              "status": "scored",
+              "passed": false,
+              "score": 0.0,
+              "evidence": {
+                "metric": "recall",
+                "ranked": [],
+                "relevance": {
+                  "fastapi-features.md": 1,
+                  "fastapi-first-steps.md": 0,
+                  "fastapi-deployment.md": 0
+                }
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+        "created_at": "2026-12-02T12:20:13.549956"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/update",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+        "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+        "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+        "title": "case-insensitive-dependency",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "fix_in_progress",
+        "revision": 2,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Upstream BM25 preserves case; query dependency injection misses Dependency Injection. Candidate casefold normalizes both before tokenization.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "rag",
+              "instance_id": "recall",
+              "status": "scored",
+              "passed": false,
+              "score": 0.0,
+              "evidence": {
+                "metric": "recall",
+                "ranked": [],
+                "relevance": {
+                  "fastapi-features.md": 1,
+                  "fastapi-first-steps.md": 0,
+                  "fastapi-deployment.md": 0
+                }
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+        "created_at": "2026-12-02T12:20:13.549956"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/update",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+        "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+        "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+        "title": "case-insensitive-dependency",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "ready_for_retest",
+        "revision": 3,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Upstream BM25 preserves case; query dependency injection misses Dependency Injection. Candidate casefold normalizes both before tokenization.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "rag",
+              "instance_id": "recall",
+              "status": "scored",
+              "passed": false,
+              "score": 0.0,
+              "evidence": {
+                "metric": "recall",
+                "ranked": [],
+                "relevance": {
+                  "fastapi-features.md": 1,
+                  "fastapi-first-steps.md": 0,
+                  "fastapi-deployment.md": 0
+                }
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+        "created_at": "2026-12-02T12:20:13.549956"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/scope",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+        "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+        "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+        "title": "case-insensitive-dependency",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "ready_for_retest",
+        "revision": 4,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Upstream BM25 preserves case; query dependency injection misses Dependency Injection. Candidate casefold normalizes both before tokenization.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "rag",
+              "instance_id": "recall",
+              "status": "scored",
+              "passed": false,
+              "score": 0.0,
+              "evidence": {
+                "metric": "recall",
+                "ranked": [],
+                "relevance": {
+                  "fastapi-features.md": 1,
+                  "fastapi-first-steps.md": 0,
+                  "fastapi-deployment.md": 0
+                }
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+        "created_at": "2026-12-02T12:20:13.549956",
+        "issue_scope": {
+          "issue_id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+          "agent_id": "ed84c291-df98-479b-bb67-aa4964d3ac35",
+          "benchmark_id": "8a194ef7-6970-4e0b-b551-076e78daefff",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "version_ids": [
+            "0791f213-3a4b-4d53-afaf-44caf51bb09a",
+            "c02289f8-cd2d-407e-8c1a-3c522f66b315"
+          ],
+          "id": "a77eea49-e0a3-42d4-a2a4-5141629201c5",
+          "created_at": "2026-12-02T12:20:13.551513"
+        }
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/evaluations",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "agent_version_id": "c02289f8-cd2d-407e-8c1a-3c522f66b315",
+        "benchmark_version_id": "093a882f-05da-4ac7-9e67-5476aa8ca1c6",
+        "profile_version_id": "02eeea02-3aad-4b8e-829b-29f2df3b517f",
+        "status": "queued",
+        "manifest": {
+          "schema_version": "0.1",
+          "engine_version": "0.15.0",
+          "agent": {
+            "version_id": "c02289f8-cd2d-407e-8c1a-3c522f66b315",
+            "adapter_type": "http",
+            "configuration": {
+              "endpoint": "http://127.0.0.1:9011/component/casefold"
+            },
+            "capabilities": [
+              "retrieval_results"
+            ],
+            "content_hash": "d0ae807201c3d947430c8f5c1bd78da11ee184d8ed3708032e637ffcd5f21ab0",
+            "effects": "read_only"
+          },
+          "benchmark": {
+            "version_id": "093a882f-05da-4ac7-9e67-5476aa8ca1c6",
+            "content_hash": "968bc06dcc1f9d381d22cb48a4e16a8822bfb82ecb7fb1d307f72c27f97bfb7f"
+          },
+          "profile": {
+            "evaluators": [
+              {
+                "instance_id": "recall",
+                "id": "rag",
+                "version": "1.0",
+                "required": true,
+                "hard_constraint": false,
+                "threshold": 1,
+                "config": {
+                  "metric": "recall",
+                  "k": 1
+                }
+              }
+            ],
+            "execution": {
+              "repetitions": 1,
+              "timeout_seconds": 150.0,
+              "max_concurrency": 1,
+              "max_retries": 0,
+              "tool_faults": []
+            },
+            "gate": {
+              "min_decision_coverage": 1,
+              "min_success_rate": 1.0,
+              "max_success_rate_drop": 0,
+              "core_case_keys": [],
+              "min_scoring_coverage": 0,
+              "max_p95_latency_ms": null,
+              "min_latency_samples": 20,
+              "max_tool_error_rate": null,
+              "min_tool_samples": 20
+            },
+            "environment": null
+          },
+          "profile_hash": "f6539158ef8ba88ae7331990bd76bfd59a20ed7cf7022d25b168a523c5f533a7",
+          "environment": {
+            "python": "3.12.13",
+            "platform": "Windows"
+          },
+          "reproducibility": "limited",
+          "execution_mode": "local",
+          "judge": {
+            "endpoint": "",
+            "model": "",
+            "prompt_version": "judge-1.0",
+            "max_calls": 100
+          }
+        },
+        "manifest_hash": "3081b34403ed96ec816b21585091d10f5415ea89cec9ed816e7e911f1b9e9eab",
+        "cancel_requested": false,
+        "initiator": {
+          "kind": "legacy_team",
+          "id": null,
+          "display_name": "历史共享团队身份",
+          "audit_id": "8d5a2328-87b8-43c2-9a90-bf5bfea30457"
+        },
+        "id": "e4fef886-e64a-43a4-a744-ecb1cb40b184",
+        "created_at": "2026-12-02T12:32:13.967988+00:00",
+        "grading_batch_id": "ab8f5b79-0f82-4e26-8c12-7f8669b7a0f9"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/retest",
+      "result": {
+        "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+        "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+        "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+        "case_id": "61edc64e-d253-4abc-8ae7-20b765232d17",
+        "title": "case-insensitive-dependency",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "resolved",
+        "revision": 5,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Upstream BM25 preserves case; query dependency injection misses Dependency Injection. Candidate casefold normalizes both before tokenization.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "rag",
+              "instance_id": "recall",
+              "status": "scored",
+              "passed": false,
+              "score": 0.0,
+              "evidence": {
+                "metric": "recall",
+                "ranked": [],
+                "relevance": {
+                  "fastapi-features.md": 1,
+                  "fastapi-first-steps.md": 0,
+                  "fastapi-deployment.md": 0
+                }
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "57d2f636eb33f323904b05bbeacb5cfbd064f197ab6153a4215425acb0bab59f",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": "ab8f5b79-0f82-4e26-8c12-7f8669b7a0f9",
+        "regression_version_id": null,
+        "id": "57c133cf-9067-4e92-9d74-4be0d0cc2086",
+        "created_at": "2026-12-02T12:20:13.549956"
+      }
+    },
+    {
+      "operation": "quality/issues/57c133cf-9067-4e92-9d74-4be0d0cc2086/regression-case",
+      "result": {
+        "benchmark_id": "1e248612-066d-4160-b295-cd81e0b79df8",
+        "version": "1",
+        "content_hash": "c4c04fba4cec85ea8bbc982891f16789a32b644c316388d391fde17cf62d323d",
+        "case_count": 1,
+        "id": "c1882043-f37a-467a-893f-4164f085e046",
+        "created_at": "2026-12-02T12:32:14.366167+00:00"
+      }
+    },
+    {
+      "operation": "evaluations/e4fef886-e64a-43a4-a744-ecb1cb40b184/regrade",
+      "result": {
+        "run_id": "e4fef886-e64a-43a4-a744-ecb1cb40b184",
+        "revision": 1,
+        "status": "pending",
+        "grading_manifest": {
+          "parent_manifest_hash": "3081b34403ed96ec816b21585091d10f5415ea89cec9ed816e7e911f1b9e9eab",
+          "judge": {
+            "endpoint": "",
+            "model": "",
+            "prompt_version": "judge-1.0",
+            "max_calls": 100
+          },
+          "engine_version": "0.15.0",
+          "evaluators": [
+            {
+              "instance_id": "recall",
+              "id": "rag",
+              "version": "1.0",
+              "required": true,
+              "hard_constraint": false,
+              "threshold": 1,
+              "config": {
+                "metric": "recall",
+                "k": 1
+              }
+            }
+          ],
+          "execution": {
+            "repetitions": 1,
+            "timeout_seconds": 150.0,
+            "max_concurrency": 1,
+            "max_retries": 0,
+            "tool_faults": []
+          },
+          "gate": {
+            "min_decision_coverage": 1,
+            "min_success_rate": 1.0,
+            "max_success_rate_drop": 0,
+            "core_case_keys": [],
+            "min_scoring_coverage": 0,
+            "max_p95_latency_ms": null,
+            "min_latency_samples": 20,
+            "max_tool_error_rate": null,
+            "min_tool_samples": 20
+          },
+          "environment": null
+        },
+        "id": "8d05d461-024e-4d40-9b2d-2da601fc970c",
+        "created_at": "2026-12-02T12:32:14.383306+00:00"
+      }
+    }
+  ],
+  "baseline_report_unchanged": true,
+  "gate_reference": "Original passing casefold run; failing original then compatible passing retest are the candidates.",
+  "issue_severity_note": "Imported warning is not a blocking Issue. The first gate is blocked by the actual failing candidate score.",
+  "limits": [
+    "Copied SQLite database; not PostgreSQL/Celery engineering acceptance",
+    "Fixed development labels, not independently reviewed frozen acceptance labels",
+    "Diagnostic gate thresholds only; not business release approval"
+  ],
+  "export_provenance": {
+    "source_path": ".build/real-agents-20261202/close-loop-03/report.json",
+    "source_sha256": "970c1f52b6c88a00084363dadd64472aa8b25218ca5aae767a59acb0d9c79342",
+    "harness_sha256": "de148f78a74152217293a3f1d01b190d3bbc437c9bffa7a1d95e735a5e28545a",
+    "execution_note": "Working-tree harness diagnostic; not a clean-commit run. Source pilot revision identifies original input only."
+  }
+}

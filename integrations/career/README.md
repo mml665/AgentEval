@@ -63,3 +63,15 @@ Copy-Item integrations/career/provider.env.example $careerEnvFilePath
 - 当前 E2E 只验证空岗位回答这一条约束；JSON Schema / 正则不能证明事实、引用或履历逐项正确。正式业务验收、人工一致性与质量门槛均未通过。
 
 配置与运行结果保存在本机 `.build`，不提交 .env、密钥和原始私人数据。服务结束可在其终端 Ctrl+C；不自动删除数据和失败证据。
+
+## 实际问题闭环诊断
+
+服务运行时，在平台环境执行以下命令。它复制 pilot 数据库，保留原库和历史报告，实际通过 HTTP 重跑独立 BM25，无模型调用。
+
+```powershell
+.venv/Scripts/python.exe -m integrations.career.close_loop `
+  --pilot .build/real-agents-20261202/pilot-hybrid-01 `
+  --output .build/career-close-loop-new
+```
+
+脚本验证异常导入、开发者诊断确认、兼容复测关闭、加入回归集，以及 blocked / ready / insufficient 三态。固定通过运行作门禁参考，依次以原始失败运行及新复测运行作候选；新评分使复测旧批次失效。普通 warning 本身不阻断。标签仍为开发标签，不能称为独立人工验收或真实业务发布批准。

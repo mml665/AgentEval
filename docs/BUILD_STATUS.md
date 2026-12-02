@@ -8,6 +8,8 @@
 
 ## 2026-12-02 真实 Agent 验收：Career 阶段 A
 
+- 继续完成真实 BM25 问题的 Issue 生命周期诊断：复制原试跑库，实际 HTTP 组件复测、兼容关闭、加入回归集，验证失败候选 blocked、通过复测 ready、新评分后旧批次 insufficient。未调用模型，原始报告保持。该项是开发标签诊断，不代替人工冻结集或 CI 生产发布。[闭环证据](acceptance/2026-12-02/close-loop.json)
+
 - 最新 `6f83745` 已修复显式配置被旧系统密钥覆盖，使用 deepseek-v4.1-flash / qwen3.7-text-embedding / qwen3-vl-rerank 三项真实预检通过。76 片段向量/BM25 索引实际执行 10 次向量请求；问答和独立组件均采集到成功的向量/BM25/融合/重排事件，无降级。[最新摘要](acceptance/2026-12-02/hybrid-summary.json)
 - 最新试跑 6 Trial / 3 逻辑任务，保留 BM25 基线失败；5 次 Chat、4,857 输入/903 输出 Token，2 次向量查询、2 次重排。只是小样本开发验证，人工冻结集、事实审查、系统性缺陷及整轮工程验收仍未完成。
 - 最新 `6f83745` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/46880094257) 已通过 233 项 Python、23 项浏览器及 PostgreSQL 集成；源代码、原始报告和下列历史试跑分别固定，不混为同一次实验。
