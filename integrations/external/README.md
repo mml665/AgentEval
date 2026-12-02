@@ -1,0 +1,44 @@
+# GPT Researcher / Browser Use 独立接入
+
+依据用户本轮明确要求，提前推进两个外部项目，不将 Career 未完成的正式业务验收标为完成。源码不迁入平台，两个 Python 环境与三个本机服务互相分离。
+
+固定源码与许可证见 `../career/sources.lock.json`。GPT Researcher 0.17.0 使用 `38bfe681...`；Browser Use 1.0.11 使用 `f109c384...`。浏览器使用本机独立 headless Chromium，不连接个人浏览器，不创建云浏览器。共享模型为已配置的 deepseek-v4.1-flash。
+
+## 安装和运行
+
+在平台根目录运行，已有检出/环境先核对版本，不覆盖。下列配置文件是本机忽略文件，密钥不提交。第三方依赖保持独立；实际安装版本清单随验收摘要提交。
+
+```powershell
+uv venv --python .venv/Scripts/python.exe E:/AgentEval-acceptance-workspaces/researcher-env
+uv pip install --python E:/AgentEval-acceptance-workspaces/researcher-env/Scripts/python.exe E:/AgentEval-acceptance-workspaces/gpt-researcher ddgs==9.16.1
+uv venv --python .venv/Scripts/python.exe E:/AgentEval-acceptance-workspaces/browser-use-env
+uv pip install --python E:/AgentEval-acceptance-workspaces/browser-use-env/Scripts/python.exe E:/AgentEval-acceptance-workspaces/browser-use
+```
+
+分别在独立终端启动（需先按 Career 文档生成固定公开文档快照）：
+
+```powershell
+& E:/AgentEval-acceptance-workspaces/researcher-env/Scripts/python.exe -m integrations.external.service --agent researcher --source E:/AgentEval-acceptance-workspaces/gpt-researcher --env-file .build/real-agents-20261202/provider-new.env --state .build/external-agents/researcher --documents .build/real-agents-20261202/career-state --port 9012
+& E:/AgentEval-acceptance-workspaces/browser-use-env/Scripts/python.exe -m integrations.external.service --agent browser --source E:/AgentEval-acceptance-workspaces/browser-use --env-file .build/real-agents-20261202/provider-new.env --state .build/external-agents/browser --documents .build/real-agents-20261202/career-state --port 9013
+.venv/Scripts/python.exe -m integrations.external.test_site --database .build/external-agents/site.db --port 9014
+```
+
+运行隔离平台诊断，输出目录必须新建；每个 Agent 创建自己的项目、数据集和评分配置：
+
+```powershell
+.venv/Scripts/python.exe -m integrations.external.pilot --output .build/external-agents/new-pilot
+# 只重跑研究：加 --agents researcher；只跑浏览器：加 --agents browser
+```
+
+## 执行和证据边界
+
+- 研究直接执行 `GPTResearcher.conduct_research` 和 `write_report`，使用真实官方文档快照和 keyword 上下文筛选。不是回放报告，也不宣称使用向量检索。联网探索尚未验收。
+- 选定版本的 LangChainDocumentLoader 读取 metadata.title 作为来源，桥接同时提供 title/source URL。上下文原文、摘要及 observer 事件留存。SDK 的 get_research_sources 对此输入模式仍为空，不能假装已有完整来源注册表。
+- 显式配置非思考模式及每次输出上限 6000，研究/报告分别最长 180/90 秒。早期低 Token 上限发生空响应重试及超时，保留失败记录。上游仍有空响应重试行为，时间限制不是金额预算。没有总账单或完整逐模型调用用量。
+- 浏览器使用实际 SDK、真实 Chromium 和完整原生消息转录。最多 8 个模型步骤、120 秒 SDK 运行限制；浏览器启动/关闭不包括在该限制中，平台外层限时 300 秒。关闭 SDK 自评分，不把其 success 当独立事实。
+- 测试站点是真实 HTML/JavaScript + HTTP + SQLite 保存流程，按随机会话隔离。点击实际触发保存，独立 GET 状态验证，并用唯一键防止重复保存。它是构造的文档保存场景，不是完整 Career 岗位网站。
+- 框架转录不等于逐点击事件；observer 也不覆盖全部模型/工具。两个桥接都不声明观察通道完整，未采集的工具/轨迹评分不能记为通过。内部来源是业务框架，不是平台独立观察。
+- 失败保留已采集 Span 和原始错误类型；超时不证明远端停止。桥接串行、平台禁用自动重试，不支持远端 Tool Fault Injection。
+- 当前评分只验证输出非空；不是事实、引用支持性、业务正确率或发布批准。全部开发诊断，未进行独立人工盲评。
+
+真实结果与失败实验索引见 [外部接入报告](../../docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)。结束时 Ctrl+C 关闭各自服务，保留数据。

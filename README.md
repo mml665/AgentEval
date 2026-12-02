@@ -2,6 +2,8 @@
 
 面向大语言模型与智能体研发团队的统一 AI 智能评测平台。
 
+**新增外部真实接入：** GPT Researcher 固定资料研究、Browser Use 真实 Chromium 操作及独立 SQLite 状态核验已运行，共用评测核心且项目隔离。当前仅首轮诊断，完整轨迹、引用支持性和正式业务验收仍待补齐。[实际结果与限制](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
+
 产品升级采用 LLM Evaluation 与 Agent Evaluation 双评测空间，共享项目权限、数据版本、执行调度、评分和证据报告。双空间首期规划为 0.16.0，当前 0.15.0 已交付能力见下表。[产品需求](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格与开发验收](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)
 
 **当前版本 0.15.0 · 最后更新 2026-12-02。** 帮助团队回答新版本是否更好、哪里退化、证据是什么、是否具备发布条件。主线为“接入 → 评测 → 诊断 → 修复 → 回归 → 发布建议”。

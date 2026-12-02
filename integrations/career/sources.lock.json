@@ -37,8 +37,8 @@
         "conclusion": "Conflict recorded; clarify before redistribution"
       },
       "runtime": "Python >=3.12; separate LLM/search/scraper configuration",
-      "integration": "Separate HTTP service planned with research_observer and real source documents",
-      "phase": "source_review_only",
+      "integration": "Independent HTTP 9012 and Python environment; real conduct_research/write_report",
+      "phase": "real_fixed_document_pilot_partial_evidence",
       "source_evidence": [
         "pyproject.toml",
         "LICENSE",
@@ -47,8 +47,9 @@
         "tests/test_research_observability.py"
       ],
       "limits": [
-        "Observer errors are suppressed upstream; some events do not prove complete collection",
-        "No real task executed; wait for Career acceptance before deployment"
+        "Only high-level observer events; incomplete internal trace",
+        "Supplied-document sources registry remains empty; citation support not independently reviewed",
+        "Online exploration not exercised; Career formal acceptance remains incomplete"
       ]
     },
     {
@@ -61,8 +62,8 @@
         "package_metadata": "MIT"
       },
       "runtime": "Python >=3.11,<4; browser-harness 0.1.14; separate browser/test-site environments",
-      "integration": "Pinned 1.0 REPL/CDP engine; distinguish model requests and browser actions",
-      "phase": "source_review_only",
+      "integration": "Independent HTTP 9013, local headless Chromium, controlled persistent site 9014",
+      "phase": "real_local_browser_pilot_partial_evidence",
       "source_evidence": [
         "pyproject.toml",
         "LICENSE",
@@ -71,9 +72,9 @@
         "browser_use/agent/views.py"
       ],
       "limits": [
-        "0.x callbacks and history/screenshots accessors removed",
-        "Actual result.messages and workspace artifacts required; independent persistent test-site verifier not built",
-        "No browser run; wait for Career acceptance"
+        "Real SDK transcript and independent state verified; no complete per-action collector",
+        "Document-save test site is not full Career jobs frontend",
+        "No full business or four-grain acceptance"
       ]
     }
   ]
