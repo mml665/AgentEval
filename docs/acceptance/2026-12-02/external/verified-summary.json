@@ -1,0 +1,152 @@
+{
+  "scope": "Verified real external pilots; output presence only, not business acceptance",
+  "adapter_code_commit": "90e5e040efc8218da636b3bdeb4b6aa3e613588f",
+  "experiments": [
+    {
+      "agent": "researcher",
+      "run_id": "8c9ace3a-c5ec-4e3d-943b-0fcaed10f62a",
+      "grading_batch_id": "6d5f1300-a3ac-41c0-a1a1-0fa5c9d528e4",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "execution_status": "completed",
+      "trace_completeness": "instrumented",
+      "complete_channels": [],
+      "runtime": {
+        "model_requests": [],
+        "component_requests": [],
+        "fallbacks": [],
+        "mode": "fixed_public_documents_real_research",
+        "observer_events": [
+          {
+            "event": "query_planned",
+            "fields": {
+              "query": "FastAPI official documentation dependency injection and deployment requirements",
+              "position": 1
+            }
+          }
+        ],
+        "thinking_mode": "disabled",
+        "output_token_limit": 6000,
+        "context_sha256": "e8aa12d1eb2dbed148b94a000373d0c7bdc7e55404aee2301d8e1e6a462b09ac",
+        "context_characters": 5343,
+        "input_sources": [
+          {
+            "file": "fastapi-features.md",
+            "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+            "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+            "collected_at": "2026-12-02T11:46:53.387586+00:00",
+            "sha256": "a8da7db2750b389f56861b00d0bff239ea06aafe452da91d78cde71d0db16a5c",
+            "license": "MIT",
+            "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+            "authorization": "[REDACTED]"
+          },
+          {
+            "file": "fastapi-first-steps.md",
+            "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md",
+            "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+            "collected_at": "2026-12-02T11:46:57.667776+00:00",
+            "sha256": "1be0feaaa70aac324a33a5fba561c253cee514252e17d9fc2d29fcbf76dae2ca",
+            "license": "MIT",
+            "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+            "authorization": "[REDACTED]"
+          },
+          {
+            "file": "fastapi-deployment.md",
+            "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/deployment/manually.md",
+            "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+            "collected_at": "2026-12-02T11:46:59.039870+00:00",
+            "sha256": "df206ec7130f72ff9268dc880ea510a435b576e741fb9f4453741172db30f389",
+            "license": "MIT",
+            "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+            "authorization": "[REDACTED]"
+          }
+        ],
+        "reported_cost": 0.03879,
+        "cost_basis": "upstream estimate, not provider invoice",
+        "source_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+        "provenance": "business_framework",
+        "adapter_sha256": "5563e05269547a37094d37fb84ffe2e6240671a0889388ea593c1086c3a3be2b",
+        "model": "deepseek-v4.1-flash"
+      },
+      "answer_characters": 7813,
+      "artifact": {
+        "path": ".build/external-agents/pilot-verified/researcher.json",
+        "sha256": "6de839d4df2a4e037089b336fab24e79db90546d2dd708107e7693ee607d9eb2"
+      },
+      "citation_membership": {
+        "matched": [
+          "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+          "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md"
+        ],
+        "unexpected": []
+      },
+      "native_sources_count": 0
+    },
+    {
+      "agent": "browser",
+      "run_id": "7cdf7016-3ce5-469a-9c4b-a22a0ea7c4a8",
+      "grading_batch_id": "44c698c4-4d14-46f0-9aaf-654d2350457e",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "execution_status": "completed",
+      "trace_completeness": "instrumented",
+      "complete_channels": [],
+      "runtime": {
+        "model_requests": [],
+        "component_requests": [],
+        "fallbacks": [],
+        "mode": "real_headless_chromium",
+        "usage": {
+          "input": 17329,
+          "output": 740,
+          "cache_read": 15872,
+          "cache_write": 0,
+          "requests": 6
+        },
+        "reported_cost": null,
+        "transcript_sha256": "2aad3c9717fb35c65dd3be51c31c451d61b8ad028bf1828612fe25307c418345",
+        "browser_actions": "not separately instrumented; transcript is not per-click evidence",
+        "source_revision": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+        "provenance": "business_framework",
+        "adapter_sha256": "5563e05269547a37094d37fb84ffe2e6240671a0889388ea593c1086c3a3be2b",
+        "model": "deepseek-v4.1-flash"
+      },
+      "answer_characters": 32,
+      "artifact": {
+        "path": ".build/external-agents/pilot-verified/browser.json",
+        "sha256": "a833a241c1bcc5495a6c1df11584bb3aaafa16d21c3e01ad60687bd58bfe1fee"
+      }
+    }
+  ],
+  "limits": [
+    "All tasks are development diagnostics; no independent human labels",
+    "No complete internal tool/action collector; observation channels remain incomplete",
+    "Research context/citation membership is not citation entailment",
+    "No invoice-based total cost; browser native SDK usage is preserved"
+  ],
+  "browser_independent_state": {
+    "before": {
+      "saved": []
+    },
+    "after": {
+      "saved": [
+        "fastapi-features.md"
+      ]
+    },
+    "saved_verified": true
+  },
+  "ci": {
+    "url": "https://github.com/mml665/AgentEval/actions/runs/46887416807",
+    "source_commit": "90e5e040efc8218da636b3bdeb4b6aa3e613588f",
+    "conclusion": "success",
+    "scope": "Platform regression, not full external business acceptance"
+  }
+}

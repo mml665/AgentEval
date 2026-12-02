@@ -1,0 +1,3 @@
+﻿agent,trial_id,case_key,repetition_index,verdict,reasons,execution_id,execution_status
+researcher,c0e34457-2c38-4f45-b1a2-09a56fea56e6,researcher-first,0,passed,[],7975a7e5-0762-41a6-b804-91a9e1ba8f7e,completed
+browser,0c8249a7-4728-4972-a2dc-42d647b1df0d,browser-first,0,passed,[],f9f01cb2-6fb3-4b94-a9a7-3fe3ace7449b,completed

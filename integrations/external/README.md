@@ -25,6 +25,8 @@ uv pip install --python E:/AgentEval-acceptance-workspaces/browser-use-env/Scrip
 
 运行隔离平台诊断，输出目录必须新建；每个 Agent 创建自己的项目、数据集和评分配置：
 
+诊断使用独立 SQLite 库，不自动导入当前 Web 工作台。接入既有部署时，将两个服务地址加入该部署的 AGENTEVAL_HTTP_ALLOWLIST，注册 HTTP Agent，端点分别为 http://127.0.0.1:9012/execute 与 http://127.0.0.1:9013/execute；当前内部观察通道不应声明完整。服务需在执行期间保持运行。
+
 ```powershell
 .venv/Scripts/python.exe -m integrations.external.pilot --output .build/external-agents/new-pilot
 # 只重跑研究：加 --agents researcher；只跑浏览器：加 --agents browser
@@ -39,6 +41,7 @@ uv pip install --python E:/AgentEval-acceptance-workspaces/browser-use-env/Scrip
 - 测试站点是真实 HTML/JavaScript + HTTP + SQLite 保存流程，按随机会话隔离。点击实际触发保存，独立 GET 状态验证，并用唯一键防止重复保存。它是构造的文档保存场景，不是完整 Career 岗位网站。
 - 框架转录不等于逐点击事件；observer 也不覆盖全部模型/工具。两个桥接都不声明观察通道完整，未采集的工具/轨迹评分不能记为通过。内部来源是业务框架，不是平台独立观察。
 - 失败保留已采集 Span 和原始错误类型；超时不证明远端停止。桥接串行、平台禁用自动重试，不支持远端 Tool Fault Injection。
+- 服务启动即冻结适配文件摘要，SDK 在持久事件循环上运行，避免跨请求缓存客户端依赖的循环被关闭。
 - 当前评分只验证输出非空；不是事实、引用支持性、业务正确率或发布批准。全部开发诊断，未进行独立人工盲评。
 
 真实结果与失败实验索引见 [外部接入报告](../../docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)。结束时 Ctrl+C 关闭各自服务，保留数据。
