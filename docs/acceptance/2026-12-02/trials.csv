@@ -1,0 +1,6 @@
+﻿experiment,case_key,trial_id,execution_id,verdict,data_type,split,human_review
+workflow-protocol,empty-jobs-llm_autonomy,d94c97e0-1db5-42c8-afef-8c337aa7ca7d,eed8f967-5e5f-4661-af6a-6efbe8387754,passed,constructed_test_data,development,pending
+workflow-protocol,empty-jobs-deterministic_first,2d277f95-9b20-4c80-887b-3e4bfb0e200f,cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce,passed,constructed_test_data,development,pending
+public-document-qa-bm25-control,public-fastapi-dependency,40650817-1b02-49ae-b4e2-51a0524ab351,c984c7c1-4218-4425-96fb-226a44557906,passed,real_public_data,development,pending
+component-normalization,case-insensitive-dependency,638a6d96-5745-4736-83bf-4f836ad9098c,9c5da334-be80-410f-8abd-03c4ae812268,failed,real_public_data,development,pending
+component-casefold,case-insensitive-dependency,c8c10d3b-0bc6-4756-bb4c-73d9459b3a84,08e2eb08-39b2-4c02-8ce8-87439a931191,passed,real_public_data,development,pending

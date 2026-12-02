@@ -1,0 +1,707 @@
+{
+  "kind": "acceptance_index_not_full_business_acceptance",
+  "date": "2026-12-02",
+  "platform_revision": "17578a5bf8624fad4e45737c80eb99492aa4e2c0",
+  "worktree_dirty_at_run": false,
+  "running_bridge": {
+    "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+    "tools": "live_tools",
+    "production_data_loaded": false,
+    "bridge_files_sha256": {
+      "evidence.py": "6da2f4160356b4a1209772cf471054495aa3b7a964d6a3953626f024b1cc3182",
+      "pilot.py": "c64a01e15c75c2d210cfeef52f9d55cf376a8f49264845be18ad8747ee6d34f1",
+      "preflight.py": "bea7b269d84f983eb9aec5f9ccac0b388151e9a3b1a926b3c4e131eb7695e203",
+      "service.py": "249b332a852be32e7dac59af803865febe353cef9832ab0c499dca12a789a4db",
+      "snapshot.py": "f3708385d18f8e368b778947b38e0551faa771fd84d46dd85260c40272cd37fb",
+      "__init__.py": "2cee1a9a95264659d1f9d22ca5acd422443a7b5e64554a54fe11d0334df4c33a"
+    },
+    "model": "deepseek-v4.1-flash"
+  },
+  "acceptance": {
+    "integration": "partial",
+    "evaluation_validity": "insufficient_evidence",
+    "business_threshold": "insufficient_evidence"
+  },
+  "limits": [
+    "SQLite local coordinator; not PostgreSQL/Redis/Celery acceptance",
+    "Constructed empty workflow state is not a real business sample",
+    "Public-document QA and component use BM25-only control; not hybrid retrieval",
+    "Development labels; not frozen acceptance or independent human review",
+    "One trial per case; no stability estimate",
+    "Diagnostic recall threshold 1; not a business release threshold"
+  ],
+  "preflight": {
+    "kind": "real_provider_preflight",
+    "created_at": "2026-12-02T11:46:02.610079+00:00",
+    "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+    "credential_present": true,
+    "model": "deepseek-v4.1-flash",
+    "embedding_model": "qwen3.7-text-embedding",
+    "python": "3.10.20",
+    "budget": {
+      "chat_requests": 1,
+      "embedding_requests": 1,
+      "rerank_requests": 1,
+      "automatic_retries": 0,
+      "monetary_cost": null,
+      "cost_note": "No verified provider price or invoice supplied; do not infer zero cost."
+    },
+    "dependencies": {
+      "langchain-core": "1.4.0",
+      "langchain-openai": "1.2.2",
+      "langchain-chroma": "1.1.0",
+      "chromadb": "1.5.9",
+      "rank-bm25": "0.2.2",
+      "jieba": "0.42.1"
+    },
+    "checks": [
+      {
+        "name": "embedding",
+        "status": "failed",
+        "error": {
+          "type": "RuntimeError",
+          "http_status": 403,
+          "provider_code": "AllocationQuota.FreeTierOnly"
+        },
+        "elapsed_seconds": 0.203
+      },
+      {
+        "name": "chat",
+        "status": "ok",
+        "usage": {
+          "input_tokens": 35,
+          "output_tokens": 12,
+          "total_tokens": 47,
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 9
+          }
+        },
+        "elapsed_seconds": 1.703
+      },
+      {
+        "name": "rerank",
+        "status": "failed",
+        "error": {
+          "type": "HTTPError",
+          "http_status": 403,
+          "provider_code": "AccessDenied"
+        },
+        "elapsed_seconds": 0.204
+      }
+    ],
+    "ready_for_live_pilot": false,
+    "acceptance": {
+      "integration": "insufficient_evidence",
+      "evaluation_validity": "not_run",
+      "business_threshold": "not_run"
+    }
+  },
+  "public_sources": {
+    "data_type": "real_public_data",
+    "sources": [
+      {
+        "file": "fastapi-features.md",
+        "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+        "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+        "collected_at": "2026-12-02T11:46:53.387586+00:00",
+        "sha256": "a8da7db2750b389f56861b00d0bff239ea06aafe452da91d78cde71d0db16a5c",
+        "license": "MIT",
+        "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+        "authorization": "Public official technical documentation; local evaluation snapshot"
+      },
+      {
+        "file": "fastapi-first-steps.md",
+        "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md",
+        "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+        "collected_at": "2026-12-02T11:46:57.667776+00:00",
+        "sha256": "1be0feaaa70aac324a33a5fba561c253cee514252e17d9fc2d29fcbf76dae2ca",
+        "license": "MIT",
+        "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+        "authorization": "Public official technical documentation; local evaluation snapshot"
+      },
+      {
+        "file": "fastapi-deployment.md",
+        "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/deployment/manually.md",
+        "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+        "collected_at": "2026-12-02T11:46:59.039870+00:00",
+        "sha256": "df206ec7130f72ff9268dc880ea510a435b576e741fb9f4453741172db30f389",
+        "license": "MIT",
+        "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+        "authorization": "Public official technical documentation; local evaluation snapshot"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment": "workflow-protocol",
+      "run_id": "81dbec62-6d61-45b3-8160-ad45fd2e131f",
+      "grading_batch_id": "7639d760-7316-4c97-8a04-190175de6551",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "trials": [
+        {
+          "case_key": "empty-jobs-llm_autonomy",
+          "trial_id": "d94c97e0-1db5-42c8-afef-8c337aa7ca7d",
+          "execution_id": "eed8f967-5e5f-4661-af6a-6efbe8387754",
+          "verdict": "passed",
+          "trace_id": "076ba2276a8743425f23066ee37eff36",
+          "trace_completeness": "instrumented",
+          "span_count": 5,
+          "steps": [
+            "list_jobs"
+          ],
+          "tools": [
+            {
+              "name": "list_jobs",
+              "call_id": "call_7950a5c1948d44e4b6c25de1",
+              "span_id": "f9664b4bbdd14cfa",
+              "selection_origin": "model",
+              "model_request_span_id": "df1d1c55e79d4d4a",
+              "status": "ok"
+            }
+          ],
+          "runtime": {
+            "model_requests": [
+              {
+                "span_id": "df1d1c55e79d4d4a",
+                "model": "deepseek-v4.1-flash",
+                "status": "ok",
+                "temperature": 0,
+                "max_output_tokens": 1500,
+                "automatic_retries": 0,
+                "response_id": "lc_run--01a236a4-418a-7841-b57b-2780709f5647-0",
+                "usage": {
+                  "input_tokens": 981,
+                  "output_tokens": 31,
+                  "total_tokens": 1012,
+                  "input_token_details": {
+                    "cache_read": 896
+                  },
+                  "output_token_details": {}
+                },
+                "tool_calls": [
+                  {
+                    "id": "call_7950a5c1948d44e4b6c25de1",
+                    "name": "list_jobs"
+                  }
+                ]
+              },
+              {
+                "span_id": "2bc9828a4e00424b",
+                "model": "deepseek-v4.1-flash",
+                "status": "ok",
+                "temperature": 0,
+                "max_output_tokens": 1500,
+                "automatic_retries": 0,
+                "response_id": "lc_run--01a236a4-45f2-7901-ae2c-e5e08e4e3182-0",
+                "usage": {
+                  "input_tokens": 1028,
+                  "output_tokens": 111,
+                  "total_tokens": 1139,
+                  "input_token_details": {
+                    "cache_read": 896
+                  },
+                  "output_token_details": {
+                    "reasoning": 10
+                  }
+                },
+                "tool_calls": []
+              }
+            ],
+            "fallbacks": [],
+            "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+            "routing_mode": "llm_autonomy",
+            "tool_mode": "live_tools",
+            "configured_retrieval_mode": "hybrid_live",
+            "retrieval_mode": "not_invoked",
+            "observed_retrieval_stages": [],
+            "state_isolation": "fresh_sqlite_per_request"
+          }
+        },
+        {
+          "case_key": "empty-jobs-deterministic_first",
+          "trial_id": "2d277f95-9b20-4c80-887b-3e4bfb0e200f",
+          "execution_id": "cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce",
+          "verdict": "passed",
+          "trace_id": "9afe732a3eebc2d1c91a8d20eed0aa42",
+          "trace_completeness": "instrumented",
+          "span_count": 3,
+          "steps": [
+            "list_jobs"
+          ],
+          "tools": [
+            {
+              "name": "list_jobs",
+              "call_id": "program-4dfa5931be0345d387ddd0d3e6c13c6e",
+              "span_id": "306cd7cdae0945b7",
+              "selection_origin": "program",
+              "model_request_span_id": null,
+              "status": "ok"
+            }
+          ],
+          "runtime": {
+            "model_requests": [],
+            "fallbacks": [],
+            "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+            "routing_mode": "deterministic_first",
+            "tool_mode": "live_tools",
+            "configured_retrieval_mode": "hybrid_live",
+            "retrieval_mode": "not_invoked",
+            "observed_retrieval_stages": [],
+            "state_isolation": "fresh_sqlite_per_request"
+          }
+        }
+      ],
+      "scores": [
+        {
+          "execution_id": "cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce",
+          "evaluator_id": "tool_call",
+          "instance_id": "individual_call",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce",
+          "evaluator_id": "tool_selection",
+          "instance_id": "selection",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce",
+          "evaluator_id": "trajectory",
+          "instance_id": "sequence",
+          "granularity": "trajectory",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "cc1f2e1a-e65e-4b79-9af8-94cc9dc5fbce",
+          "evaluator_id": "json_schema",
+          "instance_id": "empty_answer",
+          "granularity": "e2e",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "eed8f967-5e5f-4661-af6a-6efbe8387754",
+          "evaluator_id": "tool_call",
+          "instance_id": "individual_call",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "eed8f967-5e5f-4661-af6a-6efbe8387754",
+          "evaluator_id": "tool_selection",
+          "instance_id": "selection",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "eed8f967-5e5f-4661-af6a-6efbe8387754",
+          "evaluator_id": "trajectory",
+          "instance_id": "sequence",
+          "granularity": "trajectory",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "eed8f967-5e5f-4661-af6a-6efbe8387754",
+          "evaluator_id": "json_schema",
+          "instance_id": "empty_answer",
+          "granularity": "e2e",
+          "grading_status": "scored",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "experiment": "public-document-qa-bm25-control",
+      "run_id": "b8e9a363-b371-444f-b99f-e9de5b8962bb",
+      "grading_batch_id": "e9cf57f3-c016-42cb-b871-edaa4443474a",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "trials": [
+        {
+          "case_key": "public-fastapi-dependency",
+          "trial_id": "40650817-1b02-49ae-b4e2-51a0524ab351",
+          "execution_id": "c984c7c1-4218-4425-96fb-226a44557906",
+          "verdict": "passed",
+          "trace_id": "3b25f56c8d44365e82ffbcc4eb062f83",
+          "trace_completeness": "instrumented",
+          "span_count": 7,
+          "steps": [
+            "ask_knowledge"
+          ],
+          "tools": [
+            {
+              "name": "ask_knowledge",
+              "call_id": "call_96762fdc18494d4a9a0c0cbc",
+              "span_id": "98ea18d85e1a46e9",
+              "selection_origin": "model",
+              "model_request_span_id": "de070e84589e48a6",
+              "status": "ok"
+            }
+          ],
+          "runtime": {
+            "model_requests": [
+              {
+                "span_id": "de070e84589e48a6",
+                "model": "deepseek-v4.1-flash",
+                "status": "ok",
+                "temperature": 0,
+                "max_output_tokens": 1500,
+                "automatic_retries": 0,
+                "response_id": "lc_run--01a236a4-4d71-71d1-b4ef-a01c2de337f5-0",
+                "usage": {
+                  "input_tokens": 1009,
+                  "output_tokens": 88,
+                  "total_tokens": 1097,
+                  "input_token_details": {
+                    "cache_read": 896
+                  },
+                  "output_token_details": {
+                    "reasoning": 20
+                  }
+                },
+                "tool_calls": [
+                  {
+                    "id": "call_96762fdc18494d4a9a0c0cbc",
+                    "name": "ask_knowledge"
+                  }
+                ]
+              },
+              {
+                "span_id": "a8d5b5aaff534333",
+                "model": "deepseek-v4.1-flash",
+                "status": "ok",
+                "temperature": 0,
+                "max_output_tokens": 1500,
+                "automatic_retries": 0,
+                "response_id": "lc_run--01a236a4-53e4-7250-b3a6-0274362c19dd-0",
+                "usage": {
+                  "input_tokens": 2379,
+                  "output_tokens": 389,
+                  "total_tokens": 2768,
+                  "input_token_details": {
+                    "cache_read": 0
+                  },
+                  "output_token_details": {
+                    "reasoning": 273
+                  }
+                },
+                "tool_calls": []
+              },
+              {
+                "span_id": "17db00bfad7c471d",
+                "model": "deepseek-v4.1-flash",
+                "status": "ok",
+                "temperature": 0,
+                "max_output_tokens": 1500,
+                "automatic_retries": 0,
+                "response_id": "lc_run--01a236a4-5fda-7151-8c88-652257ee6fc9-0",
+                "usage": {
+                  "input_tokens": 1212,
+                  "output_tokens": 392,
+                  "total_tokens": 1604,
+                  "input_token_details": {
+                    "cache_read": 896
+                  },
+                  "output_token_details": {
+                    "reasoning": 108
+                  }
+                },
+                "tool_calls": []
+              }
+            ],
+            "fallbacks": [],
+            "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+            "routing_mode": "llm_autonomy",
+            "tool_mode": "live_tools",
+            "configured_retrieval_mode": "bm25_only_control",
+            "retrieval_mode": "bm25_only_control",
+            "observed_retrieval_stages": [
+              {
+                "stage": "retrieval.bm25_only_control",
+                "status": "ok"
+              }
+            ],
+            "state_isolation": "fresh_sqlite_per_request"
+          }
+        }
+      ],
+      "scores": [
+        {
+          "execution_id": "c984c7c1-4218-4425-96fb-226a44557906",
+          "evaluator_id": "tool_call",
+          "instance_id": "call",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "c984c7c1-4218-4425-96fb-226a44557906",
+          "evaluator_id": "tool_selection",
+          "instance_id": "selection",
+          "granularity": "tool",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "c984c7c1-4218-4425-96fb-226a44557906",
+          "evaluator_id": "trajectory",
+          "instance_id": "sequence",
+          "granularity": "trajectory",
+          "grading_status": "scored",
+          "score": 1.0
+        },
+        {
+          "execution_id": "c984c7c1-4218-4425-96fb-226a44557906",
+          "evaluator_id": "json_schema",
+          "instance_id": "citation_presence_only",
+          "granularity": "e2e",
+          "grading_status": "scored",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "experiment": "component-normalization",
+      "run_id": "8611079b-ce05-46f0-97aa-c39182cdc34e",
+      "grading_batch_id": "ad761c2d-760d-4bea-b048-d98089a1d10f",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "trials": [
+        {
+          "case_key": "case-insensitive-dependency",
+          "trial_id": "638a6d96-5745-4736-83bf-4f836ad9098c",
+          "execution_id": "9c5da334-be80-410f-8abd-03c4ae812268",
+          "verdict": "failed",
+          "trace_id": "ff84738ce4394f1e300665553f3861e3",
+          "trace_completeness": "instrumented",
+          "span_count": 2,
+          "steps": [],
+          "tools": [],
+          "runtime": {
+            "model_requests": [],
+            "fallbacks": [],
+            "component": "career.BM25Index",
+            "mode": "bm25_only_control",
+            "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+            "independent_invocation": true,
+            "token_normalization": "upstream"
+          }
+        }
+      ],
+      "scores": [
+        {
+          "execution_id": "9c5da334-be80-410f-8abd-03c4ae812268",
+          "evaluator_id": "rag",
+          "instance_id": "recall",
+          "granularity": "component",
+          "grading_status": "scored",
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "experiment": "component-casefold",
+      "run_id": "a321bb1a-6a37-49e8-b907-26bba3892577",
+      "grading_batch_id": "cbc7624f-3e14-4bdd-af3c-892a4279ba19",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "trials": [
+        {
+          "case_key": "case-insensitive-dependency",
+          "trial_id": "c8c10d3b-0bc6-4756-bb4c-73d9459b3a84",
+          "execution_id": "08e2eb08-39b2-4c02-8ce8-87439a931191",
+          "verdict": "passed",
+          "trace_id": "5b61da3aa7c49df34c35d2e56cee0d4d",
+          "trace_completeness": "instrumented",
+          "span_count": 2,
+          "steps": [],
+          "tools": [],
+          "runtime": {
+            "model_requests": [],
+            "fallbacks": [],
+            "component": "career.BM25Index",
+            "mode": "bm25_only_control",
+            "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+            "independent_invocation": true,
+            "token_normalization": "casefold"
+          }
+        }
+      ],
+      "scores": [
+        {
+          "execution_id": "08e2eb08-39b2-4c02-8ce8-87439a931191",
+          "evaluator_id": "rag",
+          "instance_id": "recall",
+          "granularity": "component",
+          "grading_status": "scored",
+          "score": 1.0
+        }
+      ]
+    }
+  ],
+  "local_artifacts": [
+    {
+      "path": ".build/real-agents-20261202/preflight-deepseek.json",
+      "sha256": "7e6056daf12ca5239231cedcc1feaac56a3f60fc241efe6ea567ce8ce1520499",
+      "bytes": 1783
+    },
+    {
+      "path": ".build/real-agents-20261202/career-state/sources.json",
+      "sha256": "3449ba72ec459c5858ae12cf758b33e2f1f7c26c4c9287731384062f7e38d6d1",
+      "bytes": 1963
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-01/report.json",
+      "sha256": "b6ae0797ddf0af0baa6b9b92335dd9356abc0bce466f7ef12be3d91a7e20a30c",
+      "bytes": 96621
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-01/trials.csv",
+      "sha256": "fcb9323acbf28894553d3835e29b4274749d1a4cc39b2d4c8de76f398522c6e0",
+      "bytes": 759
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-02/report.json",
+      "sha256": "50cd3ad134d524e8d4a70e9f989e7a2c266232e3f658feb07abea97ceba4ae39",
+      "bytes": 158695
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-02/trials.csv",
+      "sha256": "35bf068c77f4e22353bfede1e9d4e7a0382e9f72671341aab958f0e728d5c615",
+      "bytes": 759
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-03/report.json",
+      "sha256": "f18cf92fdf1bbe10aba94e4e110dacb2bd2cc582fedecac4b0f43f28648c638c",
+      "bytes": 215036
+    },
+    {
+      "path": ".build/real-agents-20261202/pilot-03/trials.csv",
+      "sha256": "b305a4a5233a0d3eae1e570d7116238d31515a0e3e6f58e658cd52f293ddba03",
+      "bytes": 936
+    },
+    {
+      "path": ".build/career-preflight.json",
+      "sha256": "724396eecd3a2f7f7f5bdee7213d636775a635044c3fa298b8ef9dbd8cd3d352",
+      "bytes": 603
+    }
+  ],
+  "component_regression": {
+    "compatible": true,
+    "fixed_cases": [
+      "case-insensitive-dependency"
+    ],
+    "new_failures": [],
+    "uncertain_cases": [],
+    "gate": {
+      "status": "passed",
+      "reasons": []
+    }
+  },
+  "latest_pilot_model_usage": {
+    "model_requests": 5,
+    "input_tokens": 6609,
+    "output_tokens": 1011,
+    "cache_read_tokens": 3584,
+    "cost": null
+  },
+  "provider_endpoints": {
+    "chat": {
+      "scheme": "https",
+      "host": "dashscope.aliyuncs.com",
+      "path": "/compatible-mode/v1"
+    },
+    "embedding": {
+      "scheme": "https",
+      "host": "dashscope.aliyuncs.com",
+      "path": "/api/v1/services/embeddings/text-embedding/text-embedding"
+    },
+    "rerank": {
+      "scheme": "https",
+      "host": "dashscope.aliyuncs.com",
+      "path": "/api/v1/services/reranker/text-reranking/text-reranking"
+    }
+  },
+  "preliminary_provider_checks": {
+    "credential_present": true,
+    "chat_model": "glm-5.2",
+    "embedding_model": "qwen3.7-text-embedding",
+    "checks": [
+      {
+        "name": "embedding",
+        "status": "failed",
+        "seconds": 0.281,
+        "error_type": "RuntimeError",
+        "http_status": null
+      },
+      {
+        "name": "chat",
+        "status": "failed",
+        "seconds": 1.719,
+        "error_type": "PermissionDeniedError",
+        "http_status": 403
+      },
+      {
+        "name": "rerank",
+        "status": "failed",
+        "seconds": 0.203,
+        "error_type": "HTTPError",
+        "http_status": 403
+      }
+    ]
+  },
+  "network_diagnostics": {
+    "source": "interactive_tool_output",
+    "embedding_probes": [
+      {
+        "trust_env": true,
+        "http_status": 403,
+        "provider_code": "AllocationQuota.FreeTierOnly"
+      },
+      {
+        "trust_env": false,
+        "http_status": 403,
+        "provider_code": "AllocationQuota.FreeTierOnly"
+      }
+    ],
+    "usage": null,
+    "note": "Connectivity diagnosis only, not business evaluation; no token or monetary estimate available."
+  },
+  "platform_ci": {
+    "url": "https://github.com/mml665/AgentEval/actions/runs/46877538454",
+    "source_revision": "17578a5bf8624fad4e45737c80eb99492aa4e2c0",
+    "conclusion": "success",
+    "python_tests_passed": 226,
+    "browser_tests_passed": 23,
+    "postgres_integration": "success",
+    "scope": "Platform regression; not complete real-agent business acceptance"
+  }
+}

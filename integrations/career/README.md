@@ -33,11 +33,12 @@ $careerStatePath = '.build/career-new-trial'
 .venv/Scripts/python.exe -m integrations.career.pilot --include-model --output .build/career-pilot-new
 ```
 
-预检失败退出码为 2，完整混合检索验收不能继续记为通过。额度或权限未解决时仍可运行最后的**诊断**：其中 Agent 仅查询空岗位库；组件仅使用 BM25 对照，不调用向量或重排。脚本写入 `report.json`、`trials.csv` 及隔离 `platform.db`；目录不得复用，旧实验和失败记录不会被覆盖。
+预检失败退出码为 2，完整混合检索验收不能继续记为通过。额度或权限未解决时仍可运行最后的**诊断**：Agent 查询空岗位库，启用 include-model 还会实际检索公开文档并调用模型问答；公开问答和独立组件均明确使用 BM25 对照，不调用向量或重排，不回放工具输出。脚本写入 `report.json`、`trials.csv` 及隔离 `platform.db`；目录不得复用，旧实验和失败记录不会被覆盖。
 
 ## 实际执行与证据边界
 
 - `/execute` 调用实际 CareerAgent / CareerStore / 工具。每个请求新建 SQLite 隔离库，不载入生产岗位、履历和历史记忆。不支持向真实招聘系统投递。
+- input.retrieval_mode 默认 hybrid_live；bm25_only_control 必须显式选择。后者真正执行上游 BM25Index，之后仍使用上游问答提示和真实模型；仅作控制实验，不能归入正式完整检索通过数。
 - `llm_autonomy` 显式关闭确定性策略；记录模型请求 ID、Token、工具原始 ID 与选择来源。`deterministic_first` 可能进入模型兜底，实际模型请求单独记录，不能认为该模式完全不花费 Token。
 - 最多 4 个外层 Agent 回合、每次模型输出最多 1,500 Token、单次模型请求 30 秒且无自动重试、每次尝试最多 8 次聊天请求。只限制聊天；完整索引成本及提供商价格需要另行预算，当前无已核实金额，不将未知费用写为零。
 - 实际工具入口记录参数、完整返回、时间、异常；内部 Trace 来源为 `business_instrumentation`，HTTP 平台封装不构成对内部过程的独立观察。工具执行只挂接实际采集事件，不从最终回答反推。

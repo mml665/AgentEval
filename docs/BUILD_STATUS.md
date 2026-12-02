@@ -10,6 +10,8 @@
 
 - 暂停无关扩展，新增独立部署的 Career HTTP 适配、固定版本公开文档快照、限额预检及真实协议/组件诊断；不迁入第三方业务代码，不读取私人履历或生产状态。
 - 用户指定 deepseek-v4.1-flash 实际完成模型自主工具调用，规则路由另列。独立 BM25 复现英文大小写问题，单因素规范化候选在同一开发用例上修复漏召回，平台保存逐调用证据及回归结果。
+- 固定 `17578a5` 干净工作区试跑含真实公开文档问答 BM25 对照，共 5 个 Trial / 3 个逻辑任务，5 次 Chat、6,609 输入/1,011 输出 Token，费用未知。[可追溯摘要](acceptance/2026-12-02/summary.json)；完整结果和早期失败证据留本机 .build。225 项全量及最终 11 项适配专项回归通过，远端结果以 CI 为准。
+- `17578a5` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/46877538454) 已成功：226 项 Python、23 项浏览器及 PostgreSQL 集成通过。这不等同于真实业务/三项目整轮验收通过。
 - 向量 qwen3.7-text-embedding 返回 403 / AllocationQuota.FreeTierOnly；gte-rerank 返回 403 / AccessDenied，完整混合检索未通过。没有两人独立标签，不能报告 100 条正式业务验收、Judge 一致性或发布达标。
 - GPT Researcher / Browser Use 仅固定源码、许可和适配差距审查，遵循 Career 完整验收后再部署的顺序。应用版本保持 0.15.0。[阶段结论与差距](REAL_AGENT_ACCEPTANCE_REVIEW_2026-12-02.md) · [复现](../integrations/career/README.md)
 
