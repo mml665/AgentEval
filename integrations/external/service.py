@@ -52,7 +52,8 @@ async def execute_recorded(kind, request, root, documents, recorder):
                       "SMART_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "STRATEGIC_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "CONTEXT_FILTER": "keyword", "MAX_ITERATIONS": 1, "MAX_SUBTOPICS": 1,
-                      "FAST_TOKEN_LIMIT": 1500, "SMART_TOKEN_LIMIT": 2500, "STRATEGIC_TOKEN_LIMIT": 1500,
+                      "FAST_TOKEN_LIMIT": 6000, "SMART_TOKEN_LIMIT": 6000, "STRATEGIC_TOKEN_LIMIT": 6000,
+                      "LLM_KWARGS": {"extra_body": {"enable_thinking": False}, "max_retries": 0},
                       "TOTAL_WORDS": 250, "RETRIEVER": "duckduckgo", "MAX_SEARCH_RESULTS_PER_QUERY": 2}
             path = attempt / "config.json"
             path.write_text(json.dumps(config), encoding="utf-8")
@@ -68,6 +69,7 @@ async def execute_recorded(kind, request, root, documents, recorder):
             answer = await asyncio.wait_for(agent.write_report(), 90)
             output = {"answer": answer, "sources": agent.get_research_sources()}
             runtime = {"mode": "fixed_public_documents_real_research", "observer_events": events,
+                       "thinking_mode": "disabled", "output_token_limit": 6000,
                        "context_sha256": hashlib.sha256(context.encode()).hexdigest(), "context_characters": len(context),
                        "input_sources": manifest["sources"],
                        "reported_cost": agent.research_costs, "cost_basis": "upstream estimate, not provider invoice"}
