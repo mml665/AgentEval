@@ -1,0 +1,7 @@
+{
+  "schema": "0012",
+  "restored_human_reviews": 2,
+  "restored_published_regression_lineages": 1,
+  "roundtrip": "passed",
+  "no_source_mutation": true
+}

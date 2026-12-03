@@ -17,6 +17,10 @@ test('persisted repair publishes expectations and launches a new run before reso
   const flow=page.getByRole('region',{name:'正式修复与复测'});
   await flow.getByLabel('正式复核结论',{exact:true}).selectOption('failed');
   await flow.getByLabel('复核理由',{exact:true}).fill('自动页面验证：原结果与已冻结订单状态不一致。');
+  const resumeURL=page.url();page.once('dialog',dialog=>dialog.dismiss());
+  await page.evaluate(()=>{window.location.hash='/overview';});
+  await expect(page).toHaveURL(resumeURL);await expect(flow.getByLabel('复核理由',{exact:true})).toHaveValue('自动页面验证：原结果与已冻结订单状态不一致。');
+  page.once('dialog',dialog=>dialog.dismiss());await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeVisible();
   await flow.getByRole('button',{name:'暂存复核，稍后继续',exact:true}).click();await expect(flow.getByRole('status')).toContainText('已保存');
   await page.reload();await login();await expect(flow.getByLabel('复核理由',{exact:true})).toHaveValue('自动页面验证：原结果与已冻结订单状态不一致。');
   await flow.getByRole('button',{name:'提交复核意见',exact:true}).click();
