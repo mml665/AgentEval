@@ -51,6 +51,9 @@ test('login rejects invalid token, then completes real evaluation, evidence and 
   await page.getByLabel('用例结果筛选').selectOption('bad');
   await expect(page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '用例执行结果' }) }).locator('tbody tr')).toHaveCount(1);
   await page.getByRole('button', { name: '查看证据' }).click();
+  await expect(page.getByRole('region', { name: '观测通道覆盖' })).toContainText('模型请求');
+  await expect(page.getByRole('region', { name: '观测通道覆盖' })).toContainText('浏览器动作');
+  await expect(page.getByRole('region', { name: '观测通道覆盖' })).toContainText('未采集');
   await page.getByRole('dialog').getByText('原始过程观测', { exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('get_order');
   await expect(page.getByRole('dialog')).toContainText('processing');

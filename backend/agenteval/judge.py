@@ -27,7 +27,7 @@ class Decision(BaseModel):
     needs_review: bool
 
 
-def judge(spec, case, response, settings, coordinator, work_id, owner, epoch, batch_id, execution_id):
+def judge(spec, case, response, settings, coordinator, work_id, owner, epoch, batch_id, execution_id, environment_evidence=None):
     if not settings.judge_endpoint or not settings.judge_model:
         return result(spec, "evaluator_error", explanation="JUDGE_NOT_CONFIGURED")
     from agenteval.evaluators import metadata
@@ -41,6 +41,12 @@ def judge(spec, case, response, settings, coordinator, work_id, owner, epoch, ba
         return result(spec, "missing_evidence", explanation="Judge subject or reference is absent")
     payload = {"rubric": spec.config["rubric"], "input": case["input"],
                "reference": reference, "answer": answer}
+    if spec.config.get("include_environment_state"):
+        evidence = environment_evidence or {}
+        if (evidence.get("status") != "observed" or evidence.get("source") != "independent_environment_adapter"
+                or evidence.get("state_hash") != digest(evidence.get("state"))):
+            return result(spec, "missing_evidence", explanation="Independent environment state unavailable or invalid")
+        payload["independent_environment"] = {key: evidence[key] for key in ("source", "state", "state_hash")}
     content = canonical(payload)
     if len(content.encode()) > 48000:
         return result(spec, "missing_evidence", explanation="Judge input exceeds 48 KB; evidence was not silently truncated")

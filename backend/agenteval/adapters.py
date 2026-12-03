@@ -48,11 +48,13 @@ def validate_agent_config(adapter_type, configuration, settings):
         if set(configuration) != {"plugin_id"} or configuration["plugin_id"] not in registry:
             raise ValueError("Only deployment-registered plugin_id values are supported")
     else:
-        if "endpoint" not in configuration or set(configuration) - {"endpoint", "credential_version_id"}:
+        if "endpoint" not in configuration or set(configuration) - {"endpoint", "credential_version_id", "execution_control"}:
             raise ValueError("HTTP accepts endpoint and optional credential_version_id; inline secrets are forbidden")
         if "credential_version_id" in configuration and (not isinstance(configuration["credential_version_id"], str) or not configuration["credential_version_id"]):
             raise ValueError("credential_version_id must be a registered immutable reference")
         validate_url(configuration["endpoint"], settings)
+        if configuration.get('execution_control') not in (None, 'agenteval.remote.v1'):
+            raise ValueError('Unknown remote execution control protocol')
 
 
 def validate_url(url, settings):
@@ -129,17 +131,24 @@ async def invoke(adapter_type, configuration, request, timeout, settings, trace_
     else:
         if configuration.get("credential_version_id") and not headers:
             raise AgentFailure("Credential reference was not resolved", code="CREDENTIAL_UNAVAILABLE")
-        async with httpx.AsyncClient(timeout=timeout, follow_redirects=False, trust_env=False) as client:
-            async with client.stream("POST", configuration["endpoint"], json=request, headers=headers or {}) as response:
-                if response.status_code != 200:
-                    code = "HTTP_AUTH_REJECTED" if response.status_code == 401 else "HTTP_PERMISSION_DENIED" if response.status_code == 403 else "HTTP_REDIRECT_REJECTED" if 300 <= response.status_code < 400 else "HTTP_AGENT_STATUS_ERROR"
-                    raise AgentFailure("HTTP Agent rejected the request", code=code)
-                data = bytearray()
-                async for chunk in response.aiter_bytes():
-                    data.extend(chunk)
-                    if len(data) > MAX_OUTPUT_BYTES:
-                        raise AgentFailure("Agent output exceeded 1 MiB")
-                raw = bytes(data)
+        try:
+            async with httpx.AsyncClient(timeout=timeout, follow_redirects=False, trust_env=False) as client:
+                async with client.stream("POST", configuration["endpoint"], json=request, headers=headers or {}) as response:
+                    if response.status_code != 200:
+                        code = "HTTP_AUTH_REJECTED" if response.status_code == 401 else "HTTP_PERMISSION_DENIED" if response.status_code == 403 else "HTTP_REDIRECT_REJECTED" if 300 <= response.status_code < 400 else "HTTP_AGENT_STATUS_ERROR"
+                        raise AgentFailure("HTTP Agent rejected the request", code=code)
+                    data = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        data.extend(chunk)
+                        if len(data) > MAX_OUTPUT_BYTES:
+                            raise AgentFailure("Agent output exceeded 1 MiB")
+                    raw = bytes(data)
+        except (asyncio.CancelledError, httpx.TimeoutException):
+            if configuration.get('execution_control') == 'agenteval.remote.v1':
+                state = await cancel_remote(configuration, request, headers or {})
+                if trace_buffer is not None and hasattr(trace_buffer, 'remote_control'):
+                    trace_buffer.remote_control.update(state)
+            raise
     try:
         response = json.loads(raw)
         if headers:
@@ -155,4 +164,29 @@ async def invoke(adapter_type, configuration, request, timeout, settings, trace_
         return response
     except (ValueError, TypeError, UnicodeError) as exc:
         raise AgentFailure("Agent returned an invalid JSON result", code="HTTP_INVALID_JSON" if adapter_type == "http" else "AGENT_PROTOCOL_OR_EXECUTION_ERROR") from None
+
+
+async def cancel_remote(configuration, request, headers):
+    """Opt-in same-origin control; acknowledgement never authorizes a retry."""
+    from urllib.parse import urlunsplit
+    from uuid import UUID
+    key = str(UUID(request['execution_id']))
+    parsed = urlsplit(configuration['endpoint'])
+    url = urlunsplit((parsed.scheme, parsed.netloc, f'/executions/{key}/cancel', '', ''))
+    state = {'state':'cleanup_unknown','cleanup_acknowledged':False,'safe_to_retry':False}
+    try:
+        async with httpx.AsyncClient(timeout=20,follow_redirects=False,trust_env=False) as client:
+            async with client.stream('POST',url,headers=headers,json={}) as response:
+                response.raise_for_status()
+                raw=bytearray()
+                async for part in response.aiter_bytes():
+                    raw.extend(part)
+                    if len(raw)>8192: return state
+        value=json.loads(raw)
+        if value.get('execution_id')==key and value.get('state') in ('completed','cancelled_confirmed','cleanup_unknown','not_found'):
+            state['state']=value['state']
+            state['cleanup_acknowledged']=value.get('cleanup_acknowledged') is True and value['state'] in ('completed','cancelled_confirmed')
+    except (httpx.HTTPError,ValueError,TypeError):
+        pass
+    return state
 

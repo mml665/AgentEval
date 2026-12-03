@@ -231,6 +231,7 @@ async def invoke_traced(adapter, configuration, request, timeout, settings, capt
                 except Exception:
                     capture["storage_warning"] = True
     streamed = StreamBuffer()
+    streamed.remote_control = capture.setdefault('remote_control', {})
     try:
         with recorder.span("execution.invoke", "execution", request["input"]) as root_span:
             request["traceparent"] = recorder.traceparent()

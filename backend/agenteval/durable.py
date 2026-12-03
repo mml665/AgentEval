@@ -200,6 +200,8 @@ class Coordinator:
         if response is not None:
             response["trace_completeness"] = capture.get("completeness", "unavailable")
             response["trace_spans"] = capture.get("spans", [])
+        if error is not None and capture.get('remote_control'):
+            error['remote_control'] = capture['remote_control']
         environment_evidence = None
         invocation_latency = (time.monotonic() - started) * 1000
         if environment:
@@ -299,7 +301,7 @@ class Coordinator:
                 if (execution.id, spec.instance_id) in scored:
                     continue
                 if spec.id == "llm_judge" and execution.status == "completed":
-                    value = judge(spec, case, execution.response or {}, judge_settings, self, item_id, owner, epoch, batch.id, execution.id)
+                    value = judge(spec, case, execution.response or {}, judge_settings, self, item_id, owner, epoch, batch.id, execution.id, environment_evidence=execution.environment_evidence)
                 else:
                     value = evaluate(spec, case, execution.response or {}, environment_evidence=execution.environment_evidence)
                 value["evidence_provenance"] = execution.evidence_provenance or {"source": "legacy_unclassified"}

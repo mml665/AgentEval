@@ -38,7 +38,7 @@ def validate_config(spec):
         "json_schema": {"actual_path", "schema"},
         "state_assertion": set(),
         "tool_selection": {"forbidden"}, "tool_arguments": set(), "tool_call": {"allow_extra_calls", "call_id_map", "match_by"},
-        "trajectory": set(), "rag": {"metric", "k"}, "llm_judge": {"rubric", "timeout_seconds", "granularity", "quality_dimension", "actual_path", "expected_path"},
+        "trajectory": set(), "rag": {"metric", "k"}, "llm_judge": {"rubric", "timeout_seconds", "granularity", "quality_dimension", "actual_path", "expected_path", "include_environment_state"},
     }[spec.id]
     if set(spec.config) - allowed:
         raise ValueError(f"Unknown configuration keys for {spec.id}")
@@ -53,6 +53,8 @@ def validate_config(spec):
         if mapping and spec.config.get("match_by") == "name_occurrence":
             raise ValueError("Use one explicit tool matching policy")
     if spec.id == "llm_judge":
+        if "include_environment_state" in spec.config and type(spec.config["include_environment_state"]) is not bool:
+            raise ValueError("include_environment_state must be boolean")
         if spec.config.get("granularity", "e2e") not in ("e2e", "trajectory", "tool", "component"):
             raise ValueError("Unknown Judge granularity")
         if "quality_dimension" in spec.config and (not isinstance(spec.config["quality_dimension"], str) or not 1 <= len(spec.config["quality_dimension"]) <= 64):

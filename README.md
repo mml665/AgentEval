@@ -4,6 +4,8 @@
 
 **当前验收结论（2026-12-03）：** 平台已验证功能可用于内部开发诊断，三项目正式业务验收尚未通过。浏览器独立保存状态、研究事实与引用支持已接入必需业务评分；新增真实研究运行执行/协议通过但业务评分失败，Judge 尚未人工校准。[统一当前状态](docs/CURRENT_ACCEPTANCE_STATUS.md) · [研究评分增量](docs/RESEARCH_BUSINESS_SCORING_2026-12-03.md) · [PM 执行清单](docs/PM_REVIEW_2026-12-03.md)
 
+**继续开发：** 已增加 18 个业务开发任务、真实模型与浏览器执行单元观测、Trace 四通道缺失提示、远端执行去重及取消确认、隔离诊断工作台。18 个任务中保留 3 个未通过结果；Docker 全栈和浏览器清理正在验收，不能因代码存在就标记完成。[剩余项台账与复现](docs/PM_COMPLETION_2026-12-03.md)
+
 **新增外部真实接入：** GPT Researcher 固定资料研究、Browser Use 真实 Chromium 操作及独立 SQLite 状态核验已运行，共用评测核心且项目隔离。事实/引用评分仍属未校准开发诊断，完整轨迹及正式业务验收仍待补齐。[历史接入结果](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
 
 产品升级采用 LLM Evaluation 与 Agent Evaluation 双评测空间，共享项目权限、数据版本、执行调度、评分和证据报告。双空间首期规划为 0.16.0，当前 0.15.0 已交付能力见下表。[产品需求](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格与开发验收](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)

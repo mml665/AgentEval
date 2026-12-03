@@ -43,6 +43,7 @@ class TaskInput(BaseModel):
     routing_mode: str = Field(default="llm_autonomy", pattern="^(llm_autonomy|deterministic_first)$")
     max_iterations: int = Field(default=3, ge=1, le=4)
     retrieval_mode: str = Field(default="hybrid_live", pattern="^(hybrid_live|bm25_only_control)$")
+    fixture_id: str = Field(default="empty", pattern="^(empty|confirmed|unverified)$")
 
 
 class Request(BaseModel):
@@ -364,13 +365,19 @@ def create_app(source=None, state=None):
             trial_root = root / "attempts" / uuid4().hex
             trial_root.mkdir(parents=True)
             store = Store(data_dir=trial_root, db_path=trial_root / "career.db")
+            job_id = "job-does-not-exist"
+            if request.input.fixture_id != "empty":
+                store.save_candidate_profile(name="Synthetic acceptance applicant", target_role="Python Engineer", city="Shanghai")
+                store.add_profile_evidence(category="skill", content="Python FastAPI", verified=request.input.fixture_id == "confirmed")
+                store.add_profile_evidence(category="skill", content="Java", verified=False)
+                job_id = store.add_job_posting(company="Synthetic Example", title="Python Engineer", location="Shanghai", raw_description="Python FastAPI PostgreSQL", required_skills=["Python", "FastAPI"]).job_id
             rag = Rag(replace(config, history_path=trial_root / "history.jsonl"))
             rag.bm25_control = request.input.retrieval_mode == "bm25_only_control"
             rag.require_index = True
             with recorder.span("career.run", "workflow", **{"run.id": request.run_id,
                     "trial.id": request.trial_id, "execution.id": request.execution_id,
                     "case.key": request.case_key, "routing.mode": request.input.routing_mode}):
-                result = Agent(rag, store).run(request.input.user_input,
+                result = Agent(rag, store).run(request.input.user_input.replace("{{fixture.job_id}}", job_id),
                     max_iterations=request.input.max_iterations,
                     context={"disable_deterministic_policy": request.input.routing_mode == "llm_autonomy"})
             output = {"answer": result.answer, "success": result.success}
