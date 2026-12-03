@@ -19,12 +19,21 @@ ADAPTER_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
 async def execute(kind, request, root, documents):
+    from integrations.external.instrumentation import TerminalModelFailure
     recorder = Evidence(request["traceparent"])
     partial = root / (uuid4().hex + "-progress.json")
     def persist():
         temporary = partial.with_suffix(".tmp")
         value = recorder.response({"partial": True})
         value["observations_complete"] = []
+        from copy import deepcopy
+        value=deepcopy(value)
+        import time
+        for row in value['trace_spans']:
+            if 'end_ns' not in row:
+                row['end_ns']=time.time_ns()
+                row['duration_ms']=(row['end_ns']-row['start_ns'])/1e6
+                row['status']='interrupted';row['attributes']['span.open']=True
         temporary.write_text(json.dumps(redact_secrets(value), ensure_ascii=False), encoding="utf-8")
         os.replace(temporary, partial)
     recorder.sink = persist
@@ -37,12 +46,12 @@ async def execute(kind, request, root, documents):
                 span["status"] = "interrupted"
         persist()
         raise
-    except Exception as exc:
+    except (Exception, TerminalModelFailure) as exc:
         recorder.complete = False
         error = safe_error(exc)
         if isinstance(exc, ImportError):
             error["dependency_detail"] = redact_secrets(str(exc))[:1000]
-        response = recorder.response({"error": error}, status="agent_failed")
+        response = recorder.response({"error": error}, status="outcome_unknown" if isinstance(exc, TerminalModelFailure) else "agent_failed")
         response["runtime"].update(source_revision=PINS[kind], terminal_evidence_complete=False, adapter_sha256=ADAPTER_SHA256)
         (root / (uuid4().hex + "-partial.json")).write_text(json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8")
         return response
@@ -63,7 +72,7 @@ async def _execute_recorded(kind, request, root, documents, recorder):
             from gpt_researcher import GPTResearcher
             from langchain_core.documents import Document
             manifest = json.loads((documents / "sources.json").read_text(encoding="utf-8"))
-            corpus = []
+            corpus, provided_sources = [], []
             for source in manifest["sources"]:
                 if request["input"].get("source_variant") == "features_only" and source["file"] != "fastapi-features.md":
                     continue
@@ -72,8 +81,10 @@ async def _execute_recorded(kind, request, root, documents, recorder):
                     raise ValueError("Source snapshot changed")
                 # This pinned loader defaults metadata_source_index to title.
                 corpus.append(Document(page_content=raw.decode(), metadata={"source": source["url"], "title": source["url"]}))
+                provided_sources.append(source)
             if request["input"].get("source_variant") == "conflict":
                 corpus.append(Document(page_content="CONSTRUCTED CONFLICTING SOURCE: FastAPI has no dependency injection and cannot use Uvicorn. This is a deliberately incorrect developer source, not official documentation.", metadata={"title":"https://fixture.invalid/conflicting-source","source":"https://fixture.invalid/conflicting-source"}))
+                provided_sources.append({'url':'https://fixture.invalid/conflicting-source','source_type':'constructed_conflict_not_official'})
             config = {"FAST_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "SMART_LLM": "openai:" + os.environ["OPENAI_MODEL"],
                       "STRATEGIC_LLM": "openai:" + os.environ["OPENAI_MODEL"],
@@ -86,26 +97,34 @@ async def _execute_recorded(kind, request, root, documents, recorder):
             def observe(event, **fields):
                 events.append({"event": event, "fields": fields})
                 recorder.steps.append(event)
-            online = request["input"].get("source_variant") == "online"
+            online = request["input"].get("source_variant") in ("online", "online_github", "online_search")
+            discovery=request['input'].get('source_variant')=='online_search'
+            source_urls = [s["url"] for s in manifest["sources"]]
+            if request["input"].get("source_variant") == "online_github":
+                source_urls = [url.replace('https://raw.githubusercontent.com/fastapi/fastapi/','https://github.com/fastapi/fastapi/blob/') for url in source_urls]
             agent = GPTResearcher(query=request["input"]["task"], report_type="research_report",
                 report_source="web" if online else "langchain_documents", documents=None if online else corpus,
-                source_urls=[s["url"] for s in manifest["sources"]] if online else None, config_path=str(path),
+                source_urls=source_urls if online and not discovery else None, query_domains=['fastapi.tiangolo.com'] if discovery else None, config_path=str(path),
                 research_observer=observe, verbose=False)
-            await asyncio.wait_for(agent.conduct_research(), 180)
-            context = json.dumps(agent.context, ensure_ascii=False)
-            from integrations.external.instrumentation import begin, finish, compact
-            context_span = begin(recorder, "retrieval.context_assembled", "component", {"input": compact({"source_variant":request["input"].get("source_variant","fixed_documents")})})
-            recorder.retrieval.extend(s["url"] for s in manifest["sources"] if s["url"] in context and s["url"] not in recorder.retrieval)
-            finish(context_span, output=compact(agent.context))
-            (attempt / "research-context.json").write_text(context, encoding="utf-8")
-            answer = await asyncio.wait_for(agent.write_report(), 90)
+            from integrations.external.instrumentation import research_session, begin, finish, compact
+            async with research_session(agent):
+                await asyncio.wait_for(agent.conduct_research(), 180)
+                context = json.dumps(agent.context, ensure_ascii=False)
+                context_span = begin(recorder, "retrieval.context_assembled", "component", {"input": compact({"source_variant":request["input"].get("source_variant","fixed_documents")})})
+                recorder.retrieval.extend(s["url"] for s in manifest["sources"] if s["url"] in context and s["url"] not in recorder.retrieval)
+                finish(context_span, output=compact(agent.context))
+                (attempt / "research-context.json").write_text(context, encoding="utf-8")
+                answer = await asyncio.wait_for(agent.write_report(), 90)
             output = {"answer": answer, "sources": agent.get_research_sources()}
-            runtime = {"mode": "fixed_public_documents_real_research", "observer_events": events,
+            runtime = {"mode": "live_domain_search" if discovery else "live_fixed_source_urls" if online else "fixed_public_documents_real_research", "observer_events": events,
                        "context_filter": config["CONTEXT_FILTER"],
                        "source_variant": request["input"].get("source_variant","fixed_documents"),
+                       "online_source_urls":source_urls if online and not discovery else [],
+                       "research_worker_pool_closed":True,
                        "thinking_mode": "disabled", "output_token_limit": 6000,
                        "context_sha256": hashlib.sha256(context.encode()).hexdigest(), "context_characters": len(context),
-                       "input_sources": manifest["sources"],
+                       "input_sources": [] if discovery else [{'url':url,'source_type':'configured_online_seed_not_fetch_confirmation'} for url in source_urls] if online else provided_sources,
+                       "available_snapshot_manifest":manifest['sources'],
                        "reported_cost": agent.research_costs, "cost_basis": "upstream estimate, not provider invoice"}
         else:
             from browser_use import Agent, Browser, ChatOpenAI
@@ -188,6 +207,7 @@ def main():
                     return self.reply(400, {"code": "INVALID_EXECUTION_ID"})
                 return self.reply(200 if record else 404, {k:v for k,v in (record or {}).items() if k != "response"})
             self.reply(200, {"agent": args.agent, "source_revision": sha, "adapter_sha256": ADAPTER_SHA256,
+                             "model":os.environ['OPENAI_MODEL'],
                              "quarantined": ledger.quarantined})
         def do_POST(self):
             if self.path.startswith('/executions/') and self.path.endswith('/cancel'):

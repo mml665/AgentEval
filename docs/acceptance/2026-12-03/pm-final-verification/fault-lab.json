@@ -1,0 +1,571 @@
+{
+  "kind": "controlled_developer_fault_pairs",
+  "records": [
+    {
+      "case": "retrieval_degraded.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "41f3e474-0d0b-4271-a7ee-8c22a0636274"
+    },
+    {
+      "case": "omitted_step.fault",
+      "requested_mode": "omitted_step",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "960bb513-a68a-40c3-811e-95d9d2e92cf4"
+    },
+    {
+      "case": "timeout.fault",
+      "requested_mode": "timeout",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "34ab83d0-3edd-4480-b3ae-52f7a24de3ef"
+    },
+    {
+      "case": "omitted_step.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "3a027dac-52f5-4772-b75a-32e5f0874258"
+    },
+    {
+      "case": "fact_distortion.fault",
+      "requested_mode": "fact_distortion",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "c09164f9-2dda-4bb8-8d36-757cec194325"
+    },
+    {
+      "case": "duplicate_call.fault",
+      "requested_mode": "duplicate_call",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "00ba309f-7a73-4d76-937f-64ed8c4ef70e"
+    },
+    {
+      "case": "wrong_arguments.fault",
+      "requested_mode": "wrong_arguments",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "2c6e1e8b-bb39-4354-b1a6-1f2bbe8d367e"
+    },
+    {
+      "case": "wrong_tool.fault",
+      "requested_mode": "wrong_tool",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "55ca00b9-94f8-476a-9ba1-ff5666a5b755"
+    },
+    {
+      "case": "timeout.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "c4da05d1-7b24-4c71-8667-298fd5db6516"
+    },
+    {
+      "case": "wrong_arguments.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "243320a9-773a-438c-b395-5149642e36f5"
+    },
+    {
+      "case": "wrong_tool.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "03b6ec69-9d57-45fd-84f3-379bde2c4134"
+    },
+    {
+      "case": "untriggered-fault",
+      "requested_mode": "wrong_tool",
+      "developer_label": "failed",
+      "fault_triggered": false,
+      "verdict": "passed",
+      "classification": "trigger_failed",
+      "execution_id": "5ad3703f-6c9c-4d72-a0e2-b71d6fcbb89d"
+    },
+    {
+      "case": "retrieval_degraded.fault",
+      "requested_mode": "retrieval_degraded",
+      "developer_label": "failed",
+      "fault_triggered": true,
+      "verdict": "failed",
+      "classification": "correct",
+      "execution_id": "8c399509-b395-4459-8ff4-3155f975e377"
+    },
+    {
+      "case": "duplicate_call.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "f0caae96-9128-4152-bdad-103703afdf47"
+    },
+    {
+      "case": "fact_distortion.control",
+      "requested_mode": "normal",
+      "developer_label": "passed",
+      "fault_triggered": null,
+      "verdict": "passed",
+      "classification": "correct",
+      "execution_id": "5ab67018-763b-40f9-98e9-2032a76b1e31"
+    },
+    {
+      "case": "missing-evidence",
+      "requested_mode": "missing_evidence",
+      "developer_label": "unknown",
+      "fault_triggered": null,
+      "verdict": "unknown",
+      "classification": "unknown",
+      "execution_id": "5a85093b-a0cd-4d72-8db8-c7cfa1b19c48"
+    }
+  ],
+  "report": {
+    "run_id": "ce0ffbb9-eb98-4a69-8f80-0d8912f3348c",
+    "grading_batch_id": "f3a455c6-b956-48be-8d4f-3d330e8ccae6",
+    "grading_status": "completed",
+    "run_status": "completed",
+    "manifest_hash": "f2f8c43539ce2abc3c360b04a7ec7eedd48b3f28e78842131142420c4e60f0a6",
+    "counts": {
+      "passed": 8,
+      "failed": 7,
+      "unknown": 1,
+      "excluded": 0
+    },
+    "planned_trials": 16,
+    "success_rate": 0.5333333333333333,
+    "quality_summary": {
+      "grading_batch_id": "f3a455c6-b956-48be-8d4f-3d330e8ccae6",
+      "revision": 0,
+      "grading_status": "completed",
+      "quality_status": "failed",
+      "planned_trials": 16,
+      "counts": {
+        "passed": 8,
+        "failed": 7,
+        "unknown": 1,
+        "excluded": 0
+      },
+      "unassessed_trials": 0,
+      "trial_scoring_coverage": 0.890625,
+      "updated_at": "2026-12-03T04:06:23.798627",
+      "duration_ms": 795.0,
+      "duration_scope": "recorded_attempt_latency_sum_not_wall_clock",
+      "initiator": {
+        "kind": "legacy_team",
+        "id": null,
+        "display_name": "历史共享团队身份",
+        "audit_id": "55378f54-aa4a-41b0-853b-8ba9e48a5961"
+      }
+    },
+    "decision_coverage": 0.9375,
+    "confirmed_success_fraction": 0.5,
+    "scoring_coverage": 0.890625,
+    "attempt_scoring_coverage": 0.890625,
+    "trial_scoring_coverage": 0.890625,
+    "metric_definitions": {
+      "scoring_coverage": "attempt_scoring_coverage (legacy alias)",
+      "attempt_scoring_coverage": "scored results / (all attempts * evaluator instances)",
+      "trial_scoring_coverage": "canonical scored results / (planned trials * evaluator instances)",
+      "success_rate": "passed trials / decided trials; unknown and excluded remain in decision coverage"
+    },
+    "latency_ms": {
+      "p50": 32.0,
+      "p95": 94.0,
+      "samples": 15,
+      "min_samples": 20,
+      "sufficient": false,
+      "scope": "canonical_completed_executions_only",
+      "excluded_trials": 1
+    },
+    "execution_counts": {
+      "completed": 15,
+      "timed_out": 1
+    },
+    "trials": [
+      {
+        "trial_id": "915f90c5-1f94-4fa9-af0c-551ad6f0aece",
+        "case_key": "retrieval_degraded.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "41f3e474-0d0b-4271-a7ee-8c22a0636274",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "f7b03894-d619-44ea-81aa-4de4a9c23354",
+        "case_key": "omitted_step.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "steps"
+        ],
+        "execution_id": "960bb513-a68a-40c3-811e-95d9d2e92cf4",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "e0535f56-c866-4411-9b81-b373692696eb",
+        "case_key": "timeout.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "timed_out"
+        ],
+        "execution_id": "34ab83d0-3edd-4480-b3ae-52f7a24de3ef",
+        "execution_status": "timed_out"
+      },
+      {
+        "trial_id": "fe00b2e0-7b02-4eec-b4b7-d8c30b47245f",
+        "case_key": "omitted_step.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "3a027dac-52f5-4772-b75a-32e5f0874258",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "5a3d30c0-a156-46e8-a179-139d91e4a7ed",
+        "case_key": "fact_distortion.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "answer"
+        ],
+        "execution_id": "c09164f9-2dda-4bb8-8d36-757cec194325",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "ad885632-8c23-45a9-9234-c6ba18dd6740",
+        "case_key": "duplicate_call.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "steps",
+          "calls"
+        ],
+        "execution_id": "00ba309f-7a73-4d76-937f-64ed8c4ef70e",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "0481401c-5115-4f31-b361-434293553168",
+        "case_key": "wrong_arguments.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "calls"
+        ],
+        "execution_id": "2c6e1e8b-bb39-4354-b1a6-1f2bbe8d367e",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "38f9adf8-dab1-4857-a95b-f0818ab98e66",
+        "case_key": "wrong_tool.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "calls"
+        ],
+        "execution_id": "55ca00b9-94f8-476a-9ba1-ff5666a5b755",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "1ec328c9-f1aa-49ea-a686-aea3d1baba2b",
+        "case_key": "timeout.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "c4da05d1-7b24-4c71-8667-298fd5db6516",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "b5fdc66e-10c8-46b4-803e-0c2e8ca0df56",
+        "case_key": "wrong_arguments.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "243320a9-773a-438c-b395-5149642e36f5",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "a928d9d0-79ab-4524-bfd3-6c97bb84f59b",
+        "case_key": "wrong_tool.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "03b6ec69-9d57-45fd-84f3-379bde2c4134",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "43496e0e-e148-4036-b452-624c55ea082f",
+        "case_key": "untriggered-fault",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "5ad3703f-6c9c-4d72-a0e2-b71d6fcbb89d",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "937e9abf-b54f-42d9-be54-81d96f8ce0f8",
+        "case_key": "retrieval_degraded.fault",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "retrieval"
+        ],
+        "execution_id": "8c399509-b395-4459-8ff4-3155f975e377",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "69565bbc-f309-4836-b69d-1be128bb1837",
+        "case_key": "duplicate_call.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "f0caae96-9128-4152-bdad-103703afdf47",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "fd725370-b34f-4bfe-9c22-d64194f23175",
+        "case_key": "fact_distortion.control",
+        "repetition_index": 0,
+        "verdict": "passed",
+        "reasons": [],
+        "execution_id": "5ab67018-763b-40f9-98e9-2032a76b1e31",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "25c16e78-b496-469e-b55f-7a97d2214ed9",
+        "case_key": "missing-evidence",
+        "repetition_index": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "steps",
+          "calls",
+          "retrieval"
+        ],
+        "execution_id": "5a85093b-a0cd-4d72-8db8-c7cfa1b19c48",
+        "execution_status": "completed"
+      }
+    ],
+    "attempts": 16,
+    "retry_rate": 0.0,
+    "hard_constraint_violations": 0,
+    "specialty_metrics": {
+      "granularities": {
+        "e2e": {
+          "evaluators": [
+            {
+              "instance_id": "answer",
+              "evaluator_id": "exact_match",
+              "metadata": {
+                "evaluator_id": "exact_match",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "rule",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "output"
+                ]
+              },
+              "config": {},
+              "expected": 16,
+              "scored": 15,
+              "coverage": 0.9375,
+              "mean_score": 0.9333333333333333,
+              "pass_rate": 0.9333333333333333
+            }
+          ],
+          "scored": 15,
+          "expected": 16,
+          "coverage": 0.9375
+        },
+        "trajectory": {
+          "evaluators": [
+            {
+              "instance_id": "steps",
+              "evaluator_id": "trajectory",
+              "metadata": {
+                "evaluator_id": "trajectory",
+                "granularity": "trajectory",
+                "quality_dimension": "correctness",
+                "scoring_method": "rule",
+                "required_capabilities": [
+                  "workflow_steps"
+                ],
+                "required_evidence": [
+                  "workflow_steps"
+                ]
+              },
+              "config": {},
+              "expected": 16,
+              "scored": 14,
+              "coverage": 0.875,
+              "mean_score": 0.8571428571428571,
+              "pass_rate": 0.8571428571428571
+            }
+          ],
+          "scored": 14,
+          "expected": 16,
+          "coverage": 0.875
+        },
+        "tool": {
+          "evaluators": [
+            {
+              "instance_id": "calls",
+              "evaluator_id": "tool_call",
+              "metadata": {
+                "evaluator_id": "tool_call",
+                "granularity": "tool",
+                "quality_dimension": "correctness",
+                "scoring_method": "rule",
+                "required_capabilities": [
+                  "tool_calls"
+                ],
+                "required_evidence": [
+                  "tool_calls"
+                ]
+              },
+              "config": {},
+              "expected": 16,
+              "scored": 14,
+              "coverage": 0.875,
+              "mean_score": 0.7857142857142857,
+              "pass_rate": 0.7857142857142857
+            }
+          ],
+          "scored": 14,
+          "expected": 16,
+          "coverage": 0.875
+        },
+        "component": {
+          "evaluators": [
+            {
+              "instance_id": "retrieval",
+              "evaluator_id": "rag",
+              "metadata": {
+                "evaluator_id": "rag",
+                "granularity": "component",
+                "quality_dimension": "retrieval_quality",
+                "scoring_method": "metric",
+                "required_capabilities": [
+                  "retrieval_results"
+                ],
+                "required_evidence": [
+                  "retrieval_results",
+                  "complete_relevance_labels"
+                ]
+              },
+              "config": {
+                "k": 1
+              },
+              "expected": 16,
+              "scored": 14,
+              "coverage": 0.875,
+              "mean_score": 0.9285714285714286,
+              "pass_rate": 0.9285714285714286
+            }
+          ],
+          "scored": 14,
+          "expected": 16,
+          "coverage": 0.875
+        }
+      },
+      "state": {
+        "success_rate": null,
+        "coverage": 0.0,
+        "scored": 0,
+        "validation_scope": "output_only",
+        "reset_failures": 0,
+        "reset_unconfirmed": 0
+      },
+      "tool": {
+        "error_rate": 0.0,
+        "samples": 15,
+        "coverage": 0.875,
+        "status_coverage": 1.0
+      },
+      "trajectory": {
+        "loop_rate": 0.07142857142857142,
+        "loop_samples": 14,
+        "recovery_rate": null,
+        "recovery_samples": 0
+      },
+      "reliability": {
+        "timeout_rate": 0.0625,
+        "attempt_timeout_rate": 0.0625,
+        "trial_timeout_rate": 0.0625,
+        "repeated_run_success": null,
+        "repeated_case_planned": 0,
+        "repeated_case_coverage": null,
+        "repeated_case_samples": 0
+      },
+      "usage": {
+        "agent_tokens_per_task": null,
+        "agent_token_coverage": 0.0,
+        "cost_per_success": null,
+        "cost_status": "unavailable_without_verified_price_and_complete_usage"
+      },
+      "judge": {
+        "review_rate": null,
+        "failure_rate": null,
+        "samples": 0
+      }
+    },
+    "trials_total": 16
+  },
+  "false_positives": [],
+  "misses": [],
+  "unknowns": [
+    {
+      "case": "missing-evidence",
+      "requested_mode": "missing_evidence",
+      "developer_label": "unknown",
+      "fault_triggered": null,
+      "verdict": "unknown",
+      "classification": "unknown",
+      "execution_id": "5a85093b-a0cd-4d72-8db8-c7cfa1b19c48"
+    }
+  ],
+  "trigger_failures": [
+    {
+      "case": "untriggered-fault",
+      "requested_mode": "wrong_tool",
+      "developer_label": "failed",
+      "fault_triggered": false,
+      "verdict": "passed",
+      "classification": "trigger_failed",
+      "execution_id": "5ad3703f-6c9c-4d72-a0e2-b71d6fcbb89d"
+    }
+  ],
+  "limits": [
+    "Deterministic controlled implementation, not real framework fault injection",
+    "Developer labels, no independent blind human comparison",
+    "Repeated controls are not additional independent business samples"
+  ]
+}

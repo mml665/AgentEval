@@ -1,0 +1,13 @@
+{
+  "original_verdict": "unknown",
+  "state_after_observer_recovery": {
+    "saved": [
+      "fastapi-features.md"
+    ],
+    "written_documents": [
+      "fastapi-features.md"
+    ]
+  },
+  "manual_cleanup_verified": true,
+  "original_evidence_not_overwritten": true
+}

@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import time
+from uuid import uuid4
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -33,9 +34,9 @@ def register(client, reference_root):
         return response.json()
     result = {}
     for name, port, cases in [('career',9011,career_cases()), ('researcher',9012,research_cases(reference_root)), ('browser',9013,browser_cases())]:
-        project = post('projects', {'name': f'Acceptance development · {name}'})
+        project = post('projects', {'name': f'Acceptance development · {name} · {os.environ["OPENAI_MODEL"]}'})
         agent = post('agents', {'project_id': project['id'], 'name': name, 'adapter_type':'http'})
-        candidate = post(f"agents/{agent['id']}/versions", {'version':'development-candidate', 'configuration': {'endpoint': f'http://127.0.0.1:{port}/execute', **({'execution_control':'agenteval.remote.v1'} if name != 'career' else {})}, 'effects':'unknown'})
+        candidate = post(f"agents/{agent['id']}/versions", {'version':'development-'+os.environ['OPENAI_MODEL'], 'configuration': {'endpoint': f'http://127.0.0.1:{port}/execute', 'expected_model':os.environ['OPENAI_MODEL'], **({'execution_control':'agenteval.remote.v1'} if name != 'career' else {})}, 'effects':'unknown'})
         benchmark = post('benchmarks', {'project_id':project['id'], 'name':'Business scenarios · human review pending'})
         dataset = post(f"benchmarks/{benchmark['id']}/versions", {'version':'development-1', 'cases':cases})
         scores = evaluators() if name == 'researcher' else [{'instance_id':'business_answer', 'id':'llm_judge', 'config': {
@@ -48,9 +49,9 @@ def register(client, reference_root):
             **({'environment':{'adapter_id':'test.browser-save.v1'}} if name == 'browser' else {}),
             'execution':{'max_retries':0,'max_concurrency':1,'timeout_seconds':300}})
         body = {'agent_version_id':candidate['id'],'benchmark_version_id':dataset['id'],'profile_version_id':profile['id']}
-        result[name] = {'project_id': project['id'], 'candidate':body, 'cases':len(cases)}
+        result[name] = {'project_id': project['id'], 'candidate':body, 'cases':len(cases),'model':os.environ['OPENAI_MODEL']}
         if name == 'researcher':
-            baseline = post(f"agents/{agent['id']}/versions", {'version':'keyword-baseline','configuration':{'endpoint':f'http://127.0.0.1:{port}/execute/keyword','execution_control':'agenteval.remote.v1'},'effects':'unknown'})
+            baseline = post(f"agents/{agent['id']}/versions", {'version':'keyword-'+os.environ['OPENAI_MODEL'],'configuration':{'endpoint':f'http://127.0.0.1:{port}/execute/keyword','execution_control':'agenteval.remote.v1','expected_model':os.environ['OPENAI_MODEL']},'effects':'unknown'})
             focused = post(f"benchmarks/{benchmark['id']}/versions", {'version':'focused-regression-1','cases':cases[:1]})
             result[name]['focused_baseline'] = {**body,'agent_version_id':baseline['id'],'benchmark_version_id':focused['id']}
             result[name]['focused_candidate'] = {**body,'benchmark_version_id':focused['id']}
@@ -59,7 +60,7 @@ def register(client, reference_root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',choices=['init','serve','run'])
+    parser.add_argument('command',choices=['init','upgrade','serve','run'])
     parser.add_argument('--state',type=Path,required=True)
     parser.add_argument('--env-file',type=Path,required=True)
     parser.add_argument('--reference-root',type=Path)
@@ -69,9 +70,14 @@ def main():
     args = parser.parse_args()
     root = args.state.resolve(); root.mkdir(parents=True,exist_ok=True)
     config = settings(root,args.env_file)
-    if args.command == 'init':
-        if (root/'platform.db').exists():
+    if args.command in ('init','upgrade'):
+        if args.command=='init' and (root/'platform.db').exists():
             raise ValueError('Choose a fresh diagnostic directory; existing data is never overwritten')
+        if args.command=='upgrade':
+            if not (root/'platform.db').exists():raise ValueError('Existing diagnostic database required')
+            old=json.loads((root/'resources.json').read_text(encoding='utf-8'))
+            if old.get('researcher',{}).get('model')==os.environ['OPENAI_MODEL']:raise ValueError('This model is already registered; choose its existing resources')
+            (root/('resources-history-'+uuid4().hex+'.json')).write_text(json.dumps(old,indent=2),encoding='utf-8')
         if not args.reference_root:
             parser.error('--reference-root is required for init')
         from alembic import command

@@ -30,6 +30,8 @@ async def test_real_httpx_boundary_records_stream_and_restores_client(monkeypatc
     class Stream(httpx.AsyncByteStream):
         async def __aiter__(self):
             yield b'data: {"answer":"hello"}\n\n'
+            yield b'data: {"usage":{"prompt_tokens":18,'
+            yield b'"completion_tokens":8}}\n\n'
             yield b'data: [DONE]\n\n'
     async def handler(request):
         return httpx.Response(200, stream=Stream())
@@ -41,6 +43,8 @@ async def test_real_httpx_boundary_records_stream_and_restores_client(monkeypatc
     row = recorder.spans[0]
     assert row["status"] == "ok" and "hello" in row["attributes"]["output"]
     assert "private-fixture-secret" not in json.dumps(row)
+    assert row['attributes']['gen_ai.usage.input_tokens']==18
+    assert recorder.requests[0]['usage']=={'input_tokens':18,'output_tokens':8}
 
 
 @pytest.fixture
@@ -140,3 +144,70 @@ async def test_platform_timeout_requests_opt_in_remote_cancel(ledger):
         assert buffer.remote_control=={'state':'cancelled_confirmed','cleanup_acknowledged':True,'safe_to_retry':False}
     finally:
         server.shutdown(); server.server_close(); thread.join()
+
+
+@pytest.mark.asyncio
+async def test_external_cancellation_preserves_interrupted_progress(tmp_path,monkeypatch):
+    from integrations.external import service
+    started=asyncio.Event()
+    async def wait(kind,request,root,documents,recorder):
+        with recorder.span('real.started','workflow'):
+            started.set()
+            await asyncio.sleep(5)
+    monkeypatch.setattr(service,'execute_recorded',wait)
+    task=asyncio.create_task(service.execute('researcher',{'traceparent':'00-'+'a'*32+'-'+'b'*16+'-01'},tmp_path,tmp_path))
+    await started.wait();task.cancel()
+    with pytest.raises(asyncio.CancelledError):await task
+    progress=json.loads(next(tmp_path.glob('*-progress.json')).read_text(encoding='utf-8'))
+    assert progress['observations_complete']==[]
+    assert progress['trace_spans'][0]['status']=='interrupted'
+
+
+@pytest.mark.asyncio
+async def test_quota_failure_escapes_framework_blanket_retries():
+    from integrations.external.instrumentation import TerminalModelFailure
+    recorder=Evidence('00-'+'a'*32+'-'+'b'*16+'-01');requests=[]
+    async def handler(request):
+        requests.append(request)
+        return httpx.Response(403,json={'error':{'code':'AllocationQuota.FreeTierOnly'}})
+    with model_wire(recorder):
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            with pytest.raises(TerminalModelFailure):
+                for _ in range(10):
+                    try:await client.post('https://fixture.invalid/chat/completions',json={'model':'fixture'})
+                    except Exception:continue
+    assert len(requests)==1 and recorder.spans[0]['status']=='error'
+
+
+@pytest.mark.asyncio
+async def test_frozen_http_model_identity_rejects_a_different_remote_model(monkeypatch):
+    from agenteval.adapters import invoke,AgentFailure
+    from agenteval.config import Settings
+    original=httpx.AsyncClient
+    async def handler(request):
+        return httpx.Response(200,json={'output':{'answer':'normal answer'},'runtime':{'model':'unexpected-model'}})
+    monkeypatch.setattr(httpx,'AsyncClient',lambda **kwargs:original(transport=httpx.MockTransport(handler),**kwargs))
+    config={'endpoint':'http://fixture.invalid/execute','expected_model':'qwen3.8-max'}
+    with pytest.raises(AgentFailure) as error:
+        await invoke('http',config,{},1,Settings(http_allowlist=('fixture.invalid:80',)))
+    assert error.value.code=='HTTP_MODEL_VERSION_MISMATCH'
+
+
+@pytest.mark.asyncio
+async def test_research_cancellation_joins_owned_scraper_threads():
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+    import time
+    from integrations.external.instrumentation import research_session
+    executor=ThreadPoolExecutor(max_workers=1)
+    finished=threading.Event()
+    future=executor.submit(lambda:(time.sleep(.05),finished.set()))
+    agent=SimpleNamespace(scraper_manager=SimpleNamespace(worker_pool=SimpleNamespace(executor=executor)))
+    entered=asyncio.Event()
+    async def work():
+        async with research_session(agent):
+            entered.set();await asyncio.sleep(5)
+    task=asyncio.create_task(work());await entered.wait();task.cancel()
+    with pytest.raises(asyncio.CancelledError):await task
+    assert future.done() and finished.is_set()
+    with pytest.raises(RuntimeError):executor.submit(lambda:None)

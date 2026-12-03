@@ -48,13 +48,15 @@ def validate_agent_config(adapter_type, configuration, settings):
         if set(configuration) != {"plugin_id"} or configuration["plugin_id"] not in registry:
             raise ValueError("Only deployment-registered plugin_id values are supported")
     else:
-        if "endpoint" not in configuration or set(configuration) - {"endpoint", "credential_version_id", "execution_control"}:
+        if "endpoint" not in configuration or set(configuration) - {"endpoint", "credential_version_id", "execution_control", "expected_model"}:
             raise ValueError("HTTP accepts endpoint and optional credential_version_id; inline secrets are forbidden")
         if "credential_version_id" in configuration and (not isinstance(configuration["credential_version_id"], str) or not configuration["credential_version_id"]):
             raise ValueError("credential_version_id must be a registered immutable reference")
         validate_url(configuration["endpoint"], settings)
         if configuration.get('execution_control') not in (None, 'agenteval.remote.v1'):
             raise ValueError('Unknown remote execution control protocol')
+        if 'expected_model' in configuration and (not isinstance(configuration['expected_model'],str) or not 1<=len(configuration['expected_model'])<=128):
+            raise ValueError('expected_model must be a nonempty model identity')
 
 
 def validate_url(url, settings):
@@ -161,6 +163,12 @@ async def invoke(adapter_type, configuration, request, timeout, settings, trace_
         json.dumps(response, allow_nan=False)
         if response.get("status") == "agent_failed":
             raise AgentFailure("Agent reported business failure", response, code="HTTP_BUSINESS_FAILURE" if adapter_type == "http" else "AGENT_PROTOCOL_OR_EXECUTION_ERROR")
+        if response.get('status')=='outcome_unknown':
+            raise AgentFailure('Remote execution outcome is unknown',response,code='HTTP_REMOTE_OUTCOME_UNKNOWN')
+        if configuration.get('expected_model'):
+            runtime=response.get('runtime')
+            if not isinstance(runtime,dict) or runtime.get('model')!=configuration['expected_model']:
+                raise AgentFailure('Remote model identity differs from the frozen Agent version',response,code='HTTP_MODEL_VERSION_MISMATCH')
         return response
     except (ValueError, TypeError, UnicodeError) as exc:
         raise AgentFailure("Agent returned an invalid JSON result", code="HTTP_INVALID_JSON" if adapter_type == "http" else "AGENT_PROTOCOL_OR_EXECUTION_ERROR") from None

@@ -16,6 +16,16 @@ try {
     if (-not (Test-Path -LiteralPath $pythonPath)) {
         throw '请先按照 README 安装 Python 依赖到 .venv。'
     }
+    # Parse dotenv quoting/whitespace without printing credentials. Explicit process settings win.
+    if (-not $TeamLocal -and (Test-Path -LiteralPath '.env')) {
+        $localValues = (& $pythonPath -c "import json; from dotenv import dotenv_values; print(json.dumps({k:v for k,v in dotenv_values('.env').items() if k.startswith('AGENTEVAL_') and v is not None}))") | ConvertFrom-Json
+        if ($LASTEXITCODE -ne 0) { throw '本机环境配置读取失败。' }
+        foreach ($property in $localValues.PSObject.Properties) {
+            if (-not [Environment]::GetEnvironmentVariable($property.Name, 'Process')) {
+                [Environment]::SetEnvironmentVariable($property.Name, [string]$property.Value, 'Process')
+            }
+        }
+    }
     if (-not (Test-Path -LiteralPath 'frontend/dist/index.html')) {
         throw '请先在 frontend 目录运行 npm ci 和 npm run build。'
     }

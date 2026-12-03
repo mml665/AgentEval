@@ -21,7 +21,7 @@ def reference(root):
         text = raw.decode("utf-8")
         # Full public snapshots avoid judging supported claims against arbitrarily short excerpts.
         # The core 48 KB request bound still applies and produces missing_evidence on overflow.
-        sources.append({"url": item["url"], "sha256": item["sha256"], "excerpt": text, "scope":"complete_snapshot"})
+        sources.append({"url": item["url"], "aliases":[item['url'].replace('https://raw.githubusercontent.com/fastapi/fastapi/','https://github.com/fastapi/fastapi/blob/')], "sha256": item["sha256"], "excerpt": text, "scope":"complete_snapshot"})
     return {"label_status": "developer_reference_not_independently_reviewed", "sources": sources,
             "required_facts": ["Explain FastAPI dependency injection based on supplied features excerpt",
                                "Explain fastapi run and Uvicorn deployment based on supplied deployment excerpt"],

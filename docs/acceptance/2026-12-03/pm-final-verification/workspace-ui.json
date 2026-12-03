@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8011/?project_id=5a0341a9-7d8a-41f0-b045-58be15bf8b33#/runs/aeb5a9fe-c14b-48d3-a313-f9b24cc45ef3?return_to=%2Fruns%3Fproject_id%3D64d4e7e4-f772-4427-a937-1cd1c9d8c785&project_id=64d4e7e4-f772-4427-a937-1cd1c9d8c785&grading_batch_id=66573de3-561c-499f-a07d-b759f0e013b1&agent_id=d8e1a79a-9694-4afd-b3dc-88f7de559da9&candidate_version_id=006692eb-c9ca-46f5-a08b-a3089f38cf35&baseline_version_id=&benchmark_version_id=0b0d3e43-1cf8-4544-b7f7-973308c59897&candidate_run_id=aeb5a9fe-c14b-48d3-a313-f9b24cc45ef3&baseline_run_id=&candidate_batch_id=66573de3-561c-499f-a07d-b759f0e013b1&baseline_batch_id=&scope=1",
+  "isolated_workspace_visible": true,
+  "real_run_visible": true,
+  "channel_evidence_visible": true
+}

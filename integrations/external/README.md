@@ -6,7 +6,7 @@
 
 依据用户本轮明确要求，提前推进两个外部项目，不将 Career 未完成的正式业务验收标为完成。源码不迁入平台，两个 Python 环境与三个本机服务互相分离。
 
-固定源码与许可证见 `../career/sources.lock.json`。GPT Researcher 0.17.0 使用 `38bfe681...`；Browser Use 1.0.11 使用 `f109c384...`。浏览器使用本机独立 headless Chromium，不连接个人浏览器，不创建云浏览器。共享模型为已配置的 deepseek-v4.1-flash。
+固定源码与许可证见 `../career/sources.lock.json`。GPT Researcher 0.17.0 使用 `38bfe681...`；Browser Use 1.0.11 使用 `f109c384...`。浏览器使用本机独立 headless Chromium，不连接个人浏览器，不创建云浏览器。后续共享聊天模型及诊断 Judge 按用户要求切换为 qwen3.8-max；历史 DeepSeek 运行保留原模型记录，Embedding/Rerank 分别配置。
 
 ## 安装和运行
 

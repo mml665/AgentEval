@@ -1,0 +1,1159 @@
+{
+  "kind": "real_research_developer_issue_and_regression",
+  "source_database": "Offline backup of development workspace; original unchanged",
+  "issue_status": "resolved",
+  "gates": {
+    "broken_candidate": {
+      "policy_version": "release-2.0",
+      "status": "blocked",
+      "reasons": [
+        "SUCCESS_RATE_THRESHOLD"
+      ],
+      "evidence_complete": true,
+      "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+      "baseline_batch_id": "7e30480e-4072-4f7c-a9b9-144d118f6db3",
+      "candidate_batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+      "baseline_run_id": "e946ebc6-8795-4501-afd7-acbbee3eafce",
+      "candidate_run_id": "2209534b-663f-42cb-8f1e-60a0f0ebec62",
+      "blocking_issue_ids": [],
+      "success_rate_delta": -1.0,
+      "gate": {
+        "status": "failed",
+        "reasons": [
+          "SUCCESS_RATE_THRESHOLD"
+        ]
+      },
+      "incompatible_fields": []
+    },
+    "compatible_passing_retest": {
+      "policy_version": "release-2.0",
+      "status": "ready",
+      "reasons": [],
+      "evidence_complete": true,
+      "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+      "baseline_batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+      "candidate_batch_id": "7e30480e-4072-4f7c-a9b9-144d118f6db3",
+      "baseline_run_id": "2209534b-663f-42cb-8f1e-60a0f0ebec62",
+      "candidate_run_id": "e946ebc6-8795-4501-afd7-acbbee3eafce",
+      "blocking_issue_ids": [],
+      "success_rate_delta": 1.0,
+      "gate": {
+        "status": "passed",
+        "reasons": []
+      },
+      "incompatible_fields": []
+    },
+    "stale_batch_after_regrade": {
+      "policy_version": "release-2.0",
+      "status": "insufficient",
+      "reasons": [
+        "NEWER_GRADING_BATCH_EXISTS"
+      ],
+      "evidence_complete": true,
+      "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+      "baseline_batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+      "candidate_batch_id": "7e30480e-4072-4f7c-a9b9-144d118f6db3",
+      "baseline_run_id": "2209534b-663f-42cb-8f1e-60a0f0ebec62",
+      "candidate_run_id": "e946ebc6-8795-4501-afd7-acbbee3eafce",
+      "blocking_issue_ids": [],
+      "success_rate_delta": 1.0,
+      "gate": {
+        "status": "passed",
+        "reasons": []
+      },
+      "incompatible_fields": []
+    }
+  },
+  "baseline_report_unchanged": true,
+  "regression_case": {
+    "benchmark_id": "40bc04a1-8f2c-49d3-b96f-aabe2260240b",
+    "version": "1",
+    "content_hash": "db5522024c5f973ceb4cf03f1e8c7c3369e19bd69cfe96cb4a6a9e4653a831c8",
+    "case_count": 1,
+    "id": "b0ffe63b-3df0-4efb-8a44-0c668a90ce51",
+    "created_at": "2026-12-03T04:28:12.655372+00:00"
+  },
+  "events": [
+    {
+      "operation": "quality/issues/import",
+      "result": {
+        "items": [
+          {
+            "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+            "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+            "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+            "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+            "title": "facts-citations",
+            "category": "output_correctness",
+            "severity": "warning",
+            "kind": "anomaly",
+            "merged_into_id": null,
+            "status": "open",
+            "revision": 0,
+            "owner": "",
+            "assignee_user_id": null,
+            "legacy_owner": null,
+            "confirmed_cause": "",
+            "evidence": {
+              "facts": [
+                {
+                  "kind": "execution",
+                  "status": "completed",
+                  "source": "platform_executor"
+                },
+                {
+                  "kind": "llm_judge",
+                  "instance_id": "research_facts",
+                  "status": "scored",
+                  "passed": false,
+                  "score": 0.5,
+                  "evidence": {
+                    "sources": [
+                      "answer",
+                      "reference"
+                    ],
+                    "model": "deepseek-v4.1-flash",
+                    "prompt_version": "judge-1.0"
+                  },
+                  "provenance": {
+                    "schema_version": "1",
+                    "output": {
+                      "source": "agent_self_report",
+                      "independent": false
+                    },
+                    "observations": {
+                      "tool_calls": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "workflow_steps": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "retrieval_results": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      }
+                    },
+                    "trace": {
+                      "source": "execution_wrapper_and_agent_instrumentation",
+                      "independent_business_state": false
+                    },
+                    "environment": {
+                      "source": "platform_environment_adapter",
+                      "independent": true,
+                      "status": "unavailable"
+                    }
+                  },
+                  "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+                  "historical": false
+                },
+                {
+                  "kind": "llm_judge",
+                  "instance_id": "citation_support",
+                  "status": "scored",
+                  "passed": false,
+                  "score": 0.9,
+                  "evidence": {
+                    "sources": [
+                      "answer",
+                      "reference",
+                      "input"
+                    ],
+                    "model": "deepseek-v4.1-flash",
+                    "prompt_version": "judge-1.0"
+                  },
+                  "provenance": {
+                    "schema_version": "1",
+                    "output": {
+                      "source": "agent_self_report",
+                      "independent": false
+                    },
+                    "observations": {
+                      "tool_calls": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "workflow_steps": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      },
+                      "retrieval_results": {
+                        "source": "agent_self_report",
+                        "independent": false
+                      }
+                    },
+                    "trace": {
+                      "source": "execution_wrapper_and_agent_instrumentation",
+                      "independent_business_state": false
+                    },
+                    "environment": {
+                      "source": "platform_environment_adapter",
+                      "independent": true,
+                      "status": "unavailable"
+                    }
+                  },
+                  "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+                  "historical": false
+                }
+              ],
+              "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+              "cause_status": "awaiting_developer_confirmation",
+              "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+              "trace_completeness": "instrumented",
+              "environment_evidence": null,
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              }
+            },
+            "retest_batch_id": null,
+            "regression_version_id": null,
+            "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+            "created_at": "2026-12-03T03:58:41.883965"
+          }
+        ],
+        "source_batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d"
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/update",
+      "result": {
+        "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+        "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+        "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+        "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+        "title": "facts-citations",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "confirmed",
+        "revision": 1,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Developer diagnosis: keyword baseline omitted required deployment content; preserving all fixed documents produced a compatible passing real SDK run. Independent human root-cause review remains pending.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "research_facts",
+              "status": "scored",
+              "passed": false,
+              "score": 0.5,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "citation_support",
+              "status": "scored",
+              "passed": false,
+              "score": 0.9,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference",
+                  "input"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+        "created_at": "2026-12-03T03:58:41.883965"
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/update",
+      "result": {
+        "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+        "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+        "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+        "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+        "title": "facts-citations",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "fix_in_progress",
+        "revision": 2,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Developer diagnosis: keyword baseline omitted required deployment content; preserving all fixed documents produced a compatible passing real SDK run. Independent human root-cause review remains pending.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "research_facts",
+              "status": "scored",
+              "passed": false,
+              "score": 0.5,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "citation_support",
+              "status": "scored",
+              "passed": false,
+              "score": 0.9,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference",
+                  "input"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+        "created_at": "2026-12-03T03:58:41.883965"
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/update",
+      "result": {
+        "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+        "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+        "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+        "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+        "title": "facts-citations",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "ready_for_retest",
+        "revision": 3,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Developer diagnosis: keyword baseline omitted required deployment content; preserving all fixed documents produced a compatible passing real SDK run. Independent human root-cause review remains pending.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "research_facts",
+              "status": "scored",
+              "passed": false,
+              "score": 0.5,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "citation_support",
+              "status": "scored",
+              "passed": false,
+              "score": 0.9,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference",
+                  "input"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+        "created_at": "2026-12-03T03:58:41.883965"
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/scope",
+      "result": {
+        "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+        "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+        "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+        "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+        "title": "facts-citations",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "ready_for_retest",
+        "revision": 4,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Developer diagnosis: keyword baseline omitted required deployment content; preserving all fixed documents produced a compatible passing real SDK run. Independent human root-cause review remains pending.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "research_facts",
+              "status": "scored",
+              "passed": false,
+              "score": 0.5,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "citation_support",
+              "status": "scored",
+              "passed": false,
+              "score": 0.9,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference",
+                  "input"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": null,
+        "regression_version_id": null,
+        "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+        "created_at": "2026-12-03T03:58:41.883965",
+        "issue_scope": {
+          "issue_id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+          "agent_id": "1aa57e01-1b24-4553-ac6c-88b187508d27",
+          "benchmark_id": "593963d8-cfac-47e8-800a-8d70765ffc0e",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "version_ids": [
+            "1258e925-d10d-461c-9f81-61deb1f28e68",
+            "fcfd9e19-7d13-4248-a4f9-e83f52782799"
+          ],
+          "id": "d1ec27cf-af3a-43ef-870e-9c1c81a49e9a",
+          "created_at": "2026-12-03T03:58:41.888477"
+        }
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/retest",
+      "result": {
+        "project_id": "81045d93-650d-437f-9212-d9d4a659143b",
+        "batch_id": "e5996c03-e056-4e9f-9f20-3df6254bd10d",
+        "execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+        "case_id": "60bde206-3705-4dd6-a319-c66ef83ff868",
+        "title": "facts-citations",
+        "category": "output_correctness",
+        "severity": "warning",
+        "kind": "issue",
+        "merged_into_id": null,
+        "status": "resolved",
+        "revision": 5,
+        "owner": "Acceptance developer diagnostic",
+        "assignee_user_id": null,
+        "legacy_owner": null,
+        "confirmed_cause": "Developer diagnosis: keyword baseline omitted required deployment content; preserving all fixed documents produced a compatible passing real SDK run. Independent human root-cause review remains pending.",
+        "evidence": {
+          "facts": [
+            {
+              "kind": "execution",
+              "status": "completed",
+              "source": "platform_executor"
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "research_facts",
+              "status": "scored",
+              "passed": false,
+              "score": 0.5,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            },
+            {
+              "kind": "llm_judge",
+              "instance_id": "citation_support",
+              "status": "scored",
+              "passed": false,
+              "score": 0.9,
+              "evidence": {
+                "sources": [
+                  "answer",
+                  "reference",
+                  "input"
+                ],
+                "model": "deepseek-v4.1-flash",
+                "prompt_version": "judge-1.0"
+              },
+              "provenance": {
+                "schema_version": "1",
+                "output": {
+                  "source": "agent_self_report",
+                  "independent": false
+                },
+                "observations": {
+                  "tool_calls": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "workflow_steps": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  },
+                  "retrieval_results": {
+                    "source": "agent_self_report",
+                    "independent": false
+                  }
+                },
+                "trace": {
+                  "source": "execution_wrapper_and_agent_instrumentation",
+                  "independent_business_state": false
+                },
+                "environment": {
+                  "source": "platform_environment_adapter",
+                  "independent": true,
+                  "status": "unavailable"
+                }
+              },
+              "source_execution_id": "b04867aa-4a51-498c-a829-ea1f305271e2",
+              "historical": false
+            }
+          ],
+          "candidate_explanation": "核对最终输出和参考标签，确认是否存在业务规则差异。",
+          "cause_status": "awaiting_developer_confirmation",
+          "case_hash": "5472b47dae70cb35ca18b2040e5e676a69752912d2e0154aca089e6f8cc58498",
+          "trace_completeness": "instrumented",
+          "environment_evidence": null,
+          "provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "retest_batch_id": "7e30480e-4072-4f7c-a9b9-144d118f6db3",
+        "regression_version_id": null,
+        "id": "47ae242a-7d0f-4686-bbef-e9b2e5141407",
+        "created_at": "2026-12-03T03:58:41.883965"
+      }
+    },
+    {
+      "operation": "quality/issues/47ae242a-7d0f-4686-bbef-e9b2e5141407/regression-case",
+      "result": {
+        "benchmark_id": "40bc04a1-8f2c-49d3-b96f-aabe2260240b",
+        "version": "1",
+        "content_hash": "db5522024c5f973ceb4cf03f1e8c7c3369e19bd69cfe96cb4a6a9e4653a831c8",
+        "case_count": 1,
+        "id": "b0ffe63b-3df0-4efb-8a44-0c668a90ce51",
+        "created_at": "2026-12-03T04:28:12.655372+00:00"
+      }
+    },
+    {
+      "operation": "evaluations/e946ebc6-8795-4501-afd7-acbbee3eafce/regrade",
+      "result": {
+        "run_id": "e946ebc6-8795-4501-afd7-acbbee3eafce",
+        "revision": 1,
+        "status": "pending",
+        "grading_manifest": {
+          "parent_manifest_hash": "df063aea3776448eef956ec1793961cb65bcfa8df9ad7c2e572bb353df99133b",
+          "judge": {
+            "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0",
+            "max_calls": 32,
+            "enable_thinking": false
+          },
+          "engine_version": "0.15.0",
+          "evaluators": [
+            {
+              "instance_id": "research_facts",
+              "id": "llm_judge",
+              "version": "1.0",
+              "required": true,
+              "hard_constraint": false,
+              "threshold": 1,
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check all required_facts against reference excerpts only. Score 1 only if all required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+              }
+            },
+            {
+              "instance_id": "citation_support",
+              "id": "llm_judge",
+              "version": "1.0",
+              "required": true,
+              "hard_constraint": false,
+              "threshold": 1,
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if both required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+              }
+            }
+          ],
+          "execution": {
+            "repetitions": 1,
+            "timeout_seconds": 300.0,
+            "max_concurrency": 1,
+            "max_retries": 0,
+            "tool_faults": []
+          },
+          "gate": {
+            "min_decision_coverage": 1,
+            "min_success_rate": 0.95,
+            "max_success_rate_drop": 0,
+            "core_case_keys": [],
+            "min_scoring_coverage": 0,
+            "max_p95_latency_ms": null,
+            "min_latency_samples": 20,
+            "max_tool_error_rate": null,
+            "min_tool_samples": 20
+          },
+          "environment": null
+        },
+        "id": "50045790-05ee-4ff0-98de-0c5eafae06e6",
+        "created_at": "2026-12-03T04:28:12.695805+00:00"
+      }
+    }
+  ],
+  "limits": [
+    "Reuses two actual SDK executions; not new independent business samples",
+    "Developer confirmation, not independent human root-cause adjudication",
+    "Development gate ready is not production release approval"
+  ]
+}

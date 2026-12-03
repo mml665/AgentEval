@@ -5,13 +5,15 @@ import json
 import os
 from pathlib import Path
 import secrets
+from collections import Counter
 
 from integrations.career.pilot import Settings, create_app, Base, TestClient
 from integrations.career.configuration import configure_from_file
 from integrations.external.research_scoring import reference, evaluators
 
 
-def run(output, source_report, reference_root, env_file):
+def run(output, source_report, reference_root, env_file, repetitions=1):
+    if repetitions not in range(1,6):raise ValueError('Use 1 to 5 bounded repetitions')
     root = Path(output).resolve(); root.mkdir(parents=True, exist_ok=False)
     configure_from_file(env_file)
     reference_data = reference(reference_root)
@@ -29,7 +31,7 @@ def run(output, source_report, reference_root, env_file):
     app = create_app(Settings(database_url="sqlite:///" + (root / "platform.db").as_posix(), api_token=token,
         auth_mode="legacy", execution_mode="local", judge_endpoint=os.environ["DASHSCOPE_BASE_URL"].rstrip("/") + "/chat/completions",
         judge_model=os.environ["OPENAI_MODEL"], judge_api_key=os.environ["DASHSCOPE_API_KEY"],
-        judge_enable_thinking=False, judge_max_calls=10))
+        judge_enable_thinking=False, judge_max_calls=10*repetitions))
     Base.metadata.create_all(app.state.engine)
     with TestClient(app, headers={"Authorization": "Bearer " + token}) as client:
         def post(path, data):
@@ -47,7 +49,7 @@ def run(output, source_report, reference_root, env_file):
             "tags": ["replay" if key in ("replayed_original", "missing_reference") else "constructed_output_example"]}
             for key, answer, _, available in subjects]})
         profile = post("profile-versions", {"project_id": project["id"], "name": "Facts and citation support", "version": "dev-1",
-            "evaluators": evaluators(), "execution": {"max_concurrency": 1, "max_retries": 0}})
+            "evaluators": evaluators(), "execution": {"max_concurrency": 1, "max_retries": 0, "repetitions":repetitions}})
         evaluation = post("evaluations", {"agent_version_id": version["id"], "benchmark_version_id": dataset["id"], "profile_version_id": profile["id"]})
         report = client.get(f"/api/v1/evaluations/{evaluation['id']}/report").json()
         scores = client.get(f"/api/v1/evaluations/{evaluation['id']}/results").json()
@@ -57,15 +59,24 @@ def run(output, source_report, reference_root, env_file):
             key, expected_answer, label, available = next(row for row in subjects if row[0] == trial["case_key"])
             observed = (execution.get("response") or {}).get("output", {}).get("answer")
             triggered = observed == expected_answer
-            triggers.append({"case": key, "label": label, "output_mutation_delivered": triggered,
+            triggers.append({"case": key, "repetition_index":trial['repetition_index'], "label": label, "output_mutation_delivered": triggered,
                 "verdict": trial["verdict"], "classification": "unlabelled" if label == "unlabelled" else
                     "trigger_failed" if not triggered else "unknown" if trial["verdict"] in ("unknown", "excluded") else
                     "correct_decision" if label == "passed" and label == trial["verdict"] else
                     "detected" if label == trial["verdict"] else "miss_or_false_decision"})
+        stability=[]
+        for key,_,_,_ in subjects:
+            rows=[r for r in triggers if r['case']==key]
+            counts=Counter(r['verdict'] for r in rows);n=len(rows)
+            execution_ids={t['execution_id'] for t in report['trials'] if t['case_key']==key}
+            grading_counts=Counter(r['result']['grading_status'] for r in scores['items'] if r['execution_id'] in execution_ids)
+            stability.append({'case':key,'ratings':n,'verdict_counts':dict(counts),'grading_status_counts':dict(grading_counts),
+                'pairwise_verdict_agreement':sum(c*(c-1) for c in counts.values())/(n*(n-1)) if n>1 else None})
         result = {"kind": "real_judge_replay_and_constructed_fault_experiment", "report": report, "results": scores,
+            'stability':stability,'stability_scope':'Trial verdict repeatability, including missing-evidence pipeline decisions; only scored ratings are model judgments','repetitions':repetitions,
             "source_report_sha256": hashlib.sha256(source_report.read_bytes()).hexdigest(), "trigger_records": triggers,
             "limits": ["Not new live Agent samples", "Original output unlabelled: do not compute false-positive rate",
-                       "Developer positive/negative examples are not independent human labels", "Judge calibration and release acceptance not established"]}
+                       "Developer positive/negative examples are not independent human labels", "Repetition stability is not accuracy or human agreement", "Judge calibration and release acceptance not established"]}
         (root / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(triggers))
 
@@ -74,4 +85,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("output", "source-report", "reference-root", "env-file"):
         p.add_argument("--" + name, required=True, type=Path)
-    a = p.parse_args(); run(a.output, a.source_report, a.reference_root, a.env_file)
+    p.add_argument('--repetitions',type=int,choices=range(1,6),default=1)
+    a = p.parse_args(); run(a.output, a.source_report, a.reference_root, a.env_file,a.repetitions)

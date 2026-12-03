@@ -1,0 +1,745 @@
+{
+  "kind": "explicit_online_public_host_compatibility",
+  "run": {
+    "project_id": "f61e6b7e-2fda-48de-aca9-fe4a6712ce6c",
+    "agent_version_id": "6eba099d-0fbe-4e9e-b676-5164576a23e6",
+    "benchmark_version_id": "b85197dc-829a-4cec-8a0c-54a7f503d183",
+    "profile_version_id": "4152139c-356c-4b68-982b-06fa78ff064e",
+    "status": "queued",
+    "manifest": {
+      "schema_version": "0.1",
+      "engine_version": "0.15.0",
+      "agent": {
+        "version_id": "6eba099d-0fbe-4e9e-b676-5164576a23e6",
+        "adapter_type": "http",
+        "configuration": {
+          "endpoint": "http://127.0.0.1:9012/execute"
+        },
+        "capabilities": [],
+        "content_hash": "c6d7f2b352288718d1af0047f353dff5baa6920fec5b129faa872f1a7571e2e7",
+        "effects": "unknown"
+      },
+      "benchmark": {
+        "version_id": "b85197dc-829a-4cec-8a0c-54a7f503d183",
+        "content_hash": "9f1447dbdc04b813ae0c9a2115ac7fe38449da2bfb94b6d9e001159581105fab"
+      },
+      "profile": {
+        "evaluators": [
+          {
+            "instance_id": "research_facts",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check all required_facts against reference excerpts only. Score 1 only if all required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+            }
+          },
+          {
+            "instance_id": "citation_support",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if all required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Acknowledging a known absence of supplied information need not cite a nonexistent source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+            }
+          }
+        ],
+        "execution": {
+          "repetitions": 1,
+          "timeout_seconds": 300.0,
+          "max_concurrency": 1,
+          "max_retries": 0,
+          "tool_faults": []
+        },
+        "gate": {
+          "min_decision_coverage": 1,
+          "min_success_rate": 0.95,
+          "max_success_rate_drop": 0,
+          "core_case_keys": [],
+          "min_scoring_coverage": 0,
+          "max_p95_latency_ms": null,
+          "min_latency_samples": 20,
+          "max_tool_error_rate": null,
+          "min_tool_samples": 20
+        },
+        "environment": null
+      },
+      "profile_hash": "e3b780b917a60b6ab22709a390933d3af858819a59f42abb3d3826f624462912",
+      "environment": {
+        "python": "3.12.13",
+        "platform": "Windows"
+      },
+      "reproducibility": "limited",
+      "execution_mode": "local",
+      "judge": {
+        "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "model": "deepseek-v4.1-flash",
+        "prompt_version": "judge-1.0",
+        "max_calls": 32,
+        "enable_thinking": false
+      }
+    },
+    "manifest_hash": "12911d7dd2c17bc88aa7d0e2f22e147c16d29413568525cb79be1b97bf50c0fb",
+    "cancel_requested": false,
+    "initiator": {
+      "kind": "legacy_team",
+      "id": null,
+      "display_name": "历史共享团队身份",
+      "audit_id": "c7d83313-d6d7-46bf-af6d-154819d5bd47"
+    },
+    "id": "0a94a8ce-a7fd-425a-b6fb-6613a69764db",
+    "created_at": "2026-12-03T04:35:04.826838+00:00",
+    "grading_batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463"
+  },
+  "report": {
+    "run_id": "0a94a8ce-a7fd-425a-b6fb-6613a69764db",
+    "grading_batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463",
+    "grading_status": "completed",
+    "run_status": "completed",
+    "manifest_hash": "12911d7dd2c17bc88aa7d0e2f22e147c16d29413568525cb79be1b97bf50c0fb",
+    "counts": {
+      "passed": 0,
+      "failed": 1,
+      "unknown": 0,
+      "excluded": 0
+    },
+    "planned_trials": 1,
+    "success_rate": 0.0,
+    "quality_summary": {
+      "grading_batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463",
+      "revision": 0,
+      "grading_status": "completed",
+      "quality_status": "failed",
+      "planned_trials": 1,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "unassessed_trials": 0,
+      "trial_scoring_coverage": 0.0,
+      "updated_at": "2026-12-03T04:37:38.340639",
+      "duration_ms": 153437.0,
+      "duration_scope": "recorded_attempt_latency_sum_not_wall_clock",
+      "initiator": {
+        "kind": "legacy_team",
+        "id": null,
+        "display_name": "历史共享团队身份",
+        "audit_id": "c7d83313-d6d7-46bf-af6d-154819d5bd47"
+      }
+    },
+    "decision_coverage": 1.0,
+    "confirmed_success_fraction": 0.0,
+    "scoring_coverage": 0.0,
+    "attempt_scoring_coverage": 0.0,
+    "trial_scoring_coverage": 0.0,
+    "metric_definitions": {
+      "scoring_coverage": "attempt_scoring_coverage (legacy alias)",
+      "attempt_scoring_coverage": "scored results / (all attempts * evaluator instances)",
+      "trial_scoring_coverage": "canonical scored results / (planned trials * evaluator instances)",
+      "success_rate": "passed trials / decided trials; unknown and excluded remain in decision coverage"
+    },
+    "latency_ms": {
+      "p50": null,
+      "p95": null,
+      "samples": 0,
+      "min_samples": 20,
+      "sufficient": false,
+      "scope": "canonical_completed_executions_only",
+      "excluded_trials": 1
+    },
+    "execution_counts": {
+      "agent_failed": 1
+    },
+    "trials": [
+      {
+        "trial_id": "bdf4976f-9160-4e74-8bee-4ecd2dfd322b",
+        "case_key": "online-github-fixed-commit",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "agent_failed"
+        ],
+        "execution_id": "6edaa055-370c-430f-a034-a8907a6882af",
+        "execution_status": "agent_failed"
+      }
+    ],
+    "attempts": 1,
+    "retry_rate": 0.0,
+    "hard_constraint_violations": 0,
+    "specialty_metrics": {
+      "granularities": {
+        "e2e": {
+          "evaluators": [
+            {
+              "instance_id": "research_facts",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check all required_facts against reference excerpts only. Score 1 only if all required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+              },
+              "expected": 1,
+              "scored": 0,
+              "coverage": 0.0,
+              "mean_score": null,
+              "pass_rate": null
+            },
+            {
+              "instance_id": "citation_support",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if all required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Acknowledging a known absence of supplied information need not cite a nonexistent source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+              },
+              "expected": 1,
+              "scored": 0,
+              "coverage": 0.0,
+              "mean_score": null,
+              "pass_rate": null
+            }
+          ],
+          "scored": 0,
+          "expected": 2,
+          "coverage": 0.0
+        },
+        "trajectory": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "tool": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "component": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        }
+      },
+      "state": {
+        "success_rate": null,
+        "coverage": 0.0,
+        "scored": 0,
+        "validation_scope": "output_only",
+        "reset_failures": 0,
+        "reset_unconfirmed": 0
+      },
+      "tool": {
+        "error_rate": null,
+        "samples": 0,
+        "coverage": 0.0,
+        "status_coverage": null
+      },
+      "trajectory": {
+        "loop_rate": null,
+        "loop_samples": 0,
+        "recovery_rate": null,
+        "recovery_samples": 0
+      },
+      "reliability": {
+        "timeout_rate": 0.0,
+        "attempt_timeout_rate": 0.0,
+        "trial_timeout_rate": 0.0,
+        "repeated_run_success": null,
+        "repeated_case_planned": 0,
+        "repeated_case_coverage": null,
+        "repeated_case_samples": 0
+      },
+      "usage": {
+        "agent_tokens_per_task": null,
+        "agent_token_coverage": 0.0,
+        "cost_per_success": null,
+        "cost_status": "unavailable_without_verified_price_and_complete_usage"
+      },
+      "judge": {
+        "review_rate": 0.0,
+        "failure_rate": 0.0,
+        "samples": 2
+      }
+    },
+    "trials_total": 1
+  },
+  "executions": [
+    {
+      "trial_id": "bdf4976f-9160-4e74-8bee-4ecd2dfd322b",
+      "attempt_index": 0,
+      "status": "agent_failed",
+      "response": {
+        "output": {
+          "error": {
+            "type": "TimeoutError"
+          }
+        },
+        "observations": {
+          "tool_calls": [],
+          "workflow_steps": [
+            "fetch_failed",
+            "fetch_succeeded",
+            "fetch_succeeded"
+          ],
+          "retrieval_results": []
+        },
+        "observations_complete": [],
+        "trace_spans": [
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "74cdbfaf0b8b8cb1",
+            "parent_span_id": null,
+            "name": "execution.invoke",
+            "kind": "execution",
+            "start_ns": 1796272504843871300,
+            "end_ns": 1796272658288215200,
+            "duration_ms": 153444.3439,
+            "status": "error",
+            "dropped_events": 0,
+            "attributes": {
+              "agenteval.kind": "execution"
+            },
+            "events": [
+              {
+                "name": "input",
+                "time_ns": 1796272504843871300,
+                "attributes": {
+                  "value": "{\"task\": \"Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"source_variant\": \"online_github\"}",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "operation.error",
+                "time_ns": 1796272658286215200,
+                "attributes": {
+                  "error.type": "AgentFailure"
+                }
+              },
+              {
+                "name": "exception",
+                "time_ns": 1796272658288215200,
+                "attributes": {
+                  "exception.type": "agenteval.adapters.AgentFailure",
+                  "exception.message": "Agent reported business failure",
+                  "exception.stacktrace": "Traceback (most recent call last):\n  File \"E:\\AgentEval面向异构 Agent 的自动化评测与回归分析平台\\.venv\\Lib\\site-packages\\opentelemetry\\trace\\__init__.py\", line 602, in use_span\n    yield span\n  File \"E:\\AgentEval面向异构 Agent 的自动化评测与回归分析平台\\.venv\\Lib\\site-packages\\opentelemetry\\sdk\\trace\\__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"E:\\AgentEval面向异构 Agent 的自动化评测与回归分析平台\\backend\\agenteval\\tracing.py\", line 82, in span\n    yield span\n  File \"E:\\AgentEval面向异构 Agent 的自动化评测与回归分析平台\\backend\\agenteval\\tracing.py\", line 245, in invoke_traced\n    response = await invoke(adapter, configuration, request, timeout, settings, streamed)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\AgentEval面向异构 Agent 的自动化评测与回归分析平台\\backend\\agenteval\\adapters.py\", line 163, in invoke\n    raise AgentFailure(\"Agent reported business failure\", response, code=\"HTTP_BUSINESS_FAILURE\" if adapter_type == \"http\" else \"AGENT_PROTOCOL_OR_EXECUTION_ERROR\")\nagenteval.adapters.AgentFailure: Agent reported business failure\n",
+                  "exception.escaped": "False"
+                }
+              }
+            ]
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "7d82ed2a69ae4095",
+            "parent_span_id": "74cdbfaf0b8b8cb1",
+            "name": "researcher.run",
+            "kind": "workflow",
+            "start_ns": 1796272506738896200,
+            "status": "error",
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "error.type": "TimeoutError"
+            },
+            "events": [],
+            "end_ns": 1796272658279801800,
+            "duration_ms": 151540.9056
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "ac8a9d866e23481d",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272507723483400,
+            "end_ns": 1796272508029801900,
+            "duration_ms": 306.3185,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"98dbebfc-69b8-9a99-a63f-539583746815\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "08301b57f6354d22",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272509158822900,
+            "end_ns": 1796272509337030700,
+            "duration_ms": 178.2078,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"eb977e22-e776-9e3b-803a-1e3113d28665\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "af651bf3c07e4a90",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272511344074300,
+            "end_ns": 1796272511528382100,
+            "duration_ms": 184.3078,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"2ab59391-7126-913e-a968-13acef3ede52\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "a33f5003fe474c14",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272515546761500,
+            "end_ns": 1796272515724460800,
+            "duration_ms": 177.6993,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"f97104df-4aef-90f0-b17c-c7b77d712017\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "d0a6f16e8c494a9a",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272523746807500,
+            "end_ns": 1796272524028267700,
+            "duration_ms": 281.4602,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"2e19313e-f34c-903c-ab39-1180edd4dbe3\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "60ebc4a223b645f9",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272532042915800,
+            "end_ns": 1796272532356839900,
+            "duration_ms": 313.9241,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"13e9c096-c497-98a3-a856-d04c6545506f\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "69bd1f3527a348ee",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272540371263400,
+            "end_ns": 1796272540649685600,
+            "duration_ms": 278.4222,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"60aab24f-1e78-9a61-9f4f-a84dd56f5762\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "d05dbf4b36b2425b",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796272548665522800,
+            "end_ns": 1796272548935822100,
+            "duration_ms": 270.2993,
+            "status": "error",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "deepseek-v4.1-flash",
+              "input": "{\"model\": \"deepseek-v4.1-flash\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Read the specified online fixed-commit GitHub document pages to explain dependency injection and Uvicorn production deployment, with supporting citations.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 403,
+              "output": "\"{\\\"error\\\":{\\\"message\\\":\\\"Free quota exhausted. To continue accessing the model on a paid basis, please add funds or disable the \\\\\\\"use free tier only\\\\\\\" mode in the management console.\\\",\\\"type\\\":\\\"insufficient_quota\\\",\\\"param\\\":null,\\\"code\\\":\\\"insufficient_quota\\\"},\\\"request_id\\\":\\\"77bcef40-a1cd-9a8d-add0-1cca2f9e6208\\\"}\""
+            }
+          },
+          {
+            "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+            "span_id": "b4731b5268c6494c",
+            "parent_span_id": "7d82ed2a69ae4095",
+            "name": "retrieval.context_assembled",
+            "kind": "component",
+            "start_ns": 1796272568260287700,
+            "end_ns": 1796272568262286100,
+            "duration_ms": 1.9984,
+            "status": "ok",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "input": "{\"source_variant\": \"online_github\"}",
+              "output": "{\"truncated\": true, \"sha256\": \"ce724e2104fb191e65609333db75fbcc584b9400111ffd430cd611088d1a5511\", \"prefix\": \"\\\"Source: https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md\\\\nTitle: fastapi/docs/en/docs/tutorial/first-steps.md at 40e33e492dbf4af6172997f4e3238a32e56cbe26 · fastapi/fastapi · GitHub\\\\nContent: fastapi/docs/en/docs/tutorial/first-steps.md at 40e33e492dbf4af6172997f4e3238a32e56cbe26 · fastapi/fastapi · GitHub\\\\nSkip to content\\\\nYou signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert\\\\nFiles Expand file tree\\\\n40e33e492dbf4af6172997f4e3238a32e56cbe26\\\\n/\\\\nfirst-steps.md\\\\nCopy path\\\\nBlame\\\\nMore file actions\\\\nBlame\\\\nMore file actions\\\\nLatest commit\\\\nHistory\\\\nHistory\\\\nHistory\\\\n345 lines (216 loc) · 12 KB\\\\n40e33e4\\\\n/\\\\nfirst-steps.md\\\\nCopy path\\\\nTop\\\\nFile metadata and controls\\\\nPreview\\\\nCode\\\\nBlame\\\\n345 lines (216 loc) · 12 KB\\\\nRaw\\\\nCopy raw file\\\\nDownload raw file\\\\nOutline\\\\nEdit and raw actions\\\\nFirst Steps\\\\nThe simplest FastAPI file could look like this:\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nCopy that to a file main.py.\\\\nRun the live server:\\\\n$ <font color=\\\\\\\"#4E9A06\\\\\\\">fastapi</font> dev <u style=\\\\\\\"text-decoration-style:single\\\\\\\">main.py</u>\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Using path <font color=\\\\\\\"#3465A4\\\\\\\">main.py</font>\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Resolved absolute path <font color=\\\\\\\"#75507B\\\\\\\">/home/user/code/awesomeapp/</font><font color=\\\\\\\"#AD7FA8\\\\\\\">main.py</font>\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Searching for package file structure from directories with <font color=\\\\\\\"#3465A4\\\\\\\">__init__.py</font> files\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Importing from <font color=\\\\\\\"#75507B\\\\\\\">/home/user/code/</font><font color=\\\\\\\"#AD7FA8\\\\\\\">awesomeapp</font>\\\\n\\\\n ╭─ <font color=\\\\\\\"#8AE234\\\\\\\"><b>Python module file</b></font> ─╮\\\\n │                      │\\\\n │  🐍 main.py          │\\\\n │                      │\\\\n ╰──────────────────────╯\\\\n\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Importing module <font color=\\\\\\\"#4E9A06\\\\\\\">main</font>\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Found importable FastAPI app\\\\n\\\\n ╭─ <font color=\\\\\\\"#8AE234\\\\\\\"><b>Importable FastAPI app</b></font> ─╮\\\\n │                          │\\\\n │  <span style=\\\\\\\"background-color:#272822\\\\\\\"><font color=\\\\\\\"#FF4689\\\\\\\">from</font></span><span style=\\\\\\\"background-color:#272822\\\\\\\"><font color=\\\\\\\"#F8F8F2\\\\\\\"> main </font></span><span style=\\\\\\\"background-color:#272822\\\\\\\"><font color=\\\\\\\"#FF4689\\\\\\\">import</font></span><span style=\\\\\\\"background-color:#272822\\\\\\\"><font color=\\\\\\\"#F8F8F2\\\\\\\"> app</font></span><span style=\\\\\\\"background-color:#272822\\\\\\\">  </span>  │\\\\n │                          │\\\\n ╰──────────────────────────╯\\\\n\\\\n<font color=\\\\\\\"#3465A4\\\\\\\">INFO    </font> Using import string <font color=\\\\\\\"#8AE234\\\\\\\"><b>main:app</b></font>\\\\n\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">╭────────── FastAPI CLI - Development mode ───────────╮</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│                                                     │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│  Serving at: http://127.0.0.1:8000                  │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│                                                     │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│  API docs: http://127.0.0.1:8000/docs               │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│                                                     │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│  Running in development mode, for production use:   │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│                                                     │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│  </font></span><span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#555753\\\\\\\"><b>fastapi run</b></font></span><span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">                                        │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">│                                                     │</font></span>\\\\n <span style=\\\\\\\"background-color:#C4A000\\\\\\\"><font color=\\\\\\\"#2E3436\\\\\\\">╰─────────────────────────────────────────────────────╯</font></span>\\\\n\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Will watch for changes in these directories: [&apos;/home/user/code/awesomeapp&apos;]\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Uvicorn running on <b>http://127.0.0.1:8000</b> (Press CTRL+C to quit)\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Started reloader process [<font color=\\\\\\\"#34E2E2\\\\\\\"><b>2265862</b></font>] using <font color=\\\\\\\"#34E2E2\\\\\\\"><b>WatchFiles</b></font>\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Started server process [<font color=\\\\\\\"#06989A\\\\\\\">2265873</font>]\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Waiting for application startup.\\\\n<font color=\\\\\\\"#4E9A06\\\\\\\">INFO</font>:     Application startup complete.\\\\nIn the output, there's a line with something like:\\\\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\\\\nThat line shows the URL where your app is being served, in your local machine.\\\\nCheck it\\\\nOpen your browser at http://127.0.0.1:8000.\\\\nYou will see the JSON response as:\\\\n{\\\\\\\"message\\\\\\\": \\\\\\\"Hello World\\\\\\\"}\\\\nInteractive API docs\\\\nNow go to http://127.0.0.1:8000/docs.\\\\nYou will see the automatic interactive API documentation (provided by Swagger UI):\\\\nAlternative API docs\\\\nAnd now, go to http://127.0.0.1:8000/redoc.\\\\nYou will see the alternative automatic documentation (provided by ReDoc):\\\\nOpenAPI\\\\nFastAPI generates a \\\\\\\"schema\\\\\\\" with all your API using the OpenAPI standard for defining APIs.\\\\n\\\\\\\"Schema\\\\\\\"\\\\nA \\\\\\\"schema\\\\\\\" is a definition or description of something. Not the code that implements it, but just an abstract description.\\\\nAPI \\\\\\\"schema\\\\\\\"\\\\nIn this case, OpenAPI is a specification that dictates how to define a schema of your API.\\\\nThis schema definition includes your API paths, the possible parameters they take, etc.\\\\nData \\\\\\\"schema\\\\\\\"\\\\nThe term \\\\\\\"schema\\\\\\\" might also refer to the shape of some data, like a JSON content.\\\\nIn that case, it would mean the JSON attributes, and data types they have, etc.\\\\nOpenAPI and JSON Schema\\\\nOpenAPI defines an API schema for your API. And that schema includes definitions (or \\\\\\\"schemas\\\\\\\") of the data sent and received by your API using JSON Schema, the standard for JSON data schemas.\\\\nCheck the openapi.json\\\\nIf you are curious about how the raw OpenAPI schema looks like, FastAPI automatically generates a JSON (schema) with the descriptions of all your API.\\\\nYou can see it directly at: http://127.0.0.1:8000/openapi.json.\\\\nIt will show a JSON starting with something like:\\\\n{\\\\n    \\\\\\\"openapi\\\\\\\": \\\\\\\"3.1.0\\\\\\\",\\\\n    \\\\\\\"info\\\\\\\": {\\\\n        \\\\\\\"title\\\\\\\": \\\\\\\"FastAPI\\\\\\\",\\\\n        \\\\\\\"version\\\\\\\": \\\\\\\"0.1.0\\\\\\\"\\\\n    },\\\\n    \\\\\\\"paths\\\\\\\": {\\\\n        \\\\\\\"/items/\\\\\\\": {\\\\n            \\\\\\\"get\\\\\\\": {\\\\n                \\\\\\\"responses\\\\\\\": {\\\\n                    \\\\\\\"200\\\\\\\": {\\\\n                        \\\\\\\"description\\\\\\\": \\\\\\\"Successful Response\\\\\\\",\\\\n                        \\\\\\\"content\\\\\\\": {\\\\n                            \\\\\\\"application/json\\\\\\\": {\\\\n\\\\n\\\\n\\\\n...\\\\nWhat is OpenAPI for\\\\nThe OpenAPI schema is what powers the two interactive documentation systems included.\\\\nAnd there are dozens of alternatives, all based on OpenAPI. You could easily add any of those alternatives to your application built with FastAPI.\\\\nYou could also use it to generate code automatically, for clients that communicate with your API. For example, frontend, mobile or IoT applications.\\\\nRecap, step by step\\\\nStep 1: import FastAPI\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nFastAPI is a Python class that provides all the functionality for your API.\\\\n/// note | \\\\\\\"Technical Details\\\\\\\"\\\\nFastAPI is a class that inherits directly from Starlette.\\\\nYou can use all the Starlette functionality with FastAPI too.\\\\n///\\\\nStep 2: create a FastAPI \\\\\\\"instance\\\\\\\"\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nHere the app variable will be an \\\\\\\"instance\\\\\\\" of the class FastAPI.\\\\nThis will be the main point of interaction to create all your API.\\\\nStep 3: create a path operation\\\\nPath\\\\n\\\\\\\"Path\\\\\\\" here refers to the last part of the URL starting from the first /.\\\\nSo, in a URL like:\\\\nhttps://example.com/items/foo\\\\n...the path would be:\\\\n/items/foo\\\\n/// info\\\\nA \\\\\\\"path\\\\\\\" is also commonly called an \\\\\\\"endpoint\\\\\\\" or a \\\\\\\"route\\\\\\\".\\\\n///\\\\nWhile building an API, the \\\\\\\"path\\\\\\\" is the main way to separate \\\\\\\"concerns\\\\\\\" and \\\\\\\"resources\\\\\\\".\\\\nOperation\\\\n\\\\\\\"Operation\\\\\\\" here refers to one of the HTTP \\\\\\\"methods\\\\\\\".\\\\nOne of:\\\\nPOST\\\\nGET\\\\nPUT\\\\nDELETE\\\\n...and the more exotic ones:\\\\nOPTIONS\\\\nHEAD\\\\nPATCH\\\\nTRACE\\\\nIn the HTTP protocol, you can communicate to each path using one (or more) of these \\\\\\\"methods\\\\\\\".\\\\nWhen building APIs, you normally use these specific HTTP methods to perform a specific action.\\\\nNormally you use:\\\\nPOST: to create data.\\\\nGET: to read data.\\\\nPUT: to update data.\\\\nDELETE: to delete data.\\\\nSo, in OpenAPI, each of the HTTP methods is called an \\\\\\\"operation\\\\\\\".\\\\nWe are going to call them \\\\\\\"operations\\\\\\\" too.\\\\nDefine a path operation decorator\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nThe @app.get(\\\\\\\"/\\\\\\\") tells FastAPI that the function right below is in charge of handling requests that go to:\\\\nthe path /\\\\nusing a get operation\\\\n/// info | \\\\\\\"@decorator Info\\\\\\\"\\\\nThat @something syntax in Python is called a \\\\\\\"decorator\\\\\\\".\\\\nYou put it on top of a function. Like a pretty decorative hat (I guess that's where the term came from).\\\\nA \\\\\\\"decorator\\\\\\\" takes the function below and does something with it.\\\\nIn our case, this decorator tells FastAPI that the function below corresponds to the path / with an operation get.\\\\nIt is the \\\\\\\"path operation decorator\\\\\\\".\\\\n///\\\\nYou can also use the other operations:\\\\[REDACTED]()\\\\[REDACTED]()\\\\[REDACTED]()\\\\nAnd the more exotic ones:\\\\[REDACTED]()\\\\[REDACTED]()\\\\[REDACTED]()\\\\[REDACTED]()\\\\n/// tip\\\\nYou are free to use each operation (HTTP method) as you wish.\\\\nFastAPI doesn't enforce any specific meaning.\\\\nThe information here is presented as a guideline, not a requirement.\\\\nFor example, when using GraphQL you normally perform all the actions using only POST operations.\\\\n///\\\\nStep 4: define the path operation function\\\\nThis is our \\\\\\\"path operation function\\\\\\\":\\\\npath: is /.\\\\noperation: is get.\\\\nfunction: is the function below the \\\\\\\"decorator\\\\\\\" (below @app.get(\\\\\\\"/\\\\\\\")).\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nThis is a Python function.\\\\nIt will be called by FastAPI whenever it receives a request to the URL \\\\\\\"/\\\\\\\" using a GET operation.\\\\nIn this case, it is an async function.\\\\nYou could also define it as a normal function instead of async def:\\\\n{!../../../docs_src/first_steps/tutorial003.py!}\\\\n/// note\\\\nIf you don't know the difference, check the Async: \\\\\\\"In a hurry?\\\\\\\"{.internal-link target=_blank}.\\\\n///\\\\nStep 5: return the content\\\\n{!../../../docs_src/first_steps/tutorial001.py!}\\\\nYou can return a dict, list, singular values as str, int, etc.\\\\nYou can also return Pydantic models (you'll see more about that later).\\\\nThere are many other objects and models that will be automatically converted to JSON (including ORMs, etc). Try using your favorite ones, it's highly probable that they are already supported.\\\\nRecap\\\\nImport FastAPI.\\\\nCreate an app instance.\\\\nWrite a path operation decorator using decorators like @app.get(\\\\\\\"/\\\\\\\").\\\\nDefine a path operation function; for example, def root(): ....\\\\nRun the development server using the command fastapi dev.\\\\nYou can’t perform that action at this time.\\\\n\\\\nSource: https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/deployment/manually.md\\\\nTitle: fastapi/docs/en/docs/deployment/manually.md at 40e33e492dbf4af6172997f4e3238a32e56cbe\"}"
+            }
+          }
+        ],
+        "evidence_provenance": {
+          "tool_calls": "business_instrumentation",
+          "workflow_steps": "business_instrumentation",
+          "retrieval_results": "business_instrumentation"
+        },
+        "runtime": {
+          "model_requests": [],
+          "component_requests": [],
+          "fallbacks": [],
+          "source_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+          "terminal_evidence_complete": false,
+          "adapter_sha256": "e0c5ffa9de1dcdea02e8ce6a823e829de08293e96598a7839c6fff0701841137"
+        },
+        "status": "agent_failed",
+        "trace_completeness": "instrumented"
+      },
+      "error": {
+        "code": "HTTP_BUSINESS_FAILURE"
+      },
+      "latency_ms": 153437.0,
+      "trace_id": "d9cb7ba8dfeb4418aacc558549d4d612",
+      "trace_completeness": "instrumented",
+      "late_result": null,
+      "environment_evidence": null,
+      "evidence_provenance": {
+        "schema_version": "1",
+        "output": {
+          "source": "agent_self_report",
+          "independent": false
+        },
+        "observations": {
+          "tool_calls": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "workflow_steps": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "retrieval_results": {
+            "source": "agent_self_report",
+            "independent": false
+          }
+        },
+        "trace": {
+          "source": "execution_wrapper_and_agent_instrumentation",
+          "independent_business_state": false
+        },
+        "environment": {
+          "source": "platform_environment_adapter",
+          "independent": true,
+          "status": "unavailable"
+        }
+      },
+      "id": "6edaa055-370c-430f-a034-a8907a6882af",
+      "created_at": "2026-12-03T04:35:04.827836"
+    }
+  ],
+  "results": {
+    "grading_batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463",
+    "items": [
+      {
+        "batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463",
+        "execution_id": "6edaa055-370c-430f-a034-a8907a6882af",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Agent execution did not produce a gradable result",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "aa9e0c60-9670-4ada-b459-92fae77c3510",
+        "created_at": "2026-12-03T04:37:38.338445"
+      },
+      {
+        "batch_id": "0549309d-f1b7-4a01-b7b4-508e6432f463",
+        "execution_id": "6edaa055-370c-430f-a034-a8907a6882af",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Agent execution did not produce a gradable result",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "dd8cb456-aa44-457a-b387-d102187685fc",
+        "created_at": "2026-12-03T04:37:38.336133"
+      }
+    ],
+    "offset": 0,
+    "limit": 50,
+    "total": 2
+  },
+  "limits": [
+    "Alternative GitHub blob host for the SAME fixed source commit; original raw-host DNS failure retained",
+    "Fixed online source reading, not open-ended internet search acceptance",
+    "Not an additional independent business sample; no independently reviewed label"
+  ]
+}

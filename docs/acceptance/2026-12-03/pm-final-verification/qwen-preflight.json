@@ -1,0 +1,74 @@
+{
+  "kind": "real_provider_preflight",
+  "created_at": "2026-12-03T06:46:27.084620+00:00",
+  "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+  "credential_present": true,
+  "model": "qwen3.8-max",
+  "embedding_model": "qwen3.7-text-embedding",
+  "rerank_model": "qwen3-vl-rerank",
+  "python": "3.10.20",
+  "budget": {
+    "chat_requests": 1,
+    "embedding_requests": 1,
+    "rerank_requests": 1,
+    "automatic_retries": 0,
+    "max_chat_output_tokens": 1500,
+    "monetary_cost": null,
+    "cost_note": "No verified provider price or invoice supplied; do not infer zero cost."
+  },
+  "dependencies": {
+    "langchain-core": "1.4.0",
+    "langchain-openai": "1.2.2",
+    "langchain-chroma": "1.1.0",
+    "chromadb": "1.5.9",
+    "rank-bm25": "0.2.2",
+    "jieba": "0.42.1"
+  },
+  "checks": [
+    {
+      "name": "embedding",
+      "status": "ok",
+      "dimension": 768,
+      "elapsed_seconds": 0.281
+    },
+    {
+      "name": "chat",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 66,
+        "output_tokens": 26,
+        "total_tokens": 92,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 22
+        }
+      },
+      "elapsed_seconds": 3.0
+    },
+    {
+      "name": "rerank",
+      "status": "ok",
+      "result_count": 2,
+      "provider_request": {
+        "span_id": "671f3f1cdc7b4ac5",
+        "kind": "rerank",
+        "model": "qwen3-vl-rerank",
+        "request_id": "7657b8a0-a7a5-94dd-9058-2fd9e94c052c",
+        "usage": {
+          "image_tokens": 0,
+          "input_tokens": 144,
+          "total_tokens": 144
+        }
+      },
+      "elapsed_seconds": 0.36
+    }
+  ],
+  "ready_for_live_pilot": true,
+  "acceptance": {
+    "integration": "insufficient_evidence",
+    "evaluation_validity": "not_run",
+    "business_threshold": "not_run"
+  }
+}

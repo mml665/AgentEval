@@ -1,4 +1,5 @@
 import json
+import pytest
 
 from agenteval.contracts import digest
 from test_judge import client, judge_server
@@ -54,3 +55,29 @@ def test_independent_review_requires_distinct_complete_reviewers():
     b['labels'][0]['label']='failed'
     result=consensus(a,b,'fixed',['one'])
     assert result['agreement_rate']==0 and result['requires_adjudication']==['one']
+
+
+@pytest.mark.parametrize('code',['HTTP_REMOTE_OUTCOME_UNKNOWN','HTTP_MODEL_VERSION_MISMATCH'])
+def test_remote_quota_error_is_unknown_not_an_incorrect_business_answer(client,setup_run,monkeypatch,code):
+    from agenteval.adapters import AgentFailure
+    async def unavailable(*args,**kwargs):
+        raise AgentFailure('Remote outcome unavailable',{'status':'outcome_unknown','output':{'error':{'type':'TerminalModelFailure'}}},code=code)
+    monkeypatch.setattr('agenteval.adapters.invoke',unavailable)
+    run=setup_run['post']('evaluations',setup_run['body'])
+    report=client.get(f"/api/v1/evaluations/{run['id']}/report").json()
+    assert report['counts']['unknown']==2 and report['counts']['failed']==0
+    scores=client.get(f"/api/v1/evaluations/{run['id']}/results").json()['items']
+    assert all(s['result']['grading_status']=='missing_evidence' for s in scores)
+
+
+def test_human_comparison_preserves_unknown_ratings_in_coverage(tmp_path):
+    import gzip
+    from integrations.external.review_packet import compare_judge
+    scores=[{'execution_id':key,'batch_id':'batch','instance_id':'judge','result':{'evaluator_id':'llm_judge','grading_status':status,'passed':passed}}
+            for key,status,passed in [('one','scored',True),('two','missing_evidence',None)]]
+    artifact=tmp_path/'runs.gz'
+    with gzip.open(artifact,'wt',encoding='utf-8') as stream:json.dump({'runs':[{'results':{'items':scores}}]},stream)
+    mapping={key:{'execution_id':key,'grading_batch_id':'batch'} for key in ('one','two')}
+    result=compare_judge({'consensus':[{'blind_id':key,'label':'passed'} for key in mapping]},mapping,artifact)
+    assert result['judge_instances']['judge']['rating_coverage']==.5
+    assert result['judge_instances']['judge']['agreement_including_unknown_model']==.5

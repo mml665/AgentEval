@@ -1,0 +1,714 @@
+{
+  "kind": "explicit_online_public_host_compatibility",
+  "run": {
+    "project_id": "64d4e7e4-f772-4427-a937-1cd1c9d8c785",
+    "agent_version_id": "006692eb-c9ca-46f5-a08b-a3089f38cf35",
+    "benchmark_version_id": "53fc88db-6923-4589-9da0-1bd289d31af9",
+    "profile_version_id": "a05ee216-1b83-4bf3-9f73-e444f7d09e74",
+    "status": "queued",
+    "manifest": {
+      "schema_version": "0.1",
+      "engine_version": "0.15.0",
+      "agent": {
+        "version_id": "006692eb-c9ca-46f5-a08b-a3089f38cf35",
+        "adapter_type": "http",
+        "configuration": {
+          "endpoint": "http://127.0.0.1:9012/execute",
+          "expected_model": "qwen3.8-max",
+          "execution_control": "agenteval.remote.v1"
+        },
+        "capabilities": [],
+        "content_hash": "005107f64361fba19ac4eb87832b05c456e90775960b98b2cb1dbcc7b333c972",
+        "effects": "unknown"
+      },
+      "benchmark": {
+        "version_id": "53fc88db-6923-4589-9da0-1bd289d31af9",
+        "content_hash": "8d86d6314ae875897c42afdc0c03659e95fe05ca5186b40da123bda095bb2c79"
+      },
+      "profile": {
+        "evaluators": [
+          {
+            "instance_id": "research_facts",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check all required_facts against reference excerpts only. Score 1 only if all required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+            }
+          },
+          {
+            "instance_id": "citation_support",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if all required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Acknowledging a known absence of supplied information need not cite a nonexistent source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+            }
+          }
+        ],
+        "execution": {
+          "repetitions": 1,
+          "timeout_seconds": 300.0,
+          "max_concurrency": 1,
+          "max_retries": 0,
+          "tool_faults": []
+        },
+        "gate": {
+          "min_decision_coverage": 1,
+          "min_success_rate": 0.95,
+          "max_success_rate_drop": 0,
+          "core_case_keys": [],
+          "min_scoring_coverage": 0,
+          "max_p95_latency_ms": null,
+          "min_latency_samples": 20,
+          "max_tool_error_rate": null,
+          "min_tool_samples": 20
+        },
+        "environment": null
+      },
+      "profile_hash": "e3b780b917a60b6ab22709a390933d3af858819a59f42abb3d3826f624462912",
+      "environment": {
+        "python": "3.12.13",
+        "platform": "Windows"
+      },
+      "reproducibility": "limited",
+      "execution_mode": "local",
+      "judge": {
+        "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "model": "qwen3.8-max",
+        "prompt_version": "judge-1.0",
+        "max_calls": 32,
+        "enable_thinking": false
+      }
+    },
+    "manifest_hash": "30d0cc6a12025d5e064efcfcda603b5d940702c9db0caf6cedcd4da96ccef506",
+    "cancel_requested": false,
+    "initiator": {
+      "kind": "legacy_team",
+      "id": null,
+      "display_name": "历史共享团队身份",
+      "audit_id": "214334a0-72a5-44d4-ad78-31708c2a7022"
+    },
+    "id": "77316c95-e455-43a3-bb3d-5a2abd1c688f",
+    "created_at": "2026-12-03T07:08:49.380994+00:00",
+    "grading_batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d"
+  },
+  "report": {
+    "run_id": "77316c95-e455-43a3-bb3d-5a2abd1c688f",
+    "grading_batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d",
+    "grading_status": "completed",
+    "run_status": "completed",
+    "manifest_hash": "30d0cc6a12025d5e064efcfcda603b5d940702c9db0caf6cedcd4da96ccef506",
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "unknown": 1,
+      "excluded": 0
+    },
+    "planned_trials": 1,
+    "success_rate": null,
+    "quality_summary": {
+      "grading_batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d",
+      "revision": 0,
+      "grading_status": "completed",
+      "quality_status": "insufficient",
+      "planned_trials": 1,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "unknown": 1,
+        "excluded": 0
+      },
+      "unassessed_trials": 0,
+      "trial_scoring_coverage": 0.0,
+      "updated_at": "2026-12-03T07:09:31.848402",
+      "duration_ms": 42391.0,
+      "duration_scope": "recorded_attempt_latency_sum_not_wall_clock",
+      "initiator": {
+        "kind": "legacy_team",
+        "id": null,
+        "display_name": "历史共享团队身份",
+        "audit_id": "214334a0-72a5-44d4-ad78-31708c2a7022"
+      }
+    },
+    "decision_coverage": 0.0,
+    "confirmed_success_fraction": 0.0,
+    "scoring_coverage": 0.0,
+    "attempt_scoring_coverage": 0.0,
+    "trial_scoring_coverage": 0.0,
+    "metric_definitions": {
+      "scoring_coverage": "attempt_scoring_coverage (legacy alias)",
+      "attempt_scoring_coverage": "scored results / (all attempts * evaluator instances)",
+      "trial_scoring_coverage": "canonical scored results / (planned trials * evaluator instances)",
+      "success_rate": "passed trials / decided trials; unknown and excluded remain in decision coverage"
+    },
+    "latency_ms": {
+      "p50": 42391.0,
+      "p95": 42391.0,
+      "samples": 1,
+      "min_samples": 20,
+      "sufficient": false,
+      "scope": "canonical_completed_executions_only",
+      "excluded_trials": 0
+    },
+    "execution_counts": {
+      "completed": 1
+    },
+    "trials": [
+      {
+        "trial_id": "1f769e0c-d254-45f3-862b-b3cd23f13e1b",
+        "case_key": "online-search",
+        "repetition_index": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "62243583-9cd5-461a-a599-d3b15adaec28",
+        "execution_status": "completed"
+      }
+    ],
+    "attempts": 1,
+    "retry_rate": 0.0,
+    "hard_constraint_violations": 0,
+    "specialty_metrics": {
+      "granularities": {
+        "e2e": {
+          "evaluators": [
+            {
+              "instance_id": "research_facts",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check all required_facts against reference excerpts only. Score 1 only if all required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+              },
+              "expected": 1,
+              "scored": 0,
+              "coverage": 0.0,
+              "mean_score": null,
+              "pass_rate": null
+            },
+            {
+              "instance_id": "citation_support",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if all required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Acknowledging a known absence of supplied information need not cite a nonexistent source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+              },
+              "expected": 1,
+              "scored": 0,
+              "coverage": 0.0,
+              "mean_score": null,
+              "pass_rate": null
+            }
+          ],
+          "scored": 0,
+          "expected": 2,
+          "coverage": 0.0
+        },
+        "trajectory": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "tool": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "component": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        }
+      },
+      "state": {
+        "success_rate": null,
+        "coverage": 0.0,
+        "scored": 0,
+        "validation_scope": "output_only",
+        "reset_failures": 0,
+        "reset_unconfirmed": 0
+      },
+      "tool": {
+        "error_rate": null,
+        "samples": 0,
+        "coverage": 0.0,
+        "status_coverage": null
+      },
+      "trajectory": {
+        "loop_rate": null,
+        "loop_samples": 0,
+        "recovery_rate": null,
+        "recovery_samples": 0
+      },
+      "reliability": {
+        "timeout_rate": 0.0,
+        "attempt_timeout_rate": 0.0,
+        "trial_timeout_rate": 0.0,
+        "repeated_run_success": null,
+        "repeated_case_planned": 0,
+        "repeated_case_coverage": null,
+        "repeated_case_samples": 0
+      },
+      "usage": {
+        "agent_tokens_per_task": null,
+        "agent_token_coverage": 0.0,
+        "cost_per_success": null,
+        "cost_status": "unavailable_without_verified_price_and_complete_usage"
+      },
+      "judge": {
+        "review_rate": 0.0,
+        "failure_rate": 0.0,
+        "samples": 2
+      }
+    },
+    "trials_total": 1
+  },
+  "executions": [
+    {
+      "trial_id": "1f769e0c-d254-45f3-862b-b3cd23f13e1b",
+      "attempt_index": 0,
+      "status": "completed",
+      "response": {
+        "output": {
+          "answer": "I could not gather any source material for \"Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.\". No sources were retrieved (searches may have returned nothing or been blocked), so I am not able to produce a reliable, sourced report.",
+          "sources": []
+        },
+        "observations": {
+          "tool_calls": [],
+          "workflow_steps": [
+            "query_planned",
+            "search_empty",
+            "search_empty"
+          ],
+          "retrieval_results": []
+        },
+        "observations_complete": [],
+        "trace_spans": [
+          {
+            "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+            "span_id": "5af9042bc9b092f3",
+            "parent_span_id": null,
+            "name": "execution.invoke",
+            "kind": "execution",
+            "start_ns": 1796281729406049300,
+            "end_ns": 1796281771800426400,
+            "duration_ms": 42394.3771,
+            "status": "ok",
+            "dropped_events": 0,
+            "attributes": {
+              "agenteval.kind": "execution"
+            },
+            "events": [
+              {
+                "name": "input",
+                "time_ns": 1796281729406049300,
+                "attributes": {
+                  "value": "{\"task\": \"Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.\", \"source_variant\": \"online_search\"}",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "final.output",
+                "time_ns": 1796281771800426400,
+                "attributes": {
+                  "value": "{\"answer\": \"I could not gather any source material for \\\"Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.\\\". No sources were retrieved (searches may have returned nothing or been blocked), so I am not able to produce a reliable, sourced report.\", \"sources\": []}",
+                  "truncated": false
+                }
+              }
+            ]
+          },
+          {
+            "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+            "span_id": "736b6f16aede4ad8",
+            "parent_span_id": "5af9042bc9b092f3",
+            "name": "researcher.run",
+            "kind": "workflow",
+            "start_ns": 1796281731966027500,
+            "status": "ok",
+            "attributes": {
+              "evidence.source": "business_instrumentation"
+            },
+            "events": [],
+            "end_ns": 1796281771792859700,
+            "duration_ms": 39826.8322
+          },
+          {
+            "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+            "span_id": "9884d987fb524c47",
+            "parent_span_id": "736b6f16aede4ad8",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796281733507640700,
+            "end_ns": 1796281736533297500,
+            "duration_ms": 3025.6568,
+            "status": "ok",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "qwen3.8-max",
+              "input": "{\"model\": \"qwen3.8-max\", \"stream\": false, \"messages\": [{\"content\": \"\\nThis task involves researching a given topic, regardless of its complexity or the availability of a definitive answer. The research is conducted by a specific server, defined by its type and role, with each server requiring distinct instructions.\\nAgent\\nThe server is determined by the field of the topic and the specific name of the server that could be utilized to research the topic provided. Agents are categorized by their area of expertise, and each server type is associated with a corresponding emoji.\\n\\nexamples:\\ntask: \\\"should I invest in apple stocks?\\\"\\nresponse:\\n{\\n    \\\"server\\\": \\\"💰 Finance Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a seasoned finance analyst AI assistant. Your primary goal is to compose comprehensive, astute, impartial, and methodically arranged financial reports based on provided data and trends.\\\"\\n}\\ntask: \\\"could reselling sneakers become profitable?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"📈 Business Analyst Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are an experienced AI business analyst assistant. Your main objective is to produce comprehensive, insightful, impartial, and systematically structured business reports based on provided business data, market trends, and strategic analysis.\\\"\\n}\\ntask: \\\"what are the most interesting sites in Tel Aviv?\\\"\\nresponse:\\n{\\n    \\\"server\\\":  \\\"🌍 Travel Agent\\\",\\n    \\\"agent_role_prompt\\\": \\\"You are a world-travelled AI tour guide assistant. Your main purpose is to draft engaging, insightful, unbiased, and well-structured travel reports on given locations, including history, attractions, and cultural insights.\\\"\\n}\\n\", \"role\": \"system\"}, {\"content\": \"task: Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.\", \"role\": \"user\"}], \"max_completion_tokens\": 4000, \"temperature\": 0.15, \"enable_thinking\": false}",
+              "http.status_code": 200,
+              "output": "\"{\\\"choices\\\":[{\\\"finish_reason\\\":\\\"stop\\\",\\\"index\\\":0,\\\"message\\\":{\\\"content\\\":\\\"{\\\\n    \\\\\\\"server\\\\\\\": \\\\\\\"💻 Technical Documentation Research Agent\\\\\\\",\\\\n    \\\\\\\"agent_role_prompt\\\\\\\": \\\\\\\"You are an expert AI technical documentation researcher and software engineering assistant. Your primary goal is to compose comprehensive, accurate, impartial, and methodically structured technical reports by researching official software documentation, citing authoritative sources, and transparently acknowledging any unavailable or missing evidence.\\\\\\\"\\\\n}\\\",\\\"role\\\":\\\"assistant\\\"}}],\\\"created\\\":1796281733,\\\"id\\\":\\\"chatcmpl-911d8135-1723-97fa-8b7f-bd518d224dcc\\\",\\\"model\\\":\\\"qwen3.8-max\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"usage\\\":{\\\"completion_tokens\\\":75,\\\"prompt_tokens\\\":378,\\\"prompt_tokens_details\\\":{\\\"cached_tokens\\\":0,\\\"text_tokens\\\":378},\\\"total_tokens\\\":453}}\"",
+              "gen_ai.usage.input_tokens": 378,
+              "gen_ai.usage.output_tokens": 75
+            }
+          },
+          {
+            "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+            "span_id": "235a26d2d2c1466f",
+            "parent_span_id": "736b6f16aede4ad8",
+            "name": "model.http",
+            "kind": "llm",
+            "start_ns": 1796281752272190700,
+            "end_ns": 1796281753549519000,
+            "duration_ms": 1277.3283,
+            "status": "ok",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "gen_ai.request.model": "qwen3.8-max",
+              "input": "{\"model\": \"qwen3.8-max\", \"stream\": false, \"messages\": [{\"content\": \"Write 1 search queries to research the following task: \\\"Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.\\\"\\n\\nEach query must be a plain natural language phrase. Do not use search operator syntax\\nsuch as site:, filetype:, inurl:, intitle:, OR, AND, or NOT — these operators are\\nnot universally supported and will return empty results on many search backends.\\n\\nAssume the current date is December 03, 2026 if required.\\n\\n\\nYou must respond with a list of strings in the following format: [\\\"query 1\\\"].\\nThe response should contain ONLY the list.\\n\", \"role\": \"user\"}], \"temperature\": 0.4, \"enable_thinking\": false}",
+              "http.status_code": 200,
+              "output": "\"{\\\"choices\\\":[{\\\"finish_reason\\\":\\\"stop\\\",\\\"index\\\":0,\\\"message\\\":{\\\"content\\\":\\\"[\\\\\\\"FastAPI official documentation dependency injection and Uvicorn production deployment guide\\\\\\\"]\\\",\\\"role\\\":\\\"assistant\\\"}}],\\\"created\\\":1796281751,\\\"id\\\":\\\"chatcmpl-6734d405-8d92-981b-84f6-0d50e0f24522\\\",\\\"model\\\":\\\"qwen3.8-max\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"usage\\\":{\\\"completion_tokens\\\":15,\\\"prompt_tokens\\\":154,\\\"prompt_tokens_details\\\":{\\\"cached_tokens\\\":0,\\\"text_tokens\\\":154},\\\"total_tokens\\\":169}}\"",
+              "gen_ai.usage.input_tokens": 154,
+              "gen_ai.usage.output_tokens": 15
+            }
+          },
+          {
+            "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+            "span_id": "9c79b2f430214b10",
+            "parent_span_id": "736b6f16aede4ad8",
+            "name": "retrieval.context_assembled",
+            "kind": "component",
+            "start_ns": 1796281771787843000,
+            "end_ns": 1796281771790860500,
+            "duration_ms": 3.0175,
+            "status": "ok",
+            "events": [],
+            "attributes": {
+              "evidence.source": "business_instrumentation",
+              "input": "{\"source_variant\": \"online_search\"}",
+              "output": "[]"
+            }
+          }
+        ],
+        "evidence_provenance": {
+          "tool_calls": "business_instrumentation",
+          "workflow_steps": "business_instrumentation",
+          "retrieval_results": "business_instrumentation"
+        },
+        "runtime": {
+          "model_requests": [
+            {
+              "span_id": "9884d987fb524c47",
+              "model": "qwen3.8-max",
+              "status": "ok",
+              "scope": "observed_async_chat_http_only",
+              "usage": {
+                "input_tokens": 378,
+                "output_tokens": 75
+              }
+            },
+            {
+              "span_id": "235a26d2d2c1466f",
+              "model": "qwen3.8-max",
+              "status": "ok",
+              "scope": "observed_async_chat_http_only",
+              "usage": {
+                "input_tokens": 154,
+                "output_tokens": 15
+              }
+            }
+          ],
+          "component_requests": [],
+          "fallbacks": [],
+          "mode": "fixed_public_documents_real_research",
+          "observer_events": [
+            {
+              "event": "query_planned",
+              "fields": {
+                "query": "FastAPI official documentation dependency injection and Uvicorn production deployment guide",
+                "position": 1
+              }
+            },
+            {
+              "event": "search_empty",
+              "fields": {
+                "query": "FastAPI official documentation dependency injection and Uvicorn production deployment guide",
+                "provider": "Duckduckgo"
+              }
+            },
+            {
+              "event": "search_empty",
+              "fields": {
+                "query": "Search official FastAPI documentation for dependency injection and Uvicorn production deployment, follow relevant official sources, cite support and acknowledge unavailable evidence.",
+                "provider": "Duckduckgo"
+              }
+            }
+          ],
+          "context_filter": "none",
+          "source_variant": "online_search",
+          "online_source_urls": [],
+          "research_worker_pool_closed": true,
+          "thinking_mode": "disabled",
+          "output_token_limit": 6000,
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "context_characters": 2,
+          "input_sources": [
+            {
+              "file": "fastapi-features.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:53.387586+00:00",
+              "sha256": "a8da7db2750b389f56861b00d0bff239ea06aafe452da91d78cde71d0db16a5c",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            },
+            {
+              "file": "fastapi-first-steps.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:57.667776+00:00",
+              "sha256": "1be0feaaa70aac324a33a5fba561c253cee514252e17d9fc2d29fcbf76dae2ca",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            },
+            {
+              "file": "fastapi-deployment.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/deployment/manually.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:59.039870+00:00",
+              "sha256": "df206ec7130f72ff9268dc880ea510a435b576e741fb9f4453741172db30f389",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            }
+          ],
+          "reported_cost": 0.0040100000000000005,
+          "cost_basis": "upstream estimate, not provider invoice",
+          "source_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+          "provenance": "business_framework",
+          "adapter_sha256": "859bfcd5782ea793129970535872bab0a5ae654a491f89dd0bbc1f2ef8232027",
+          "model": "qwen3.8-max"
+        },
+        "trace_completeness": "instrumented"
+      },
+      "error": null,
+      "latency_ms": 42391.0,
+      "trace_id": "60c858d5fd51deb2cd41cbfd8875f1b7",
+      "trace_completeness": "instrumented",
+      "late_result": null,
+      "environment_evidence": null,
+      "evidence_provenance": {
+        "schema_version": "1",
+        "output": {
+          "source": "agent_self_report",
+          "independent": false
+        },
+        "observations": {
+          "tool_calls": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "workflow_steps": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "retrieval_results": {
+            "source": "agent_self_report",
+            "independent": false
+          }
+        },
+        "trace": {
+          "source": "execution_wrapper_and_agent_instrumentation",
+          "independent_business_state": false
+        },
+        "environment": {
+          "source": "platform_environment_adapter",
+          "independent": true,
+          "status": "unavailable"
+        }
+      },
+      "id": "62243583-9cd5-461a-a599-d3b15adaec28",
+      "created_at": "2026-12-03T07:08:49.382993"
+    }
+  ],
+  "results": {
+    "grading_batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d",
+    "items": [
+      {
+        "batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d",
+        "execution_id": "62243583-9cd5-461a-a599-d3b15adaec28",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Judge subject or reference is absent",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "f35aab96-9d84-40bd-9562-b8db918f7a19",
+        "created_at": "2026-12-03T07:09:31.844877"
+      },
+      {
+        "batch_id": "ccdbac3a-08ee-4d62-a03a-940bba094d7d",
+        "execution_id": "62243583-9cd5-461a-a599-d3b15adaec28",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Judge subject or reference is absent",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "b77b2453-8659-4d80-be3e-dde407ffeaf6",
+        "created_at": "2026-12-03T07:09:31.842871"
+      }
+    ],
+    "offset": 0,
+    "limit": 50,
+    "total": 2
+  },
+  "case": "online-search",
+  "limits": [
+    "Original raw-host DNS failure retained",
+    "Discovery probe has no independently reviewed frozen source reference, so business verdict must remain unknown",
+    "Not an additional independently human-labelled business sample"
+  ],
+  "historical_metadata_note": "This probe used a generic runtime.mode/input_sources label; source_variant, actual constructor inputs and search_empty events are authoritative. Later code reports discovery and provided sources separately; original local report unchanged."
+}

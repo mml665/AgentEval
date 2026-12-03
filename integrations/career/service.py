@@ -387,6 +387,7 @@ def create_app(source=None, state=None):
             response = recorder.response(output, status="ok" if result.success else "agent_failed")
             retrieval = [span for span in recorder.spans if span["name"] in ("retrieval.hybrid", "retrieval.bm25_only_control")]
             response["runtime"].update(source_revision=REVISION, routing_mode=request.input.routing_mode,
+                                       model=os.environ.get('OPENAI_MODEL','unknown'),
                                        tool_mode="live_tools", configured_retrieval_mode=request.input.retrieval_mode,
                                        retrieval_mode="not_invoked" if not retrieval else request.input.retrieval_mode,
                                        observed_retrieval_stages=[{"stage": span["name"], "status": span["status"]}

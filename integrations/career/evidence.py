@@ -4,6 +4,7 @@ from contextvars import ContextVar
 import re
 import os
 import time
+import asyncio
 from uuid import uuid4
 
 CURRENT = ContextVar("career_evidence", default=None)
@@ -65,8 +66,8 @@ class Evidence:
         token = CURRENT.set(self)
         try:
             yield row
-        except Exception as exc:
-            row["status"] = "error"
+        except BaseException as exc:
+            row["status"] = "interrupted" if isinstance(exc, asyncio.CancelledError) else "error"
             row["attributes"]["error.type"] = safe_error(exc)["type"]
             raise
         finally:

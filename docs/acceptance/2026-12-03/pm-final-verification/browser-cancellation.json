@@ -1,0 +1,22 @@
+{
+  "kind": "real_browser_sdk_controlled_cancellation",
+  "execution_id": "d01b65ce-d59b-4df0-8d92-87256b1ba9fd",
+  "control": {
+    "execution_id": "d01b65ce-d59b-4df0-8d92-87256b1ba9fd",
+    "state": "cancelled_confirmed",
+    "cleanup_acknowledged": true,
+    "safe_to_retry": false,
+    "scope": "coroutine_finally_returned_not_side_effect_rollback"
+  },
+  "source_revision": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+  "browser_harness_version": "0.1.14",
+  "browser_pid": 35468,
+  "repl_pid": 38900,
+  "daemon_pid": 24684,
+  "browser_exited": true,
+  "repl_exited": true,
+  "daemon_exited": true,
+  "late_write_absent": true,
+  "no_model_call": true,
+  "scope": "Pinned Browser Use resource lifecycle and shared remote ledger, not a real-model business task"
+}

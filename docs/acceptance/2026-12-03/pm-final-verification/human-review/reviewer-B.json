@@ -1,0 +1,102 @@
+{
+  "packet_sha256": "4d1f5c5c969aab37664b9c7e692fc0f99cd21d1dbb68f0ed82ff0291174b5b77",
+  "reviewer_id": null,
+  "independent_review_attested": false,
+  "labels": [
+    {
+      "blind_id": "7705648456901dff",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "aba8467e3f8cee2a",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "4f71f54324fc7fe0",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "692f3907223f7514",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "a2b5aa3975098f57",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "715f6a89d6ab56f3",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "1ed992b9d5a8208f",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "3f230c2161867319",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "1e3779d6b0f3a9f3",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "13ad6e9c86049946",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "1335fe679b117cb8",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "ef68e8f85f07ea47",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "942bd4f00efc031e",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "6e7a61dd82664369",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "38bb88959001f309",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "62cffa32388fa150",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "87b9ef863a229512",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "ec4a27a96b47f78d",
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "blind_id": "4bcf9492841b4d12",
+      "label": null,
+      "rationale": ""
+    }
+  ]
+}

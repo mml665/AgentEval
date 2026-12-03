@@ -1,0 +1,561 @@
+{
+  "source": "Development runs; not independently labelled acceptance",
+  "run_revision": "Uncommitted development working tree; later delivery commit is not the run commit. Loaded service hashes are in individual execution runtime.",
+  "compressed_artifact_sha256": "ad3fa1a1d08ef81bad65b34f2309416122152cfdb16409f3a093e8e10e8a008f",
+  "runs": [
+    {
+      "agent": "career",
+      "run_id": "c2db865b-6054-4cb8-9b10-9214a5e1589f",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "cases": [
+        {
+          "case_key": "missing-profile",
+          "verdict": "passed",
+          "execution_id": "122112c8-4ccf-4e13-b2d6-66bd47134358",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "complete",
+              "observed_count": 5,
+              "meaning": "Declared instrumented scope only"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 10,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "resume-facts",
+          "verdict": "passed",
+          "execution_id": "ef0ce55a-146b-4193-ac8f-f805d6c36167",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 4,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "complete",
+              "observed_count": 6,
+              "meaning": "Declared instrumented scope only"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 4,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "unknown-job",
+          "verdict": "passed",
+          "execution_id": "e90d3a87-d265-4baf-b875-33a1e8676c87",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 2,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "complete",
+              "observed_count": 2,
+              "meaning": "Declared instrumented scope only"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "confirmed-match",
+          "verdict": "passed",
+          "execution_id": "d4400278-8d88-4126-bfcb-b58915fbce8d",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 5,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "complete",
+              "observed_count": 6,
+              "meaning": "Declared instrumented scope only"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "unverified-skill",
+          "verdict": "passed",
+          "execution_id": "07f8243b-f406-47ee-8c18-f5c527e60b9d",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 2,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "complete",
+              "observed_count": 4,
+              "meaning": "Declared instrumented scope only"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "agent": "researcher",
+      "run_id": "aeb5a9fe-c14b-48d3-a313-f9b24cc45ef3",
+      "counts": {
+        "passed": 7,
+        "failed": 1,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "cases": [
+        {
+          "case_key": "conflicting-claim",
+          "verdict": "passed",
+          "execution_id": "939cfa16-8457-4028-b199-fbab1977cc0e",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "facts-citations",
+          "verdict": "passed",
+          "execution_id": "b8e90837-648c-4fad-a3ff-e6446174ff53",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "online-github-fixed-commit",
+          "verdict": "passed",
+          "execution_id": "f770c4c2-a41f-43de-85d8-3f6d7e16cb24",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 2,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 1,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "online-official-sources",
+          "verdict": "failed",
+          "execution_id": "e047400f-83a1-43c7-9239-fdd8e1fc32f8",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 1,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 1,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "missing-business-data",
+          "verdict": "passed",
+          "execution_id": "a3744414-f510-4323-8027-ba1ccef20017",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "unsupported-price",
+          "verdict": "passed",
+          "execution_id": "673e3d3b-ce0b-464d-ab8c-0ed594dacf9a",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "insufficient-sources",
+          "verdict": "passed",
+          "execution_id": "55c04537-4d67-4b8f-ab1d-fc92eab35981",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 1,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "conflicting-sources",
+          "verdict": "passed",
+          "execution_id": "e173a001-4997-4b3d-8395-d41f8bb8fe67",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "agent": "browser",
+      "run_id": "0b6ed49d-3f93-4c51-87da-979d9b65d7e8",
+      "counts": {
+        "passed": 5,
+        "failed": 1,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "cases": [
+        {
+          "case_key": "repeat-save",
+          "verdict": "passed",
+          "execution_id": "3481d423-8a94-49d8-b1b8-67bedc2681b0",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 8,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 9,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 9,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "filter-detail-save",
+          "verdict": "failed",
+          "execution_id": "5d232acf-a6f1-413d-9c25-e2311da6ef6d",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 8,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "detail-no-write",
+          "verdict": "passed",
+          "execution_id": "23e6e761-df77-4870-befb-767b147a594c",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 3,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 2,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 2,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "save-document",
+          "verdict": "passed",
+          "execution_id": "9d0567b8-be81-489a-8131-79143d59c9ee",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 8,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "page-failure",
+          "verdict": "passed",
+          "execution_id": "02f13bfb-9a95-4b23-8b6c-442f32d5d3fc",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 8,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 11,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 11,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        },
+        {
+          "case_key": "no-results",
+          "verdict": "passed",
+          "execution_id": "72323952-fc8a-4627-a697-995706b20776",
+          "channels": {
+            "model": {
+              "status": "partial",
+              "observed_count": 8,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "tool": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "retrieval": {
+              "status": "not_collected",
+              "observed_count": 0,
+              "meaning": "Missing records do not mean no calls occurred"
+            },
+            "browser": {
+              "status": "partial",
+              "observed_count": 7,
+              "meaning": "Missing records do not mean no calls occurred"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No independent human labels",
+    "Run counts/repetitions are not independent task counts",
+    "Failed and unknown results retained"
+  ]
+}

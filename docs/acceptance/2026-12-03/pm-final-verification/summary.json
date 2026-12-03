@@ -1,0 +1,76 @@
+{
+  "scope": "Development diagnostics; human business acceptance remains pending",
+  "automatic_checks": {
+    "four_channel_ui": "verified",
+    "real_browser_cancel": "passed",
+    "remote_full_stack_531513d": "passed",
+    "research_issue_loop": [
+      "blocked",
+      "ready",
+      "insufficient"
+    ],
+    "controlled_fault_lab": {
+      "false_positives": 0,
+      "misses": 0,
+      "unknown": 1,
+      "trigger_failed": 1
+    }
+  },
+  "current_model": "qwen3.8-max",
+  "qwen_preflight": "passed",
+  "qwen_development_runs": "../qwen-completion/summary.json",
+  "human_labels": "Both forms intentionally unfilled; independent reviewers and frozen acceptance set not available",
+  "run_sources": "Worktree SDK/business runs carry loaded adapter hashes; image/source/driver hashes in stack report. Do not relabel runs with later delivery/document commits.",
+  "superseded_stack_setup": {
+    "project": "pm-external-47d3f01f-acceptance",
+    "reason": "Runner used incorrect health URL; stopped before evaluation, own containers explicitly removed; volumes retained. Not functional acceptance."
+  },
+  "artifact_sha256": {
+    "browser-cancellation.json": "605465437b84372afa9655a1536e0fa0d64a0bbe31364911da7b46d59196c309",
+    "deepseek-judge-stability.json": "f7ec54b1fabac594926de7ef5c34ca2be3a88d9393ae458607e313b2be94ed21",
+    "fault-lab.json": "80277a40c574614d49e16b202d8562c6e00c02268fba2a28b8c63db05bf43c9d",
+    "observer-cleanup.json": "d06f24cbfc892839934c9445e3934dd03c5be6df4d87d229c732b3d27439744b",
+    "online-before-model-switch.json": "f48fdf963f691015090885fbcfe9b982723bc84b8978e020b4005d2d9aebb3fb",
+    "online-dns.json": "5ea1ac801c09eed30f5af0362c5f8d650ef0c2df7bc61e8249db47b8f7c1f7ca",
+    "qwen-judge-protocol.json": "acee9ebeec3adca6dd356578d30c69fad6a497e59a8a23baaf2f549d6e6513bb",
+    "qwen-judge-stability.json": "7d578f7081a99199aaf3c4e09af53bac6ff4d4d9c1996b2ccb73c3828c871911",
+    "qwen-online-discovery.json": "703e7360aa1b5619ee9508fa2db5f4404c56f1eed039e7fa7579ce8872164d96",
+    "qwen-preflight.json": "b9781fcca3cf281d3ed73edf3b97bfd061d7b8a43507c167aaedf81bdda68c45",
+    "research-close-loop.json": "b1dbd98b8691bd3b43a7c095f91d0cd67c65b2d3dd3f0c639c0ceaed3717d4ca",
+    "stack-531513d.json": "761b45e6a982033ace892cf354ba1d70394690d3276a6d9fcf34521d2f204011",
+    "unavailable-observer.json": "61e4d4cd61149efb5da239c3ae147d3b0b9eea96a8b2933f2e16dcc1e88eea3b",
+    "workspace-ui.json": "0b4efedfd9becc0a1494e61ab31850e7b26675df295ab02aad7984283cdd9c5a",
+    "workspace.png": "c6cfed95f4f1b294976af246e51023df4c017a8e1e33934950b2aa350cdd0448",
+    "human-review/packet.json.gz": "1a5d19dc4b28f3381189610f1d85bc50f38b2325333a7ec5b650101922837706",
+    "human-review/reviewer-A.json": "b6879758eb0047e3e9a32dc66b67135a378b6ee2fbea0c74208543863dc789c6",
+    "human-review/reviewer-B.json": "b6879758eb0047e3e9a32dc66b67135a378b6ee2fbea0c74208543863dc789c6"
+  },
+  "qwen_main_counts": {
+    "career": {
+      "passed": 5,
+      "failed": 0
+    },
+    "researcher": {
+      "passed": 7,
+      "failed": 1
+    },
+    "browser": {
+      "passed": 5,
+      "failed": 1
+    }
+  },
+  "qwen_online_discovery": {
+    "execution": "completed",
+    "search_result": "empty",
+    "business_verdict": "unknown",
+    "frozen_source_reference": "not_available"
+  },
+  "judge_stability": {
+    "model": "qwen3.8-max",
+    "constructed_subjects": 3,
+    "repetitions": 3,
+    "scored_ratings": 18,
+    "human_agreement": "not_available",
+    "not_business_sample_count": true
+  }
+}

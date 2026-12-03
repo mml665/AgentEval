@@ -1,0 +1,15 @@
+[
+  {
+    "host": "github.com",
+    "resolved": true
+  },
+  {
+    "host": "fastapi.tiangolo.com",
+    "resolved": true
+  },
+  {
+    "host": "raw.githubusercontent.com",
+    "resolved": false,
+    "code": 11004
+  }
+]

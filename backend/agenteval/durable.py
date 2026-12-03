@@ -188,7 +188,8 @@ class Coordinator:
             status, error = "timed_out", {"code": "AGENT_TIMEOUT", "remote_outcome": "unknown"}
         except AgentFailure as exc:
             response = exc.response
-            status, error = "agent_failed", {"code": exc.code}
+            status, error = ("outcome_unknown" if exc.code in ('HTTP_REMOTE_OUTCOME_UNKNOWN','HTTP_MODEL_VERSION_MISMATCH') else "agent_failed"), {"code": exc.code}
+            if status=='outcome_unknown':error['remote_outcome']='unknown'
         except httpx.RequestError:
             status, error = "outcome_unknown", {"code": "HTTP_TRANSPORT_ERROR", "remote_outcome": "unknown"}
         except Exception:
@@ -302,6 +303,9 @@ class Coordinator:
                     continue
                 if spec.id == "llm_judge" and execution.status == "completed":
                     value = judge(spec, case, execution.response or {}, judge_settings, self, item_id, owner, epoch, batch.id, execution.id, environment_evidence=execution.environment_evidence)
+                elif execution.status!='completed' and spec.id in ('exact_match','json_schema','llm_judge'):
+                    from agenteval.evaluators import result
+                    value=result(spec,'missing_evidence',explanation='Execution did not complete; error payload is not a business answer')
                 else:
                     value = evaluate(spec, case, execution.response or {}, environment_evidence=execution.environment_evidence)
                 value["evidence_provenance"] = execution.evidence_provenance or {"source": "legacy_unclassified"}

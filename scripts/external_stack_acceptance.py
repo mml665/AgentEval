@@ -28,7 +28,13 @@ def main():
     output=ROOT/'.build'/project; output.mkdir(parents=True,exist_ok=False)
     stage=Path(tempfile.mkdtemp(prefix='agenteval-external-'))
     env=clean_environment(os.environ)
-    def command(argv,timeout=120):
+    def command(argv,timeout=120,live=False):
+        if live:
+            with (output/'commands.log').open('ab') as stream:
+                result=subprocess.run(argv,env=env,cwd=stage,stdout=stream,stderr=stream,timeout=timeout,
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+            if result.returncode:raise RuntimeError('COMMAND_FAILED:'+argv[0])
+            return ''
         result=subprocess.run(argv,env=env,cwd=stage,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         with (output/'commands.log').open('ab') as stream:
@@ -72,17 +78,17 @@ def main():
             except (httpx.HTTPError,KeyError,ValueError):pass
             time.sleep(.5)
         raise TimeoutError('STACK_CHECK_TIMEOUT')
-    report={'commit':revision,'archive_sha256':hashlib.sha256(raw).hexdigest(),'project':project,'checks':{},'status':'running',
+    report={'commit':revision,'driver_script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'archive_sha256':hashlib.sha256(raw).hexdigest(),'project':project,'checks':{},'status':'running',
             'limits':['Controlled remote fixture is not a real Agent','Real bridge protocol probes are reliability checks, not business scores or human acceptance']}
     owned=False
     try:
         assert not command(['docker','ps','-aq','--filter','label=com.docker.compose.project='+project]).strip()
         assert not command(['docker','volume','ls','-q','--filter','label=com.docker.compose.project='+project]).strip()
         print('Building fixed source and starting isolated Compose services',flush=True)
-        command(['docker','build','--build-arg','SOURCE_REVISION='+revision,'-t',image,str(stage/'source')],timeout=1200)
+        command(['docker','build','--build-arg','SOURCE_REVISION='+revision,'-t',image,str(stage/'source')],timeout=1200,live=True)
         owned=True; dc('up','-d',timeout=180)
         with httpx.Client(base_url=f'http://127.0.0.1:{api_port}/api/v1/',headers={'Authorization':'Bearer '+token},timeout=15,trust_env=False) as api, httpx.Client(base_url=f'http://127.0.0.1:{remote_port}',timeout=25,trust_env=False) as remote:
-            wait(lambda:api.get('../health').status_code==200)
+            wait(lambda:api.get(f'http://127.0.0.1:{api_port}/health').status_code==200)
             def post(path,body):
                 response=api.post(path,json=body); response.raise_for_status(); return response.json()
             def get(path):
@@ -126,8 +132,11 @@ def main():
             print('Checking API/database/Redis restart with queued work',flush=True)
             dc('stop','worker','dispatcher')
             queued=start_case('queued-restart')
-            dc('restart','db','redis'); dc('restart','api')
-            wait(lambda:api.get('../health').status_code==200)
+            dc('restart','db','redis')
+            db_container=dc('ps','-q','db').strip()
+            wait(lambda:command(['docker','inspect','--format','{{.State.Health.Status}}',db_container]).strip()=='healthy')
+            dc('restart','api')
+            wait(lambda:api.get(f'http://127.0.0.1:{api_port}/health').status_code==200)
             dc('start','worker','dispatcher')
             assert finished(queued)['counts']['passed']==1
             report['checks']['dependency_restart']='passed'
@@ -142,11 +151,13 @@ def main():
             if args.real_bridges:
                 report['checks']['real_bridges']=[]
                 for kind,port in [('researcher',9012),('browser',9013)]:
+                    with httpx.Client(trust_env=False) as observer:
+                        health=observer.get(f'http://127.0.0.1:{port}/health').raise_for_status().json()
                     task='Using supplied documents, summarize FastAPI dependency injection and production deployment with citations.'
                     session=uuid4().hex
                     if kind=='browser': task=f'Open http://127.0.0.1:9014/s/{session}/ in the browser and save fastapi-features.md once.'
                     real_agent=post('agents',{'project_id':project_row['id'],'name':'Real '+kind+' recovery probe','adapter_type':'http'})
-                    real_version=post(f"agents/{real_agent['id']}/versions",{'version':'1','configuration':{'endpoint':f'http://host.docker.internal:{port}/execute','execution_control':'agenteval.remote.v1'},'effects':'unknown'})
+                    real_version=post(f"agents/{real_agent['id']}/versions",{'version':'1','configuration':{'endpoint':f'http://host.docker.internal:{port}/execute','execution_control':'agenteval.remote.v1','expected_model':health['model']},'effects':'unknown'})
                     real_dataset=post(f"benchmarks/{benchmark['id']}/versions",{'version':'real-'+kind,'cases':[{'case_key':'real-'+kind,'input':{'task':task},'assertions':{}}]})
                     real_profile=post('profile-versions',{'project_id':project_row['id'],'name':'Real bridge protocol reliability only '+kind,'version':'1','evaluators':[{'instance_id':'protocol_only','id':'json_schema','config':{'actual_path':'/output/answer','schema':{'type':'string','minLength':10}}}],'execution':{'timeout_seconds':300,'max_retries':0}})
                     real_run=post('evaluations',{'agent_version_id':real_version['id'],'benchmark_version_id':real_dataset['id'],'profile_version_id':real_profile['id']})
@@ -161,7 +172,24 @@ def main():
                             state=observer.get(f'http://127.0.0.1:9014/s/{session}/state').raise_for_status().json()
                             assert state['saved']==['fastapi-features.md']; saved=state
                             observer.delete(f'http://127.0.0.1:9014/s/{session}/state').raise_for_status()
-                    report['checks']['real_bridges'].append({'agent':kind,'run_id':real_run['id'],'execution_id':real_execution['id'],'platform_execution':'completed','remote_state':journal['state'],'independent_state_probe':saved,'business_acceptance':'not_evaluated_in_reliability_probe'})
+                    report['checks']['real_bridges'].append({'agent':kind,'model':real_execution['response']['runtime']['model'],'bridge_adapter_sha256':real_execution['response']['runtime']['adapter_sha256'],'source_revision':real_execution['response']['runtime']['source_revision'],'run_id':real_run['id'],'execution_id':real_execution['id'],'platform_execution':'completed','remote_state':journal['state'],'independent_state_probe':saved,'business_acceptance':'not_evaluated_in_reliability_probe'})
+                    if kind=='researcher':
+                        print('Checking Worker interruption during real Researcher execution',flush=True)
+                        interrupted=post('evaluations',{'agent_version_id':real_version['id'],'benchmark_version_id':real_dataset['id'],'profile_version_id':real_profile['id']})
+                        remote_key=running_execution(interrupted)
+                        with httpx.Client(trust_env=False,timeout=30) as observer:
+                            wait(lambda:observer.get(f'http://127.0.0.1:{port}/executions/{remote_key}').status_code==200)
+                            dc('kill','-s','SIGKILL','worker')
+                            wait(lambda:observer.get(f'http://127.0.0.1:{port}/executions/{remote_key}').json().get('state')=='completed',300)
+                            dc('start','worker')
+                            interrupted_report=finished(interrupted)
+                            assert interrupted_report['counts']['unknown']==1 and interrupted_report['attempts']==1
+                            lost_execution=get('executions/'+remote_key)
+                            replay={'run_id':interrupted['id'],'trial_id':lost_execution['trial_id'],'execution_id':remote_key,'session_id':remote_key,'case_key':'real-'+kind,'input':{'task':task},'trace_enabled':True,'tool_faults':[], 'traceparent':'00-'+'a'*32+'-'+'b'*16+'-01'}
+                            first=observer.post(f'http://127.0.0.1:{port}/execute',json=replay).raise_for_status().json()
+                            second=observer.post(f'http://127.0.0.1:{port}/execute',json=replay).raise_for_status().json()
+                            assert first==second and first.get('trace_spans')
+                        report['checks']['real_researcher_worker_interruption']={'platform_verdict':'unknown','remote_state':'completed','attempts':1,'cached_replay_identical':True,'remote_execution_id':remote_key,'automatic_reexecution':False}
             report['status']='passed'
     except BaseException as exc:
         report['status']='failed'; report['failure_type']=type(exc).__name__
