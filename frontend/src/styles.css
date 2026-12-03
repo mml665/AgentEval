@@ -140,3 +140,12 @@ summary { cursor: pointer; line-height: 1.7; }
 .journey-chain{font-size:14px;color:var(--muted);padding:0 4px}.journey-chain>span{display:inline-flex;gap:12px}
 
 @media(min-width:651px){.journey-review-controls>.field{width:auto;flex:1 1 240px;min-width:0}}
+
+.result-summary .panel-heading{flex-wrap:wrap;gap:12px}.result-summary .panel-heading>.field{width:auto;min-width:200px;margin:0}
+.case-summary-table td{max-width:340px;white-space:normal;overflow-wrap:anywhere}.case-task-preview{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0;max-width:380px}
+.case-result-detail .readable-output{max-height:440px;overflow:auto;white-space:pre-wrap;line-height:1.8}.case-result-detail summary{padding:10px 0;cursor:pointer}
+
+.environment-banner{padding:9px 14px;margin-bottom:12px;gap:10px}.environment-banner details{font-size:12px}.environment-banner details[open]{flex-basis:100%}
+.compact-workspace-note{margin:0 0 16px;font-size:12px;color:var(--muted)}.compact-workspace-note summary,.agent-source-details summary,.agent-advanced summary{cursor:pointer;padding:8px 0}
+.compact-workspace-note .view-protection-note{margin:8px 0}.compact-workspace-note .callout{margin:8px 0}
+.connected-agent-grid .resource-card>p{margin:10px 0}.connected-agent-grid .agent-actions{margin-top:12px}.agent-source-details{margin-top:10px;font-size:12px}.agent-advanced{margin-top:20px}

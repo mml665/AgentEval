@@ -94,8 +94,10 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
         spans = [row.record for row in session.scalars(select(TraceSpan).filter_by(execution_id=execution_id))]
         spans.sort(key=lambda s: (s["start_ns"], s["span_id"]))
         from agenteval.evidence_coverage import channels
+        from agenteval.presentation import model_usage
         return {"execution_id": execution.id, "trace_id": execution.trace_id, "spans": spans,
                 "channels": channels(execution.response, spans),
+                "model_usage": model_usage(spans),
                 "completeness": execution.trace_completeness,
                 "late_result_available": execution.late_result is not None}
 

@@ -374,10 +374,11 @@ def create_app(source=None, state=None):
             rag = Rag(replace(config, history_path=trial_root / "history.jsonl"))
             rag.bm25_control = request.input.retrieval_mode == "bm25_only_control"
             rag.require_index = True
+            actual_task = request.input.user_input.replace("{{fixture.job_id}}", job_id)
             with recorder.span("career.run", "workflow", **{"run.id": request.run_id,
                     "trial.id": request.trial_id, "execution.id": request.execution_id,
                     "case.key": request.case_key, "routing.mode": request.input.routing_mode}):
-                result = Agent(rag, store).run(request.input.user_input.replace("{{fixture.job_id}}", job_id),
+                result = Agent(rag, store).run(actual_task,
                     max_iterations=request.input.max_iterations,
                     context={"disable_deterministic_policy": request.input.routing_mode == "llm_autonomy"})
             output = {"answer": result.answer, "success": result.success}
@@ -386,7 +387,7 @@ def create_app(source=None, state=None):
                 output["answer"] = "Model provider request failed; inspect runtime.model_requests."
             response = recorder.response(output, status="ok" if result.success else "agent_failed")
             retrieval = [span for span in recorder.spans if span["name"] in ("retrieval.hybrid", "retrieval.bm25_only_control")]
-            response["runtime"].update(source_revision=REVISION, routing_mode=request.input.routing_mode,
+            response["runtime"].update(actual_task=actual_task, source_revision=REVISION, routing_mode=request.input.routing_mode,
                                        model=os.environ.get('OPENAI_MODEL','unknown'),
                                        tool_mode="live_tools", configured_retrieval_mode=request.input.retrieval_mode,
                                        retrieval_mode="not_invoked" if not retrieval else request.input.retrieval_mode,

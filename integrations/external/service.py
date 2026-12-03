@@ -143,7 +143,7 @@ async def _execute_recorded(kind, request, root, documents, recorder):
             messages = to_jsonable_python(result.messages)
             (attempt / "messages.json").write_text(json.dumps(redact_secrets(messages), ensure_ascii=False), encoding="utf-8")
             output = {"answer": result.final_result(), "status": result.status, "success_claim": result.success}
-            runtime = {"mode": "real_headless_chromium", "usage": result.usage,
+            runtime = {"mode": "real_headless_chromium", "actual_task": task, "usage": result.usage,
                        "reported_cost": result.cost_usd, "transcript_sha256": hashlib.sha256((attempt / "messages.json").read_bytes()).hexdigest(),
                        "browser_actions": "native REPL cells recorded; individual DOM actions not fully instrumented"}
     response = recorder.response(output)

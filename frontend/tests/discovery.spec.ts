@@ -51,7 +51,7 @@ test('home discovers three Agents, explains sources and evidence, and requires i
     await page.getByRole('button',{name:'查看实际执行证据'}).click();
     await expect(page.getByRole('region',{name:'观测通道覆盖'})).toContainText('工具调用');
     await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();
-    await career.getByRole('button',{name:'使用现有方案复测'}).click();
+    await career.getByRole('button',{name:'开始评测'}).click();
     const dialog=page.getByRole('dialog',{name:'确认复测范围与影响'});
     await expect(dialog).toContainText('费用未知');await expect(dialog).toContainText('无外部写入');await expect(dialog).toContainText('1 个用例 / 1 次试验');
     const submit=dialog.getByRole('button',{name:'确认并发起复测'});await expect(submit).toBeDisabled();

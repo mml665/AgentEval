@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 import httpx
 from fastapi import BackgroundTasks, Depends, HTTPException, Query, Request
 from pydantic import Field, model_validator
-from sqlalchemy import select, func
+from sqlalchemy import select, func, and_, or_
 
 from agenteval.contracts import Contract, RunCreate, digest
 from agenteval.db import Agent, AgentVersion, Benchmark, BenchmarkVersion, ProfileVersion, Run, TestCase, Trial, Execution, EvaluationResult, GradingBatch, TrialAssessment
@@ -232,7 +232,10 @@ def install(router, settings, database, get, serialize, create_run):
         return {'source': provenance(settings, version_id, session), 'registration': '按固定数据集版本登记；不等于人工业务复核。'}
 
     @router.get('/evaluations/{run_id}/story')
-    def story(run_id: str, grading_batch_id: str | None = None, offset: int = Query(0, ge=0), limit: int = Query(10, ge=1, le=25), session=Depends(database)):
+    def story(run_id: str, grading_batch_id: str | None = None, offset: int = Query(0, ge=0), limit: int = Query(10, ge=1, le=25),
+              case_filter: str = Query('all', pattern='^(all|failed|unknown|execution_error)$'), execution_id: str | None = None,
+              summaries_only: bool = False, session=Depends(database)):
+        from agenteval.presentation import task_view, state_view, CASE_NAMES
         run = get(session, Run, run_id)
         batch = get(session, GradingBatch, grading_batch_id) if grading_batch_id else session.scalar(select(GradingBatch).where(GradingBatch.run_id == run_id).order_by(GradingBatch.revision.desc()).limit(1))
         if batch and batch.run_id != run_id: raise HTTPException(422, detail={'code': 'PROJECT_MISMATCH'})
@@ -241,21 +244,37 @@ def install(router, settings, database, get, serialize, create_run):
         context = {**context, 'registration': '运行创建时冻结' if frozen else '历史运行来源为当前补登记，原始证据未修改；未登记时为未知。'}
         specs = {s['instance_id']: s for s in (batch.grading_manifest if batch else run.manifest.get('profile', {})).get('evaluators', [])}
         rows = []
-        trials = session.scalars(select(Trial).where(Trial.run_id == run_id).order_by(Trial.created_at, Trial.id).offset(offset).limit(limit))
-        for trial in trials:
+        last_id = select(Execution.id).where(Execution.trial_id == Trial.id).order_by(Execution.attempt_index.desc()).limit(1).correlate(Trial).scalar_subquery()
+        query = select(Trial, TrialAssessment, Execution).outerjoin(TrialAssessment, and_(TrialAssessment.trial_id == Trial.id, TrialAssessment.batch_id == (batch.id if batch else ''))).outerjoin(Execution, Execution.id == func.coalesce(TrialAssessment.selected_execution_id, last_id)).where(Trial.run_id == run_id)
+        if case_filter == 'failed': query = query.where(TrialAssessment.verdict == 'failed')
+        if case_filter == 'unknown': query = query.where(or_(TrialAssessment.verdict == 'unknown', TrialAssessment.id.is_(None)))
+        if case_filter == 'execution_error': query = query.where(Execution.status.in_(['agent_failed', 'timed_out', 'outcome_unknown', 'infrastructure_failed', 'cancelled']))
+        if execution_id: query = query.where(Execution.id == execution_id)
+        total = session.scalar(select(func.count()).select_from(query.subquery()))
+        if execution_id and not total: raise HTTPException(404, detail={'code': 'NOT_FOUND'})
+        for trial, assessment, execution in session.execute(query.order_by(Trial.created_at, Trial.id).offset(offset).limit(limit)):
             case = get(session, TestCase, trial.case_id)
-            assessment = session.scalar(select(TrialAssessment).where(TrialAssessment.trial_id == trial.id, TrialAssessment.batch_id == batch.id)) if batch else None
-            execution = session.get(Execution, assessment.selected_execution_id) if assessment else session.scalar(select(Execution).where(Execution.trial_id == trial.id).order_by(Execution.attempt_index.desc()).limit(1))
+            from agenteval.protection import redact, MARKER
+            safe_case = redact(case.definition, path=('case_definition',))
             scores = list(session.scalars(select(EvaluationResult).where(EvaluationResult.execution_id == execution.id, EvaluationResult.batch_id == batch.id))) if execution and batch else []
-            response = execution.response or {} if execution else {}
+            response = redact(execution.response or {}, path=('response',)) if execution else {}
+            # A protected task may also be duplicated as a bridge runtime field.
+            for key in ('user_input', 'task', 'query', 'question'):
+                if safe_case['input'].get(key) == MARKER:
+                    response = {**response, 'runtime': {**response.get('runtime', {}), 'actual_task': MARKER}}
             output = response.get('output', {})
             observed = response.get('observations', {})
-            rows.append({'case_key': case.case_key, 'task': case.definition['input'], 'actual': output,
+            rendered = task_view(safe_case, response)
+            summary = output.get('answer', output) if isinstance(output, dict) else output
+            rows.append({'case_key': case.case_key, 'task': safe_case['input'] if not summaries_only else {}, 'actual': output if not summaries_only else None,
+                'business_name': CASE_NAMES.get(case.case_key, rendered['text'][:80]), 'actual_task': rendered,
+                'actual_preview': str(summary)[:160], 'source_case_id': case.id,
                 'verdict': assessment.verdict if assessment else 'unknown',
                 'execution_id': execution.id if execution else None, 'execution_status': execution.status if execution else 'pending',
                 'error': execution.error if execution else None,
                 'checks': [{'instance_id': s.instance_id, 'passed': s.result.get('passed'), 'status': s.result.get('grading_status'), 'explanation': s.result.get('explanation', ''), 'required': specs.get(s.instance_id, {}).get('required', True)} for s in scores],
                 'observations': {k: len(v) for k, v in observed.items() if isinstance(v, list)},
+                'state_evidence': state_view(execution.environment_evidence if execution else None, batch.grading_manifest if batch else run.manifest.get('profile', {})),
                 'independent_state': bool(execution and execution.environment_evidence)})
-        return {'context': context, 'items': rows, 'total': session.scalar(select(func.count()).select_from(Trial).where(Trial.run_id == run_id)),
+        return {'context': context, 'items': rows, 'total': total,
             'release': '正式业务发布仍需适用门禁、独立复核和足够证据；执行完成或协议通过不能代替业务通过。'}

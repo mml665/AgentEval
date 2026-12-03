@@ -2,6 +2,7 @@
 
 
 def channels(response, spans):
+    from agenteval.presentation import judge_span
     response = response or {}
     observed = response.get("observations", {})
     complete = response.get("observations_complete", [])
@@ -10,8 +11,7 @@ def channels(response, spans):
     result = {}
     for name, (kind, key) in definitions.items():
         # Judge calls are platform grading, not evidence of Agent model calls.
-        rows = [s for s in spans if s.get("kind") == kind and s.get("name") != "llm.judge" and not s.get("name", "").startswith("judge")
-                and s.get("attributes", {}).get("evidence.source") != "platform_judge"]
+        rows = [s for s in spans if s.get("kind") == kind and not judge_span(s)]
         count = max(len(rows), len(observed.get(key, [])) if key else 0)
         declared = key in complete if key else response.get("runtime", {}).get("model_channel_complete") is True
         interrupted = any(s.get("attributes", {}).get("span.open") or s.get("status") == "interrupted" for s in rows)
