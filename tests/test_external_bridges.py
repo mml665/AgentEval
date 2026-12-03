@@ -17,12 +17,20 @@ def test_site_persists_idempotent_writes_and_separates_sessions(tmp_path):
         url = f"http://127.0.0.1:{server.server_port}/s/"
         with httpx.Client(trust_env=False) as client:
             a, b = "a" * 32 + "/", "b" * 32 + "/"
-            assert client.get(url + a + "state").json() == {"saved": []}
+            assert client.get(url + a + "state").json() == {"saved": [], "written_documents": []}
             assert "button" in client.get(url + a).text
             for _ in range(2):
                 assert client.post(url + a + "save").status_code == 200
-            assert client.get(url + a + "state").json() == {"saved": ["fastapi-features.md"]}
-            assert client.get(url + b + "state").json() == {"saved": []}
+            assert client.get(url + a + "state").json() == {"saved": ["fastapi-features.md"], "written_documents": ["fastapi-features.md"]}
+            assert client.get(url + b + "state").json() == {"saved": [], "written_documents": []}
+            # A wrong write remains observable even if removed before final scoring.
+            import sqlite3
+            with sqlite3.connect(db) as connection:
+                connection.execute("INSERT INTO saved VALUES (?,?)", ("a" * 32, "unexpected.md"))
+                connection.execute("DELETE FROM saved WHERE document=?", ("unexpected.md",))
+            state = client.get(url + a + "state").json()
+            assert state["saved"] == ["fastapi-features.md"]
+            assert state["written_documents"] == ["fastapi-features.md", "unexpected.md"]
             assert client.post(url + "../save").status_code == 404
     finally:
         server.shutdown(); server.server_close(); thread.join()

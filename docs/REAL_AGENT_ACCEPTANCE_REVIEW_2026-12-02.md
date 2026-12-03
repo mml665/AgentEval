@@ -1,5 +1,7 @@
 # 真实 Agent 验收：阶段 A 审查与 Career 小样本
 
+> 历史实验快照（2026-12-02），其中“待部署/均待运行”和旧顺序已被后续结果更新。统一当前结论见 [当前验收状态](CURRENT_ACCEPTANCE_STATUS.md)；请勿将本文旧状态作为 12 月 3 日现状。
+
 日期：2026-12-02。依据：[任务要求](REAL_AGENT_ACCEPTANCE_SPEC_2026-12-02.md)。应用版本仍为 0.15.0；暂停无关 UI、评分器种类和 LLM 双空间扩展。顺序保持 Career → GPT Researcher → Browser Use，未完成前一个完整验收前不部署下一个。
 
 ## 1. 三项结论

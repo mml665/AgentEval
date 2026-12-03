@@ -1,0 +1,186 @@
+{
+  "review": "PM 2026-12-03 / baseline 75b3020",
+  "scope": "REVIEW-01 browser partial, REVIEW-09, REVIEW-10; not full PM completion",
+  "run_provenance": "Working-tree runs based on 75b3020, before delivery commit. Hashes below identify tested code; do not treat later document commit as actual run commit.",
+  "tested_code": {
+    "backend\\agenteval\\environment.py": "edb44410acfee4b630a909e79e9849f5ce8d1a278b8ca1461b95fd0fb6ab225c",
+    "integrations\\external\\service.py": "b211667b96b74d2998560e8f6e117a2d938229f1d5d5ef4fafd013ff08891e20",
+    "integrations\\external\\pilot.py": "d6d326202370f28760808e0cfe2fc65a348764d8b53a8980ed2527acf6257d6a",
+    "integrations\\external\\test_site.py": "14acdbbcd5a40a4faaabddd2113b1a2d45038374aa8ea7dce1ee1ebe7610f404"
+  },
+  "experiments": [
+    {
+      "agent": "researcher",
+      "run_id": "c0d67c39-cfc0-40f8-a226-6e3006b59d13",
+      "assessment": {
+        "execution": {
+          "completed": 1
+        },
+        "protocol": {
+          "evaluator_id": "json_schema",
+          "evaluator_version": "1.0",
+          "instance_id": "nonempty_output_only",
+          "grading_status": "scored",
+          "score": 1.0,
+          "passed": true,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "",
+          "evidence": {
+            "errors": []
+          },
+          "metadata": {
+            "evaluator_id": "json_schema",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "rule",
+            "required_capabilities": [],
+            "required_evidence": [
+              "output"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "business": "unknown",
+        "business_basis": "fact and citation support evaluation not yet implemented",
+        "release": "insufficient",
+        "release_reason": "Development diagnostics lack independently reviewed frozen acceptance labels"
+      },
+      "environment_evidence": null,
+      "execution_status": "completed",
+      "source_report": {
+        "path": ".build/pm-review-dec03/researcher-only/researcher.json",
+        "sha256": "beedb210cb9e3fc9d758245f2faf104f76f1b7a40fc519aefada55f93223e4be"
+      }
+    },
+    {
+      "agent": "browser",
+      "run_id": "025ca0a9-ba3b-4401-9e22-6d2e76eba513",
+      "assessment": {
+        "execution": {
+          "completed": 1
+        },
+        "protocol": {
+          "evaluator_id": "json_schema",
+          "evaluator_version": "1.0",
+          "instance_id": "nonempty_output_only",
+          "grading_status": "scored",
+          "score": 1.0,
+          "passed": true,
+          "required": false,
+          "hard_constraint": false,
+          "explanation": "",
+          "evidence": {
+            "errors": []
+          },
+          "metadata": {
+            "evaluator_id": "json_schema",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "rule",
+            "required_capabilities": [],
+            "required_evidence": [
+              "output"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "observed"
+            }
+          }
+        },
+        "business": "passed",
+        "business_basis": "independent saved_state",
+        "release": "insufficient",
+        "release_reason": "Development diagnostics lack independently reviewed frozen acceptance labels"
+      },
+      "environment_evidence": {
+        "source": "independent_environment_adapter",
+        "observed_at_ns": 1796262443971261400,
+        "status": "observed",
+        "state": {
+          "saved": [
+            "fastapi-features.md"
+          ],
+          "written_documents": [
+            "fastapi-features.md"
+          ]
+        },
+        "state_hash": "c29fb1d83784cd5611d5a6ca0152037742512ae649500f0aa9ae9ff46328f5ef",
+        "reset_status": "verified"
+      },
+      "execution_status": "completed",
+      "source_report": {
+        "path": ".build/pm-review-dec03/browser-audited/browser.json",
+        "sha256": "eddd284d27ee6454244aac17583a0ff7fad700233e3c43e770e428fd80ea99fa"
+      }
+    }
+  ],
+  "controlled_cases": [
+    "saved -> passed",
+    "not_saved with normal output -> failed",
+    "unexpected record -> failed",
+    "wrong write then deleted -> failed",
+    "independent reader unavailable -> unknown"
+  ],
+  "limits": [
+    "Controlled fault tests are synthetic, not real business samples",
+    "Research business facts and citation support not yet scored; research protocol pass remains business unknown",
+    "No independently reviewed frozen labels; business pass does not approve release",
+    "Timeout/cancellation and new integration full-stack recovery still unverified"
+  ]
+}

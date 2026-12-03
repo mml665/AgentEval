@@ -1,5 +1,7 @@
 # GPT Researcher / Browser Use 独立接入
 
+当前验收结论以 [统一状态表](../../docs/CURRENT_ACCEPTANCE_STATUS.md) 为准。12 月 3 日起浏览器 profile 使用必需的 state_assertion：独立读取保存集合和写入审计，终态快照先入库再清理；非空输出仅为可选协议诊断。站点 schema 已增加 written_documents，旧站点响应不完整时判缺证据，需重启站点服务。researcher-only 不访问浏览器站点。
+
 依据用户本轮明确要求，提前推进两个外部项目，不将 Career 未完成的正式业务验收标为完成。源码不迁入平台，两个 Python 环境与三个本机服务互相分离。
 
 固定源码与许可证见 `../career/sources.lock.json`。GPT Researcher 0.17.0 使用 `38bfe681...`；Browser Use 1.0.11 使用 `f109c384...`。浏览器使用本机独立 headless Chromium，不连接个人浏览器，不创建云浏览器。共享模型为已配置的 deepseek-v4.1-flash。

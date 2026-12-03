@@ -78,7 +78,11 @@ async def execute_recorded(kind, request, root, documents, recorder):
             from browser_use import Agent, Browser, ChatOpenAI
             llm = ChatOpenAI(os.environ["OPENAI_MODEL"], api_key=os.environ["OPENAI_API_KEY"],
                              base_url=os.environ["OPENAI_BASE_URL"], temperature=0)
-            agent = Agent(request["input"]["task"], llm=llm,
+            task = request["input"]["task"]
+            environment = request.get("environment", {})
+            if environment.get("adapter_id") == "test.browser-save.v1":
+                task = task.replace("{{environment.site_url}}", environment["site_url"])
+            agent = Agent(task, llm=llm,
                 browser=Browser("chromium", headless=True), workspace=attempt,
                 judge=False, use_vision=False, web_search=False)
             result = await agent.run(max_steps=8, timeout=120)

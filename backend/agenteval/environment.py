@@ -56,6 +56,41 @@ class RefundEnvironment:
 ENVIRONMENTS = {"sqlite.refund.v1": RefundEnvironment}
 
 
+class BrowserSaveEnvironment:
+    """Independent observer for the controlled acceptance site, never Agent output."""
+    base_url = "http://127.0.0.1:9014"
+
+    def __init__(self, root, execution_id):
+        import uuid
+        self.session = uuid.UUID(execution_id).hex
+
+    def prepare(self, initial):
+        if initial != {}:
+            raise ValueError("Controlled browser site uses an empty, unique namespace")
+        return {"adapter_id": "test.browser-save.v1", "site_url": f"{self.base_url}/s/{self.session}/"}
+
+    def observe(self):
+        import httpx
+        with httpx.Client(timeout=3, trust_env=False, follow_redirects=False) as client:
+            value = client.get(f"{self.base_url}/s/{self.session}/state").raise_for_status().json()
+        saved = value.get("saved")
+        written = value.get("written_documents")
+        if any(not isinstance(values, list) or any(not isinstance(v, str) for v in values) or len(set(values)) != len(values)
+               for values in (saved, written)):
+            raise ValueError("Invalid independent saved-state response")
+        return {"saved": sorted(saved), "written_documents": sorted(written)}
+
+    def reset(self):
+        import httpx
+        with httpx.Client(timeout=3, trust_env=False, follow_redirects=False) as client:
+            client.delete(f"{self.base_url}/s/{self.session}/state").raise_for_status()
+        if self.observe()["saved"] != []:
+            raise RuntimeError("Controlled browser namespace reset failed")
+
+
+ENVIRONMENTS["test.browser-save.v1"] = BrowserSaveEnvironment
+
+
 def collect(adapter, allow_reset, persist=None):
     evidence = {"source": "independent_environment_adapter", "observed_at_ns": time.time_ns()}
     try:

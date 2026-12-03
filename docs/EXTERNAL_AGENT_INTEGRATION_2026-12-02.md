@@ -1,5 +1,7 @@
 # 外部 Agent 接入：2026-12-02
 
+> 历史实验快照（2026-12-02）。后续业务评分修正和正式验收结论以 [统一当前状态](CURRENT_ACCEPTANCE_STATUS.md) 为准；旧的非空输出评分不代表当前浏览器正式业务评分。
+
 本轮按用户“其他两个 Agent 接入”的明确要求推进。Career 人工验收仍未完成；本次不将三项目整轮验收标为完成。[可追溯摘要](acceptance/2026-12-02/external/summary.json) · [运行方法](../integrations/external/README.md)
 
 最终复测使用适配代码 `90e5e04`，两个服务均在启动时冻结适配文件摘要，响应摘要与当前提交文件一致。[最终复测 JSON](acceptance/2026-12-02/external/verified-summary.json) · [逐 Trial CSV](acceptance/2026-12-02/external/verified-trials.csv)。两者执行完成，浏览器独立状态核验通过；研究报告出现两个已提供来源 URL，无额外来源 URL，引用是否支持各项结论仍未判定。使用持久事件循环运行 SDK，避免每个 HTTP 请求关闭缓存客户端所依赖的循环。
