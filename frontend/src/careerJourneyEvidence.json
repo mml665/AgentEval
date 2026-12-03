@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "source_file": "docs/acceptance/2026-12-02/hybrid-summary.json",
+  "raw_report_sha256": "fee2abc8b4485d0f0f6319567c9c12a3595f33ef839f17ce4fcf4e1fa4b53981",
+  "platform_revision": "6f837456e7046f523bee09c3a9a47ba3b79b2dc9",
+  "career_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+  "scope": "真实 Career BM25 组件历史开发诊断；1 个用例，不是完整业务验收。",
+  "source_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+  "reference_excerpt": "Dependency Injection\n\nFastAPI includes an extremely easy to use, but extremely powerful Dependency Injection system.",
+  "experiments": [
+    {
+      "label": "component-normalization",
+      "run_id": "65f474f4-0cc7-4b62-b4a0-e20dcabc638b",
+      "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+      "version_id": "0791f213-3a4b-4d53-afaf-44caf51bb09a",
+      "batch_id": "09c5bc50-82a4-41e7-808e-1d7520ef4a44",
+      "case_key": "case-insensitive-dependency",
+      "input": {
+        "query": "dependency injection",
+        "k": 1
+      },
+      "assertions": {
+        "retrieval": {
+          "judgment_status": "complete",
+          "relevance": {
+            "fastapi-features.md": 1,
+            "fastapi-first-steps.md": 0,
+            "fastapi-deployment.md": 0
+          }
+        }
+      },
+      "execution_id": "f8348b91-79d7-4a43-9a69-e703289f74c1",
+      "execution_status": "completed",
+      "created_at": "2026-12-02T12:20:13.375920",
+      "verdict": "failed",
+      "documents": [],
+      "spans": [
+        {
+          "trace_id": "458a388267792bd588c5d89813cadaaf",
+          "span_id": "dc1914538239d146",
+          "parent_span_id": null,
+          "name": "execution.invoke",
+          "kind": "execution",
+          "start_ns": 1796214013389881900,
+          "end_ns": 1796214013499623200,
+          "duration_ms": 109.7413,
+          "status": "ok",
+          "dropped_events": 0,
+          "attributes": {
+            "agenteval.kind": "execution"
+          },
+          "events": [
+            {
+              "name": "input",
+              "time_ns": 1796214013389881900,
+              "attributes": {
+                "value": "{\"query\": \"dependency injection\", \"k\": 1}",
+                "truncated": false
+              }
+            },
+            {
+              "name": "final.output",
+              "time_ns": 1796214013499623200,
+              "attributes": {
+                "value": "{\"documents\": []}",
+                "truncated": false
+              }
+            }
+          ]
+        },
+        {
+          "trace_id": "458a388267792bd588c5d89813cadaaf",
+          "span_id": "c44fc91559a24665",
+          "parent_span_id": "dc1914538239d146",
+          "name": "career.BM25Index.search",
+          "kind": "component",
+          "start_ns": 1796214013411399400,
+          "status": "ok",
+          "attributes": {
+            "evidence.source": "business_instrumentation",
+            "normalization": false
+          },
+          "events": [],
+          "end_ns": 1796214013498623300,
+          "duration_ms": 87.2239
+        }
+      ],
+      "benchmark_hash": "968bc06dcc1f9d381d22cb48a4e16a8822bfb82ecb7fb1d307f72c27f97bfb7f",
+      "profile_hash": "f6539158ef8ba88ae7331990bd76bfd59a20ed7cf7022d25b168a523c5f533a7",
+      "manifest_hash": "e814d6f355cc984802196e90ad863d7dec42859419220153618df962cd64b5a4",
+      "score": 0.0,
+      "runtime": {
+        "model_requests": [],
+        "component_requests": [],
+        "fallbacks": [],
+        "component": "career.BM25Index",
+        "mode": "bm25_only_control",
+        "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+        "independent_invocation": true,
+        "token_normalization": "upstream"
+      }
+    },
+    {
+      "label": "component-casefold",
+      "run_id": "e35d0f4f-8741-4c9a-8bd9-cc8869da2636",
+      "project_id": "3ed02577-812c-4204-bff2-88774c2451c3",
+      "version_id": "c02289f8-cd2d-407e-8c1a-3c522f66b315",
+      "batch_id": "f11206d8-a14d-4629-a74e-82afec8967a3",
+      "case_key": "case-insensitive-dependency",
+      "input": {
+        "query": "dependency injection",
+        "k": 1
+      },
+      "assertions": {
+        "retrieval": {
+          "judgment_status": "complete",
+          "relevance": {
+            "fastapi-features.md": 1,
+            "fastapi-first-steps.md": 0,
+            "fastapi-deployment.md": 0
+          }
+        }
+      },
+      "execution_id": "524ebf53-465b-4a97-9e20-a34db9aa6916",
+      "execution_status": "completed",
+      "created_at": "2026-12-02T12:20:13.641797",
+      "verdict": "passed",
+      "documents": [
+        {
+          "id": "fastapi-features.md"
+        }
+      ],
+      "spans": [
+        {
+          "trace_id": "f780a2dd959c733ebbb4717bac69df36",
+          "span_id": "578599e357daace5",
+          "parent_span_id": null,
+          "name": "execution.invoke",
+          "kind": "execution",
+          "start_ns": 1796214013656939700,
+          "end_ns": 1796214013769639800,
+          "duration_ms": 112.7001,
+          "status": "ok",
+          "dropped_events": 0,
+          "attributes": {
+            "agenteval.kind": "execution"
+          },
+          "events": [
+            {
+              "name": "input",
+              "time_ns": 1796214013656939700,
+              "attributes": {
+                "value": "{\"query\": \"dependency injection\", \"k\": 1}",
+                "truncated": false
+              }
+            },
+            {
+              "name": "final.output",
+              "time_ns": 1796214013769639800,
+              "attributes": {
+                "value": "{\"documents\": [{\"id\": \"fastapi-features.md\", \"text\": \"# Features\\n\\n## FastAPI features\\n\\n**FastAPI** gives you the following:\\n\\n### Based on open standards\\n\\n* <a href=\\\"https://github.com/OAI/OpenAPI-Specification\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>OpenAPI</strong></a> for API creation, including declarations of <abbr title=\\\"also known as: endpoints, routes\\\">path</abbr> <abbr title=\\\"also known as HTTP methods, as POST, GET, PUT, DELETE\\\">operations</abbr>, parameters, request bodies, security, etc.\\n* Automatic data model documentation with <a href=\\\"https://json-schema.org/\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>JSON Schema</strong></a> (as OpenAPI itself is based on JSON Schema).\\n* Designed around these standards, after a meticulous study. Instead of an afterthought layer on top.\\n* This also allows using automatic **client code generation** in many languages.\\n\\n### Automatic docs\\n\\nInteractive API documentation and exploration web user interfaces. As the framework is based on OpenAPI, there are multiple options, 2 included by default.\\n\\n* <a href=\\\"https://github.com/swagger-api/swagger-ui\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>Swagger UI</strong></a>, with interactive exploration, call and test your API directly from the browser.\\n\\n![Swagger UI interaction](https://fastapi.tiangolo.com/img/index/index-03-swagger-02.png)\\n\\n* Alternative API documentation with <a href=\\\"https://github.com/Rebilly/ReDoc\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>ReDoc</strong></a>.\\n\\n![ReDoc](https://fastapi.tiangolo.com/img/index/index-06-redoc-02.png)\\n\\n### Just Modern Python\\n\\nIt's all based on standard **Python type** declarations (thanks to Pydantic). No new syntax to learn. Just standard modern Python.\\n\\nIf you need a 2 minute refresher of how to use Python types (even if you don't use FastAPI), check the short tutorial: [Python Types](python-types.md){.internal-link target=_blank}.\\n\\nYou write standard Python with types:\\n\\n```Python\\nfrom datetime import date\\n\\nfrom pydantic import BaseModel\\n\\n# Declare a variable as a str\\n# and get editor support inside the function\\ndef main(user_id: str):\\n    return user_id\\n\\n\\n# A Pydantic model\\nclass User(BaseModel):\\n    id: int\\n    name: str\\n    joined: date\\n```\\n\\nThat can then be used like:\\n\\n```Python\\nmy_user: User = User(id=3, name=\\\"John Doe\\\", joined=\\\"2018-07-19\\\")\\n\\nsecond_user_data = {\\n    \\\"id\\\": 4,\\n    \\\"name\\\": \\\"Mary\\\",\\n    \\\"joined\\\": \\\"2018-11-30\\\",\\n}\\n\\nmy_second_user: User = User(**second_user_data)\\n```\\n\\n/// info\\n\\n`**second_user_data` means:\\n\\nPass the keys and values of the `second_user_data` dict directly as key-value arguments, equivalent to: `User(id=4, name=\\\"Mary\\\", joined=\\\"2018-11-30\\\")`\\n\\n///\\n\\n### Editor support\\n\\nAll the framework was designed to be easy and intuitive to use, all the decisions were tested on multiple editors even before starting development, to ensure the best development experience.\\n\\nIn the Python developer surveys, it's clear <a href=\\\"https://www.jetbrains.com/research/python-developers-survey-2017/#tools-and-features\\\" class=\\\"external-link\\\" target=\\\"_blank\\\">that one of the most used features is \\\"autocompletion\\\"</a>.\\n\\nThe whole **FastAPI** framework is based to satisfy that. Autocompletion works everywhere.\\n\\nYou will rarely need to come back to the docs.\\n\\nHere's how your editor might help you:\\n\\n* in <a href=\\\"https://code.visualstudio.com/\\\" class=\\\"external-link\\\" target=\\\"_blank\\\">Visual Studio Code</a>:\\n\\n![editor support](https://fastapi.tiangolo.com/img/vscode-completion.png)\\n\\n* in <a href=\\\"https://www.jetbrains.com/pycharm/\\\" class=\\\"external-link\\\" target=\\\"_blank\\\">PyCharm</a>:\\n\\n![editor support](https://fastapi.tiangolo.com/img/pycharm-completion.png)\\n\\nYou will get completion in code you might even consider impossible before. As for example, the `price` key inside a JSON body (that could have been nested) that comes from a request.\\n\\nNo more typing the wrong key names, coming back and forth between docs, or scrolling up and down to find if you finally used `username` or `user_name`.\\n\\n### Short\\n\\nIt has sensible **defaults** for everything, with optional configurations everywhere. All the parameters can be fine-tuned to do what you need and to define the API you need.\\n\\nBut by default, it all **\\\"just works\\\"**.\\n\\n### Validation\\n\\n* Validation for most (or all?) Python **data types**, including:\\n    * JSON objects (`dict`).\\n    * JSON array (`list`) defining item types.\\n    * String (`str`) fields, defining min and max lengths.\\n    * Numbers (`int`, `float`) with min and max values, etc.\\n\\n* Validation for more exotic types, like:\\n    * URL.\\n    * Email.\\n    * UUID.\\n    * ...and others.\\n\\nAll the validation is handled by the well-established and robust **Pydantic**.\\n\\n### Security and authentication\\n\\nSecurity and authentication integrated. Without any compromise with databases or data models.\\n\\nAll the security schemes defined in OpenAPI, including:\\n\\n* HTTP Basic.\\n* **OAuth2** (also with **JWT tokens**). Check the tutorial on [OAuth2 with JWT](tutorial/security/oauth2-jwt.md){.internal-link target=_blank}.\\n* API keys in:\\n    * Headers.\\n    * Query parameters.\\n    * Cookies, etc.\\n\\nPlus all the security features from Starlette (including **session cookies**).\\n\\nAll built as reusable tools and components that are easy to integrate with your systems, data stores, relational and NoSQL databases, etc.\\n\\n### Dependency Injection\\n\\nFastAPI includes an extremely easy to use, but extremely powerful <abbr title='also known as \\\"components\\\", \\\"resources\\\", \\\"services\\\", \\\"providers\\\"'><strong>Dependency Injection</strong></abbr> system.\\n\\n* Even dependencies can have dependencies, creating a hierarchy or **\\\"graph\\\" of dependencies**.\\n* All **automatically handled** by the framework.\\n* All the dependencies can require data from requests and **augment the path operation** constraints and automatic documentation.\\n* **Automatic validation** even for *path operation* parameters defined in dependencies.\\n* Support for complex user authentication systems, **database connections**, etc.\\n* **No compromise** with databases, frontends, etc. But easy integration with all of them.\\n\\n### Unlimited \\\"plug-ins\\\"\\n\\nOr in other way, no need for them, import and use the code you need.\\n\\nAny integration is designed to be so simple to use (with dependencies) that you can create a \\\"plug-in\\\" for your application in 2 lines of code using the same structure and syntax used for your *path operations*.\\n\\n### Tested\\n\\n* 100% <abbr title=\\\"The amount of code that is automatically tested\\\">test coverage</abbr>.\\n* 100% <abbr title=\\\"Python type annotations, with this your editor and external tools can give you better support\\\">type annotated</abbr> code base.\\n* Used in production applications.\\n\\n## Starlette features\\n\\n**FastAPI** is fully compatible with (and based on) <a href=\\\"https://www.starlette.io/\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>Starlette</strong></a>. So, any additional Starlette code you have, will also work.\\n\\n`FastAPI` is actually a sub-class of `Starlette`. So, if you already know or use Starlette, most of the functionality will work the same way.\\n\\nWith **FastAPI** you get all of **Starlette**'s features (as FastAPI is just Starlette on steroids):\\n\\n* Seriously impressive performance. It is <a href=\\\"https://github.com/encode/starlette#performance\\\" class=\\\"external-link\\\" target=\\\"_blank\\\">one of the fastest Python frameworks available, on par with **NodeJS** and **Go**</a>.\\n* **WebSocket** support.\\n* In-process background tasks.\\n* Startup and shutdown events.\\n* Test client built on HTTPX.\\n* **CORS**, GZip, Static Files, Streaming responses.\\n* **Session and Cookie** support.\\n* 100% test coverage.\\n* 100% type annotated codebase.\\n\\n## Pydantic features\\n\\n**FastAPI** is fully compatible with (and based on) <a href=\\\"https://docs.pydantic.dev/\\\" class=\\\"external-link\\\" target=\\\"_blank\\\"><strong>Pydantic</strong></a>. So, any additional Pydantic code you have, will also work.\\n\\nIncluding external libraries also based on Pydantic, as <abbr title=\\\"Object-Relational Mapper\\\">ORM</abbr>s, <abbr title=\\\"Object-Document Mapper\\\">ODM</abbr>s for databases.\\n\\nThis also means that in many cases you can pass the same object you get from a request **directly to the database**, as everything is validated automatically.\\n\\nThe same applies the other way around, in many cases you can just pass the object you get from the database **directly to the client**.\\n\\nWith **FastAPI** you get all of **Pydantic**'s features (as FastAPI is based on Pydantic for all the data handling):\\n\\n* **No brainfuck**:\\n    * No new schema definition micro-language to learn.\\n    * If you know Python types you know how to use Pydantic.\\n* Plays nicely with your **<abbr title=\\\"Integrated Development Environment, similar to a code editor\\\">IDE</abbr>/<abbr title=\\\"A program that checks for code errors\\\">linter</abbr>/brain**:\\n    * Because pydantic data structures are just instances of classes you define; auto-completion, linting, mypy and your intuition should all work properly with your validated data.\\n* Validate **complex structures**:\\n    * Use of hierarchical Pydantic models, Python `typing`’s `List` and `Dict`, etc.\\n    * And validators allow complex data schemas to be clearly and easily defined, checked and documented as JSON Schema.\\n    * You can have deeply **nested JSON** objects and have them all validated and annotated.\\n* **Extensible**:\\n    * Pydantic allows custom data types to be defined or you can extend validation with methods on a model decorated with the validator decorator.\\n* 100% test coverage.\\n\", \"score\": 1.4729791475766363, \"metadata\": {\"source\": \"fastapi-features.md\", \"file\": \"fastapi-features.md\", \"url\": \"https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md\", \"revision\": \"40e33e492dbf4af6172997f4e3238a32e56cbe26\", \"collected_at\": \"2026-12-02T11:46:53.387586+00:00\", \"sha256\": \"a8da7db2750b389f56861b00d0bff239ea06aafe452da91d78cde71d0db16a5c\", \"license\": \"MIT\", \"license_url\": \"https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE\", \"authorization\": \"[REDACTED]\"}}]}",
+                "truncated": false
+              }
+            }
+          ]
+        },
+        {
+          "trace_id": "f780a2dd959c733ebbb4717bac69df36",
+          "span_id": "f51a21fdec8d490b",
+          "parent_span_id": "578599e357daace5",
+          "name": "career.BM25Index.search",
+          "kind": "component",
+          "start_ns": 1796214013678982800,
+          "status": "ok",
+          "attributes": {
+            "evidence.source": "business_instrumentation",
+            "normalization": true
+          },
+          "events": [],
+          "end_ns": 1796214013768640100,
+          "duration_ms": 89.6573
+        }
+      ],
+      "benchmark_hash": "968bc06dcc1f9d381d22cb48a4e16a8822bfb82ecb7fb1d307f72c27f97bfb7f",
+      "profile_hash": "f6539158ef8ba88ae7331990bd76bfd59a20ed7cf7022d25b168a523c5f533a7",
+      "manifest_hash": "3081b34403ed96ec816b21585091d10f5415ea89cec9ed816e7e911f1b9e9eab",
+      "score": 1.0,
+      "runtime": {
+        "model_requests": [],
+        "component_requests": [],
+        "fallbacks": [],
+        "component": "career.BM25Index",
+        "mode": "bm25_only_control",
+        "source_revision": "e91502199a4b37d369dcf7693b9b4cabe3c2901e",
+        "independent_invocation": true,
+        "token_normalization": "casefold"
+      }
+    }
+  ],
+  "comparison": {
+    "compatible": true,
+    "fixed_cases": [
+      "case-insensitive-dependency"
+    ],
+    "new_failures": [],
+    "uncertain_cases": [],
+    "gate": {
+      "status": "passed",
+      "reasons": []
+    }
+  },
+  "reference_display_note": "Heading and first paragraph extracted from the frozen source; HTML/Markdown markers removed for display only. Original trace and report hashes unchanged.",
+  "source_license_notice": "The MIT License (MIT)\n\nCopyright (c) 2018 Sebastián Ramírez\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n"
+}

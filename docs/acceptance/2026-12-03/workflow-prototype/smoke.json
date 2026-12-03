@@ -1,0 +1,10 @@
+{
+  "scope": "Readonly prototype navigation on actual diagnostic workbench; no real reviews submitted",
+  "url": "http://127.0.0.1:8011/#/prototype-journey",
+  "source_run": "65f474f4-0cc7-4b62-b4a0-e20dcabc638b",
+  "case_key": "case-insensitive-dependency",
+  "historical_source": "Career BM25 component development diagnostic",
+  "api_posts": [],
+  "browser_errors": [],
+  "formal_acceptance": "not_evaluated"
+}

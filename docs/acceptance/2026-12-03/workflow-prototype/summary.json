@@ -1,0 +1,17 @@
+{
+  "stage": "Interactive prototype only; formal P0/P1 wiring pending",
+  "public_source_run": "65f474f4-0cc7-4b62-b4a0-e20dcabc638b",
+  "public_candidate_run": "e35d0f4f-8741-4c9a-8bd9-cc8869da2636",
+  "case_key": "case-insensitive-dependency",
+  "independent_cases": 1,
+  "real_new_executions_submitted": 0,
+  "real_human_labels_submitted": 0,
+  "persistence": "browser-local prototype drafts; not production database",
+  "source_fixture_sha256": "9ec92a22016a9f839609cf462d55ac1588d688535233e2dcc5c3e09954c48340",
+  "verification_source": "Pre-commit frontend worktree smoke; does not relabel historical SDK runs",
+  "artifact_sha256": {
+    "comparison.png": "670d891b76612d1c1beee70aa180b84e39fdac8de3aabec55a98eb2a618076c3",
+    "review.png": "2f15b61556a9a322fa1c19cb9b3ddc282918d900f4344dbc3dfdabb26964c695",
+    "smoke.json": "ad2ace4d3e33be94279d4345f00fc81ac1c36e0ca9d56e77df85740eda445aed"
+  }
+}

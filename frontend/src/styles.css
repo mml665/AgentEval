@@ -116,3 +116,27 @@ summary { cursor: pointer; line-height: 1.7; }
 .agent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:16px}
 .agent-actions>.button{min-width:0;max-width:100%;min-height:42px;white-space:normal;text-align:center;overflow-wrap:anywhere}
 .agent-actions>:last-child{grid-column:1/-1}
+
+/* The journey stays within the existing Agent center until the prototype is reviewed. */
+.app-shell:has(.journey-prototype) .topbar-actions{display:none}
+.journey-prototype{display:grid;gap:20px;min-width:0}.journey-prototype .page-heading{margin-bottom:0}
+.journey-prototype .form-body{padding:24px}.journey-prototype .form-body>p{line-height:1.8}
+.prototype-boundary,.journey-context,.journey-chain,.journey-steps,.journey-review-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.prototype-boundary{border-color:var(--amber)}.journey-context{border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--muted)}.journey-context strong{color:var(--mint)}
+.journey-todos{display:flex;gap:24px;align-items:center;padding:20px;flex-wrap:wrap}.journey-todos>div{flex:1;min-width:200px}
+.journey-steps .button,.journey-chain .button{white-space:normal}.journey-steps .button[aria-current]{outline:2px solid var(--mint);outline-offset:2px}
+.journey-review-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.journey-review-columns>section,.journey-comparison>section,.journey-evidence>article{border:1px solid var(--line);padding:18px;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.journey-review-columns>section{display:flex;flex-direction:column;gap:10px}.journey-review-columns .field{margin:0}
+.journey-prototype .button-group{flex-wrap:wrap}.journey-prototype .button-group .button{white-space:normal;min-width:0}
+.journey-prototype blockquote{margin:12px 0;padding:14px;border-left:3px solid var(--mint);background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8}
+.journey-prototype details{overflow-wrap:anywhere}.journey-prototype summary{cursor:pointer;padding:8px 0}.journey-prototype .json-code{max-height:320px}
+.journey-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.journey-evidence{display:grid;gap:12px}
+.journey-prototype .form-body>.button{margin:8px 10px 8px 0;max-width:100%;white-space:normal}
+@media(max-width:1100px){.journey-review-columns{grid-template-columns:1fr}.journey-review-columns>section{padding:16px}}
+@media(max-width:650px){.journey-comparison{grid-template-columns:1fr}.journey-prototype .form-body{padding:16px}.journey-context{align-items:flex-start;flex-direction:column}.journey-review-controls .field{width:100%}}
+
+.app-shell:has(.journey-prototype) .content>.view-protection-note,.app-shell:has(.journey-prototype) .content>.callout{display:none}
+.journey-chain{font-size:14px;color:var(--muted);padding:0 4px}.journey-chain>span{display:inline-flex;gap:12px}
+
+@media(min-width:651px){.journey-review-controls>.field{width:auto;flex:1 1 240px;min-width:0}}
