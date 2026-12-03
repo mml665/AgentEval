@@ -2,6 +2,10 @@
 
 日期：2026-12-03。对应 REVIEW-01 的研究部分和 REVIEW-03 的小范围开发实验；不代表整份 PM 清单完成。
 
+交付代码 `08cf276`；本地全量 250 项 Python 测试通过，专项 27 项包含在全量中。测试数量不是业务样本数。真实实验来自提交前工作区，未采集完整运行时目录摘要，不能宣称为该提交的精确运行；来源细节见证据索引。
+
+[远端 CI](https://github.com/mml665/AgentEval/actions/runs/47018367424) 对该交付代码通过 250 项 Python、23 项浏览器及 PostgreSQL/Redis 相关平台检查；不替代真实业务与外部 Agent 故障恢复验收。
+
 ## 实现
 
 保留可选非空输出协议检查，复用两个必需 llm_judge 实例：research_facts 检查指定关键事实，citation_support 检查来源摘录是否支持所引结论。参考从三份固定 FastAPI 文档独立读取并验证 SHA256，放在用例 assertions，不进入 Agent 输入。缺少参考、模型拒答或服务错误不能成为业务通过。

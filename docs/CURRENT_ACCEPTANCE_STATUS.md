@@ -4,6 +4,8 @@
 
 本轮代码 `53f0ae4` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47014753442) 已通过 241 项 Python、23 项浏览器及 PostgreSQL 集成检查；这些数字不计为业务样本。
 
+后续研究评分代码 `08cf276` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47018367424) 全部通过：250 项 Python、23 项浏览器、PostgreSQL/Redis 队列及既有流程检查。它不替代新外部集成的远端取消与故障恢复验收。
+
 同一固定代码的 [真实复测索引](acceptance/2026-12-03/fixed-summary.json)：浏览器业务通过、发布证据不足；researcher-only 执行完成、业务未知、发布证据不足。执行代码逐文件摘要与提交核对一致；试跑期间编辑了文档，因此不声称整个工作区干净。此前工作区实验另存，不覆写为固定提交结果。
 
 | 事项 | 当前结论 |
