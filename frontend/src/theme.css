@@ -24,6 +24,7 @@
 }
 
 [data-theme="light"] :is(.sidebar, .topbar, .modal, .modal-header, .login-card, .metric-card) { background: var(--panel); border-color: var(--line); }
+[data-theme="light"] .modal { color: #172839; }
 [data-theme="light"] .login-page { background: radial-gradient(ellipse at 16% 47%, #e1f2ec, transparent 55%), var(--bg); }
 [data-theme="light"] :is(.search-input, .project-picker select, input, textarea, select, .version-item, .span-detail, .span-row, .json-code) {
   background: var(--control); color: #213548; border-color: var(--line);

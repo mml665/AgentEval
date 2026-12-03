@@ -13,6 +13,12 @@ function Coverage({ channels }: { channels: Trace['channels'] }) {
   })}</dl><p className="muted">未采集表示缺少证据，不能推断 Agent 没有调用。完整仅指声明的埋点范围。</p></section>;
 }
 
+function callToken(s: Span, input: boolean) {
+  const direct=s.attributes[input?'gen_ai.usage.input_tokens':'gen_ai.usage.output_tokens'];
+  if(typeof direct==='number')return String(direct);
+  for(const e of s.events||[])if(e.name==='judge.result')try{const raw=e.attributes.value;const v=typeof raw==='string'?JSON.parse(raw):e.attributes;const n=v.usage?.[input?'prompt_tokens':'completion_tokens'];if(typeof n==='number')return String(n);}catch{ /* Missing or truncated usage stays unknown. */ }
+  return '未知';
+}
 function isJudge(s: Span) { return s.name === 'llm.judge' || s.name.startsWith('judge') || s.attributes['evidence.source'] === 'platform_judge'; }
 function ModelCalls({ spans, select, usage }: { spans: Span[]; select: (id: string) => void; usage: Trace['model_usage'] }) {
   return <>{(['agent','judge'] as const).map(group=>{
@@ -21,7 +27,7 @@ function ModelCalls({ spans, select, usage }: { spans: Span[]; select: (id: stri
     return <section key={group} aria-label={group==='agent'?'被测 Agent 模型调用':'裁判模型调用'}><h3>{group==='agent'?'被测 Agent 模型调用':'裁判模型调用'}</h3>
       <p>{calls.length} 次已观测请求 · 输入 Token {stats?.input_tokens??'未知'} · 输出 Token {stats?.output_tokens??'未知'} · 已结束请求耗时 {stats?stats.closed_duration_ms.toFixed(2)+' ms':'未知'}</p>
       <p className="muted">{stats?.usage_samples??0}/{calls.length} 次有完整用量；Judge 包含该执行各评分批次。缺失不计零，耗时为已采集请求之和，不是完整账单。</p>
-      {calls.length?<div className="table-scroll"><table><caption>{group==='agent'?'已观测模型调用':'已观测裁判调用'}</caption><thead><tr><th>模型</th><th>Prompt 版本</th><th>输入 Token</th><th>输出 Token</th><th>耗时</th></tr></thead><tbody>{calls.map(s=><tr key={s.span_id}><td><button className="button ghost" onClick={()=>select(s.span_id)}>{String(s.attributes['gen_ai.request.model']??s.attributes.model??s.name)}</button></td><td>{String(s.attributes['prompt.version']??'—')}</td><td>{typeof s.attributes['gen_ai.usage.input_tokens']==='number'?String(s.attributes['gen_ai.usage.input_tokens']):'未知'}</td><td>{typeof s.attributes['gen_ai.usage.output_tokens']==='number'?String(s.attributes['gen_ai.usage.output_tokens']):'未知'}</td><td>{s.attributes['span.open']?'未结束':s.duration_ms.toFixed(2)+' ms'}</td></tr>)}</tbody></table></div>:<p>{group==='agent'?'未采集被测 Agent 模型请求，不能推断其未调用模型。':'该执行尚无裁判请求记录。'}</p>}
+      {calls.length?<div className="table-scroll"><table><caption>{group==='agent'?'已观测模型调用':'已观测裁判调用'}</caption><thead><tr><th>模型</th><th>Prompt 版本</th><th>输入 Token</th><th>输出 Token</th><th>耗时</th></tr></thead><tbody>{calls.map(s=><tr key={s.span_id}><td><button className="button ghost" onClick={()=>select(s.span_id)}>{String(s.attributes['gen_ai.request.model']??s.attributes.model??s.name)}</button></td><td>{String(s.attributes['prompt.version']??'—')}</td><td>{callToken(s,true)}</td><td>{callToken(s,false)}</td><td>{s.attributes['span.open']?'未结束':s.duration_ms.toFixed(2)+' ms'}</td></tr>)}</tbody></table></div>:<p>{group==='agent'?'未采集被测 Agent 模型请求，不能推断其未调用模型。':'该执行尚无裁判请求记录。'}</p>}
     </section>;
   })}</>;
 }

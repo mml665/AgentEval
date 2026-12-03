@@ -403,6 +403,42 @@ class SampleWorkspace(Entity):
     resources: Mapped[dict] = mapped_column(JSON)
 
 
+class HumanReview(Entity):
+    __tablename__ = "human_reviews"
+    __table_args__ = (UniqueConstraint("actor_key", "request_key"),)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
+    execution_id: Mapped[str] = mapped_column(ForeignKey("case_executions.id"), index=True)
+    batch_id: Mapped[str] = mapped_column(ForeignKey("grading_batches.id"), index=True)
+    actor_key: Mapped[str]
+    actor: Mapped[dict] = mapped_column(JSON)
+    request_key: Mapped[str]
+    request_hash: Mapped[str]
+    revision: Mapped[int] = mapped_column(default=1)
+    status: Mapped[str]
+    verdict: Mapped[str]
+    reason: Mapped[str]
+    category: Mapped[str]
+    origin: Mapped[str]
+    review_type: Mapped[str] = mapped_column(default="opinion")
+    parent_review_ids: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class RegressionDraft(Entity):
+    __tablename__ = "regression_drafts"
+    __table_args__ = (UniqueConstraint("execution_id", "batch_id", "owner_key"),)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
+    execution_id: Mapped[str] = mapped_column(ForeignKey("case_executions.id"))
+    batch_id: Mapped[str] = mapped_column(ForeignKey("grading_batches.id"))
+    owner_key: Mapped[str]
+    revision: Mapped[int] = mapped_column(default=1)
+    payload: Mapped[dict] = mapped_column(JSON)
+    issue_id: Mapped[str | None] = mapped_column(ForeignKey("quality_issues.id"), nullable=True)
+    published_version_id: Mapped[str | None] = mapped_column(ForeignKey("benchmark_versions.id"), nullable=True)
+    retest_run_id: Mapped[str | None] = mapped_column(ForeignKey("evaluation_runs.id"), nullable=True)
+    comparison_id: Mapped[str | None] = mapped_column(ForeignKey("regression_reports.id"), nullable=True)
+    events: Mapped[list] = mapped_column(JSON, default=list)
+
+
 class EvidenceGrant(Entity):
     __tablename__ = "evidence_grants"
     __table_args__ = (UniqueConstraint("project_id", "user_id"),)

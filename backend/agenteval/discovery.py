@@ -45,6 +45,7 @@ class DirectoryEntry(Contract):
     benchmark_version_id: str | None = None
     profile_version_id: str | None = None
     workspace_url: str | None = None
+    failure_run_id: str | None = None
     impact: str = Field(default='写入影响未知；请管理员确认测试环境与清理方式后再执行。', max_length=2000)
     source: Source = Field(default_factory=Source)
     stage: Literal['development', 'acceptance'] = 'development'
@@ -139,6 +140,10 @@ def install(router, settings, database, get, serialize, create_run):
                     bv = get(session, BenchmarkVersion, e.benchmark_version_id)
                     if get(session, Benchmark, bv.benchmark_id).project_id != e.project_id: raise HTTPException(422, detail={'code': 'PROJECT_MISMATCH'})
                 if e.profile_version_id and get(session, ProfileVersion, e.profile_version_id).project_id != e.project_id: raise HTTPException(422, detail={'code': 'PROJECT_MISMATCH'})
+                if e.failure_run_id:
+                    historical=get(session,Run,e.failure_run_id)
+                    if historical.project_id!=e.project_id or not e.agent_version_id or get(session,AgentVersion,historical.agent_version_id).agent_id!=get(session,AgentVersion,e.agent_version_id).agent_id:
+                        raise HTTPException(422,detail={'code':'PROJECT_MISMATCH'})
             path = config_path(settings); path.parent.mkdir(parents=True, exist_ok=True)
             temp = path.with_suffix('.tmp')
             with temp.open('w', encoding='utf-8') as file:

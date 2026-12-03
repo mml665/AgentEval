@@ -5,6 +5,19 @@ export class APIError extends Error {
 }
 
 const messages: Record<string, string> = {
+  REVIEW_INCOMPLETE: '请选择判断并填写至少 8 个字理由，等待评分完成后再提交。',
+  REVIEW_REVISION_CONFLICT: '复核草稿已变化，请刷新当前用例后继续。',
+  CONFIRMED_FAILURE_REQUIRED: '请先提交当前失败确认；未知或争议不能直接确认为已判定缺陷。',
+  DRAFT_ALREADY_PUBLISHED: '固定测试集已发布，不能改写。请从后续执行建立新草稿。',
+  EXPECTED_BEHAVIOR_REQUIRED: '请填写预期行为、核对断言并主动确认后发布。',
+  DRAFT_NOT_PUBLISHED: '请先发布回归测试集固定版本。',
+  PREVIEW_CHANGED: '范围或预算发生变化，请重新预检并确认。',
+  CANDIDATE_REVIEW_REQUIRED: '候选仍有未提交、未知或争议的复核，不能关闭问题。',
+  SOURCE_REVIEW_UNRESOLVED: '原始复核存在未知或争议，请先核对意见。',
+  COMPARISON_REQUIRED: '请完成本次复测和固定对比，并刷新后再验证。',
+  RETEST_REQUIRED: '请先完成真实复测，刷新后生成对比。',
+  ASSERTION_MAPPING_REQUIRED: '预期尚不能映射到原评分规则，请补齐断言。',
+
   CURRENT_PASSWORD_REJECTED: '当前密码不正确，请重新输入。',
   PASSWORD_MUST_DIFFER: '新密码需与当前密码不同。',
   PASSWORD_CHANGE_REQUIRED: '请先修改初始密码，再继续使用。',

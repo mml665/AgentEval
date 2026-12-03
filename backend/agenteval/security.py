@@ -13,12 +13,16 @@ from sqlalchemy.orm import Session
 
 from agenteval.db import (Agent, AgentVersion, AuditEvent, Benchmark, BenchmarkVersion, Comparison, CredentialVersion,
     Execution, GradingBatch, IssueEvent, MachineToken, ProfileVersion, Project, ProjectMembership,
-    QualityIssue, ReleaseDecision, Run, SecurityAudit, SecurityLock, TeamUser, TestCase, Trial, UserSession)
+    QualityIssue, ReleaseDecision, Run, SecurityAudit, SecurityLock, TeamUser, TestCase, Trial, UserSession, HumanReview, RegressionDraft)
 
 actor_context = ContextVar("http_actor", default=None)
 MUTATING_EVENTS = {"developer_update", "scope_changed", "bulk_confirm", "bulk_ignore", "bulk_merge", "bulk_assign",
     "retest_started", "retest", "promoted_to_regression"}
 SCOPED_ROUTES = {
+    '/repair/executions/{execution_id}', '/repair/executions/{execution_id}/reviews', '/repair/executions/{execution_id}/issue',
+    '/repair/executions/{execution_id}/draft', '/repair/drafts/{draft_id}', '/repair/drafts/{draft_id}/publish',
+    '/repair/drafts/{draft_id}/retest-preview', '/repair/drafts/{draft_id}/retest', '/repair/drafts/{draft_id}/compare',
+    '/repair/drafts/{draft_id}/ready', '/repair/drafts/{draft_id}/verify',
     "/connected-agents/{entry_id}/check", "/connected-agents/{entry_id}/retest-preview", "/connected-agents/retest",
     "/evaluations/{run_id}/story", "/benchmark-versions/{version_id}/source",
     "/quality/scope-options/{project_id}", "/quality/scope-selection/{project_id}",
@@ -224,7 +228,8 @@ class Security:
                 "run_id": Run, "baseline_run_id": Run, "candidate_run_id": Run, "grading_batch_id": GradingBatch,
                 "baseline_batch_id": GradingBatch, "candidate_batch_id": GradingBatch,
                 "execution_id": Execution, "issue_id": QualityIssue, "comparison_id": Comparison, "decision_id": ReleaseDecision,
-                "credential_version_id": CredentialVersion, "case_id": TestCase, "other_version_id": BenchmarkVersion, "source_run_id": Run}
+                "credential_version_id": CredentialVersion, "case_id": TestCase, "other_version_id": BenchmarkVersion, "source_run_id": Run,
+                "draft_id": RegressionDraft, "review_id": HumanReview}
             for data in (request.path_params, dict(request.query_params), body, body.get("payload") if isinstance(body.get("payload"), dict) else {}):
                 for key, model in mappings.items():
                     if data.get(key):

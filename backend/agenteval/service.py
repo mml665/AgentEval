@@ -29,6 +29,10 @@ def snapshot(session, run, settings=None):
         judge["enable_thinking"] = settings.judge_enable_thinking
     if any(spec["id"] == "llm_judge" for spec in profile.definition["evaluators"]) and (pricing := policy(settings)):
         judge["pricing"] = pricing
+    if session.info.get('unused_judge_snapshot') is not None:
+        if any(spec['id'] == 'llm_judge' for spec in profile.definition['evaluators']):
+            raise ValueError('Only unused Judge metadata may be preserved without a provider call')
+        judge = session.info['unused_judge_snapshot']
     return {
         "schema_version": "0.1", "engine_version": __version__,
         "agent": {"version_id": agent_version.id, "adapter_type": agent.adapter_type,

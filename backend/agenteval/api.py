@@ -273,6 +273,7 @@ def create_app(settings=None):
         session.flush()
         session.add(JudgeBudget(run_id=run.id, max_calls=settings.judge_max_calls, policy_source="run_creation"))
         run.manifest = snapshot(session, run, settings)
+        run.manifest.update(session.info.get('manifest_context', {}))
         run.manifest_hash = digest(run.manifest)
         batch = GradingBatch(run_id=run.id, revision=0, grading_manifest={
             "parent_manifest_hash": run.manifest_hash, "judge": run.manifest["judge"], "engine_version": __version__, **profile.definition})
@@ -465,7 +466,9 @@ def create_app(settings=None):
     from agenteval.extensions import install
     install(router, settings, sessions, database, get, serialize, create_run, runner)
     from agenteval.product import install as install_product
-    install_product(router, settings, database, get, serialize, create_run, runner)
+    issue_handlers = install_product(router, settings, database, get, serialize, create_run, runner)
+    from agenteval.repair_api import install as install_repair
+    install_repair(router, settings, sessions, database, get, serialize, create_run, runner, issue_handlers)
     from agenteval.workflow_api import install as install_workflows
     install_workflows(router, settings, sessions, database, get, serialize, create_run)
     from agenteval.insights import install as install_insights

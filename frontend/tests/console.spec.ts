@@ -44,7 +44,7 @@ test('login rejects invalid token, then completes real evaluation, evidence and 
   await expect(page.getByRole('heading', { name: '质量工作台', exact: true })).toBeVisible({ timeout: 45000 });
   await expect(page.locator('.metric-card').filter({ hasText: '待处理缺陷' }).locator('strong')).toHaveText('0');
   await expect(page.locator('.metric-card').filter({ hasText: '评测通过率' }).locator('strong')).toHaveText('50%');
-  await page.getByRole('link', { name: 'Agent 管理', exact: true }).click();
+  await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();await page.locator('details.agent-advanced > summary').click();await page.getByRole('link',{name:'Agent 管理',exact:true}).click();
   await expect(page.getByRole('heading', { name: 'Order Assistant', exact: true })).toBeVisible();
   await expect(page.locator('.version-item')).toHaveCount(2);
   await page.getByRole('link', { name: 'Benchmark', exact: true }).click();
@@ -89,7 +89,7 @@ test('manual configuration publishes resources and creates a preflighted evaluat
   await modal.getByLabel('项目名称').fill('手动配置项目');
   await modal.getByRole('button', { name: '创建项目' }).click();
   await expect(modal).not.toBeVisible();
-  await page.getByRole('link', { name: 'Agent 管理', exact: true }).click();
+  await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();await page.locator('details.agent-advanced > summary').click();await page.getByRole('link',{name:'Agent 管理',exact:true}).click();
   await page.getByRole('button', { name: '注册 Agent', exact: true }).click();
   await modal.getByLabel('Agent 名称').fill('手动 Order Agent');
   await modal.getByLabel('接入方式').selectOption('langgraph');
@@ -156,7 +156,7 @@ test('mobile login, navigation, empty states and dialogs fit viewport', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page);
   await page.getByLabel('打开导航').click();
-  await page.getByRole('link', { name: 'Agent 管理', exact: true }).click();
+  await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();await page.locator('details.agent-advanced > summary').click();await page.getByRole('link',{name:'Agent 管理',exact:true}).click();
   await expect(page.getByRole('heading', { name: 'Agent 管理' })).toBeVisible();
   await page.getByRole('button', { name: '注册 Agent', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -194,7 +194,7 @@ test('health, standalone component, trace timeline, export and pagination work t
     const response = await page.request.post('/api/v1/agents', { headers: { Authorization: `Bearer ${token}` }, data: { project_id: projectId, name: `Paged Agent ${i}`, adapter_type: 'python' } });
     expect(response.status()).toBe(201);
   }
-  await page.getByRole('link', { name: 'Agent 管理', exact: true }).click();
+  await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();await page.locator('details.agent-advanced > summary').click();await page.getByRole('link',{name:'Agent 管理',exact:true}).click();
   await page.getByLabel('刷新数据', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Paged Agent 11', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: '下一页', exact: true })).toBeEnabled();
@@ -700,7 +700,7 @@ test('copy evaluation, private draft restoration and lost response recovery crea
   await expect(page.getByRole('status')).toContainText('草稿已保存');
   await page.getByLabel('复用 Agent 版本').selectOption(f.av2.id);
   page.once('dialog',dialog => dialog.dismiss());
-  await page.getByRole('link',{name:'Agent 管理',exact:true}).click();
+  await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'质量工作台',exact:true}).click();
   await expect(page.getByLabel('复用 Agent 版本')).toHaveValue(f.av2.id);
   await page.getByRole('button',{name:'恢复我的草稿',exact:true}).click();
   await expect(page.getByLabel('复用 Agent 版本')).toHaveValue(f.av.id);

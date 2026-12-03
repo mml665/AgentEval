@@ -383,3 +383,4 @@ def install(router, settings, database, get, serialize, create_run, runner):
 
     from agenteval.scope_api import install as install_scopes
     install_scopes(router, database, get, serialize, runner, issue_view)
+    return {'update_issue': update_issue, 'retest_issue': retest_issue}

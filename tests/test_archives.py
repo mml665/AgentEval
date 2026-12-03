@@ -79,7 +79,7 @@ def test_old_v1_archive_restores_after_schema_upgrade_with_no_private_drafts(tmp
     with TestClient(app,headers={'Authorization':'Bearer archive-fixture-token'}) as client:
         demo=create_product_demo(client); path=tmp_path/'v2.json'
         archives.create(app.state.engine,demo['project_id'],path,'Old archive compatibility validation')
-        value=json.loads(path.read_text(encoding='utf-8')); value['tables'].pop('baseline_settings')
+        value=json.loads(path.read_text(encoding='utf-8')); value['tables'].pop('baseline_settings'); value['tables'].pop('human_reviews'); value['tables'].pop('regression_drafts')
         value['manifest'].update(schema='project-archive-v1',database_revision='0009',counts={k:len(v) for k,v in value['tables'].items()},payload_hash=digest(value['tables']))
         signed={k:v for k,v in value.items() if k!='signature'}
         value['signature']=hmac.new(archives.key(),canonical(signed).encode(),hashlib.sha256).hexdigest()

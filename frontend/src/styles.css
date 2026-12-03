@@ -149,3 +149,6 @@ summary { cursor: pointer; line-height: 1.7; }
 .compact-workspace-note{margin:0 0 16px;font-size:12px;color:var(--muted)}.compact-workspace-note summary,.agent-source-details summary,.agent-advanced summary{cursor:pointer;padding:8px 0}
 .compact-workspace-note .view-protection-note{margin:8px 0}.compact-workspace-note .callout{margin:8px 0}
 .connected-agent-grid .resource-card>p{margin:10px 0}.connected-agent-grid .agent-actions{margin-top:12px}.agent-source-details{margin-top:10px;font-size:12px}.agent-advanced{margin-top:20px}
+
+.repair-workflow{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.repair-step-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.repair-form{display:grid;gap:14px;min-width:0}.repair-form .field{margin:0}.repair-form .button-group{flex-wrap:wrap}.repair-form>.button{justify-self:start;white-space:normal;max-width:100%}.repair-preview{display:block}.repair-preview p{line-height:1.7}.repair-preview .button{display:block;margin-top:14px}.repair-workflow .json-code{max-height:320px;overflow:auto}.case-summary-table .button{white-space:normal;min-width:110px}
+@media(max-width:650px){.repair-step-tabs .button{white-space:normal;min-height:42px}.repair-form .journey-comparison{grid-template-columns:1fr}.repair-form .button-group .button{flex:1;white-space:normal}}

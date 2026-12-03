@@ -45,18 +45,20 @@ test('home discovers three Agents, explains sources and evidence, and requires i
     await page.setViewportSize({width:1280,height:1000});
     const career=page.locator('article.resource-card').filter({has:page.getByRole('heading',{name:'Career',exact:true})});
     await expect(career).toContainText('岗位匹配与履历事实检查');await career.getByRole('link',{name:'查看结果',exact:true}).click();
-    await expect(page.getByRole('heading',{name:'先看任务与业务结果'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'用例摘要'})).toBeVisible();
     await expect(page.getByRole('region',{name:'业务结果解读'})).toContainText('构造测试数据');
     await expect(page.locator('details.technical-records')).not.toHaveAttribute('open');
+    await page.getByRole('button',{name:'查看用例详情'}).first().click();
     await page.getByRole('button',{name:'查看实际执行证据'}).click();
     await expect(page.getByRole('region',{name:'观测通道覆盖'})).toContainText('工具调用');
+    await page.getByRole('button',{name:'返回用例列表'}).click();
     await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();
     await career.getByRole('button',{name:'开始评测'}).click();
     const dialog=page.getByRole('dialog',{name:'确认复测范围与影响'});
     await expect(dialog).toContainText('费用未知');await expect(dialog).toContainText('无外部写入');await expect(dialog).toContainText('1 个用例 / 1 次试验');
     const submit=dialog.getByRole('button',{name:'确认并发起复测'});await expect(submit).toBeDisabled();
     await dialog.getByRole('checkbox').check();await submit.click();
-    await expect(page.getByRole('heading',{name:'先看任务与业务结果'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'用例摘要'})).toBeVisible();
     await expect(page.getByRole('region',{name:'业务结果解读'})).toContainText('运行创建时冻结');
     await page.screenshot({path:'../.build/discovery-product-flow.png',fullPage:true});
   }finally{
