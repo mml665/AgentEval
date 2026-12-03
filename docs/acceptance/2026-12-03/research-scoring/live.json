@@ -1,0 +1,704 @@
+{
+  "agent": "researcher",
+  "run": {
+    "project_id": "f47c1c72-4667-4414-b42a-6976675ef1c9",
+    "agent_version_id": "1a433faf-749f-48ac-9462-59f72bbedde9",
+    "benchmark_version_id": "93c140c8-537f-4969-a5b9-eda2b420422b",
+    "profile_version_id": "f331274a-8d21-4a33-9d01-ac68d6c57a54",
+    "status": "queued",
+    "manifest": {
+      "schema_version": "0.1",
+      "engine_version": "0.15.0",
+      "agent": {
+        "version_id": "1a433faf-749f-48ac-9462-59f72bbedde9",
+        "adapter_type": "http",
+        "configuration": {
+          "endpoint": "http://127.0.0.1:9012/execute"
+        },
+        "capabilities": [],
+        "content_hash": "13fe753b3a050e6e25bd67fca9dd73dc2eb32246ed5757572424cb1977e879bd",
+        "effects": "unknown"
+      },
+      "benchmark": {
+        "version_id": "93c140c8-537f-4969-a5b9-eda2b420422b",
+        "content_hash": "2e9b921c8282d8228b93a418345f7346db5d2039843f05fc3cf1aa6b44005063"
+      },
+      "profile": {
+        "evaluators": [
+          {
+            "instance_id": "nonempty_output_only",
+            "id": "json_schema",
+            "version": "1.0",
+            "required": false,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "schema": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          },
+          {
+            "instance_id": "research_facts",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check required facts against reference excerpts only. Score 1 only if both required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+            }
+          },
+          {
+            "instance_id": "citation_support",
+            "id": "llm_judge",
+            "version": "1.0",
+            "required": true,
+            "hard_constraint": false,
+            "threshold": 1,
+            "config": {
+              "actual_path": "/output/answer",
+              "expected_path": "/assertions/research_reference",
+              "timeout_seconds": 60,
+              "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if both required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+            }
+          }
+        ],
+        "execution": {
+          "repetitions": 1,
+          "timeout_seconds": 300.0,
+          "max_concurrency": 1,
+          "max_retries": 0,
+          "tool_faults": []
+        },
+        "gate": {
+          "min_decision_coverage": 1,
+          "min_success_rate": 0.95,
+          "max_success_rate_drop": 0,
+          "core_case_keys": [],
+          "min_scoring_coverage": 0,
+          "max_p95_latency_ms": null,
+          "min_latency_samples": 20,
+          "max_tool_error_rate": null,
+          "min_tool_samples": 20
+        },
+        "environment": null
+      },
+      "profile_hash": "02933da776ad0f95bd29e50e1748da0843d83179c70d71c27dafeaaba28ad3d0",
+      "environment": {
+        "python": "3.12.13",
+        "platform": "Windows"
+      },
+      "reproducibility": "limited",
+      "execution_mode": "local",
+      "judge": {
+        "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "model": "deepseek-v4.1-flash",
+        "prompt_version": "judge-1.0",
+        "max_calls": 4,
+        "enable_thinking": false
+      }
+    },
+    "manifest_hash": "7692cd04043e05d42231e0461cfe5aa53bf678b5a7a5a97aba0b6c55ddcda6dc",
+    "cancel_requested": false,
+    "initiator": {
+      "kind": "legacy_team",
+      "id": null,
+      "display_name": "历史共享团队身份",
+      "audit_id": "dbb310bf-4a49-4de4-aa28-b0217175f96c"
+    },
+    "id": "7d2121a7-f3a9-4213-88c2-9199a03b1d7f",
+    "created_at": "2026-12-03T02:07:37.796611+00:00",
+    "grading_batch_id": "fc26c201-8819-43f8-86f6-0540885b8df8"
+  },
+  "report": {
+    "run_id": "7d2121a7-f3a9-4213-88c2-9199a03b1d7f",
+    "grading_batch_id": "fc26c201-8819-43f8-86f6-0540885b8df8",
+    "grading_status": "completed",
+    "run_status": "completed",
+    "manifest_hash": "7692cd04043e05d42231e0461cfe5aa53bf678b5a7a5a97aba0b6c55ddcda6dc",
+    "counts": {
+      "passed": 0,
+      "failed": 1,
+      "unknown": 0,
+      "excluded": 0
+    },
+    "planned_trials": 1,
+    "success_rate": 0.0,
+    "quality_summary": {
+      "grading_batch_id": "fc26c201-8819-43f8-86f6-0540885b8df8",
+      "revision": 0,
+      "grading_status": "completed",
+      "quality_status": "failed",
+      "planned_trials": 1,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "unknown": 0,
+        "excluded": 0
+      },
+      "unassessed_trials": 0,
+      "trial_scoring_coverage": 1.0,
+      "updated_at": "2026-12-03T02:08:05.356528",
+      "duration_ms": 23750.0,
+      "duration_scope": "recorded_attempt_latency_sum_not_wall_clock",
+      "initiator": {
+        "kind": "legacy_team",
+        "id": null,
+        "display_name": "历史共享团队身份",
+        "audit_id": "dbb310bf-4a49-4de4-aa28-b0217175f96c"
+      }
+    },
+    "decision_coverage": 1.0,
+    "confirmed_success_fraction": 0.0,
+    "scoring_coverage": 1.0,
+    "attempt_scoring_coverage": 1.0,
+    "trial_scoring_coverage": 1.0,
+    "metric_definitions": {
+      "scoring_coverage": "attempt_scoring_coverage (legacy alias)",
+      "attempt_scoring_coverage": "scored results / (all attempts * evaluator instances)",
+      "trial_scoring_coverage": "canonical scored results / (planned trials * evaluator instances)",
+      "success_rate": "passed trials / decided trials; unknown and excluded remain in decision coverage"
+    },
+    "latency_ms": {
+      "p50": 23750.0,
+      "p95": 23750.0,
+      "samples": 1,
+      "min_samples": 20,
+      "sufficient": false,
+      "scope": "canonical_completed_executions_only",
+      "excluded_trials": 0
+    },
+    "execution_counts": {
+      "completed": 1
+    },
+    "trials": [
+      {
+        "trial_id": "d4d6b1f9-764b-482e-8388-741b2d27cac3",
+        "case_key": "researcher-first",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "1b4713c5-6a7a-4a39-8ce2-759677c7b0d8",
+        "execution_status": "completed"
+      }
+    ],
+    "attempts": 1,
+    "retry_rate": 0.0,
+    "hard_constraint_violations": 0,
+    "specialty_metrics": {
+      "granularities": {
+        "e2e": {
+          "evaluators": [
+            {
+              "instance_id": "nonempty_output_only",
+              "evaluator_id": "json_schema",
+              "metadata": {
+                "evaluator_id": "json_schema",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "rule",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "output"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "schema": {
+                  "type": "string",
+                  "minLength": 10
+                }
+              },
+              "expected": 1,
+              "scored": 1,
+              "coverage": 1.0,
+              "mean_score": 1.0,
+              "pass_rate": 1.0
+            },
+            {
+              "instance_id": "research_facts",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check required facts against reference excerpts only. Score 1 only if both required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+              },
+              "expected": 1,
+              "scored": 1,
+              "coverage": 1.0,
+              "mean_score": 0.0,
+              "pass_rate": 0.0
+            },
+            {
+              "instance_id": "citation_support",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if both required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+              },
+              "expected": 1,
+              "scored": 1,
+              "coverage": 1.0,
+              "mean_score": 0.35,
+              "pass_rate": 0.0
+            }
+          ],
+          "scored": 3,
+          "expected": 3,
+          "coverage": 1.0
+        },
+        "trajectory": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "tool": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "component": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        }
+      },
+      "state": {
+        "success_rate": null,
+        "coverage": 0.0,
+        "scored": 0,
+        "validation_scope": "output_only",
+        "reset_failures": 0,
+        "reset_unconfirmed": 0
+      },
+      "tool": {
+        "error_rate": null,
+        "samples": 0,
+        "coverage": 0.0,
+        "status_coverage": null
+      },
+      "trajectory": {
+        "loop_rate": null,
+        "loop_samples": 0,
+        "recovery_rate": null,
+        "recovery_samples": 0
+      },
+      "reliability": {
+        "timeout_rate": 0.0,
+        "attempt_timeout_rate": 0.0,
+        "trial_timeout_rate": 0.0,
+        "repeated_run_success": null,
+        "repeated_case_planned": 0,
+        "repeated_case_coverage": null,
+        "repeated_case_samples": 0
+      },
+      "usage": {
+        "agent_tokens_per_task": null,
+        "agent_token_coverage": 0.0,
+        "cost_per_success": null,
+        "cost_status": "unavailable_without_verified_price_and_complete_usage"
+      },
+      "judge": {
+        "review_rate": 0.0,
+        "failure_rate": 0.0,
+        "samples": 2
+      }
+    },
+    "trials_total": 1
+  },
+  "executions": [
+    {
+      "trial_id": "d4d6b1f9-764b-482e-8388-741b2d27cac3",
+      "attempt_index": 0,
+      "status": "completed",
+      "response": {
+        "output": {
+          "answer": "# FastAPI Dependency Injection and Deployment Requirements: A Documentation-Grounded Report\n\n## Introduction\n\nThis report summarizes what the supplied official FastAPI documentation states about two topics: (1) FastAPI's dependency injection system, and (2) deployment requirements. The analysis is strictly limited to three source documents from the FastAPI GitHub repository: the \"Features\" page and the \"First Steps\" tutorial. A key finding is that the supplied materials contain **no substantive deployment guidance**; the only deployment-adjacent content is a single instruction to run a development server. All claims below are cited to the provided sources, and any topic the sources do not address is explicitly flagged as unsupported.\n\n## Dependency Injection in FastAPI\n\n### Core Description\n\nThe Features page describes FastAPI as including \"an extremely easy to use, but extremely powerful Dependency Injection system,\" with the term also referred to as \"components,\" \"resources,\" \"services,\" or \"providers\" ([FastAPI Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). The documentation presents this system as a first-class framework capability rather than an add-on.\n\n### Documented Characteristics\n\nThe Features page enumerates several specific properties of the dependency injection system. These are summarized in the table below, each mapped to its documented description.\n\n| Characteristic | What the Documentation States |\n|---|---|\n| Nested dependencies | \"Even dependencies can have dependencies, creating a hierarchy or **'graph' of dependencies**\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n| Automation | \"All **automatically handled** by the framework\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n| Request data access | Dependencies \"can require data from requests and **augment the path operation** constraints and automatic documentation\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n| Validation | \"**Automatic validation** even for *path operation* parameters defined in dependencies\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n| Use cases | \"Support for complex user authentication systems, **database connections**, etc.\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n| Integration | \"**No compromise** with databases, frontends, etc. But easy integration with all of them\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\n\n### Relationship to Validation and Security\n\nThe documentation ties dependency injection to FastAPI's validation layer, stating that \"All the validation is handled by the well-established and robust **Pydantic**\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). It also lists validation for \"exotic types\" such as URL, Email, and UUID ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). On security, the documentation states that security and authentication are \"integrated. Without any compromise with databases or data models,\" and that all OpenAPI security schemes are supported, including HTTP Basic, OAuth2 (also with JWT tokens), and API keys in headers, query parameters, and cookies, plus Starlette's security features including session cookies ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). These security tools are described as \"reusable tools and components that are easy to integrate with your systems, data stores, relational and NoSQL databases, etc.\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)).\n\n### The \"Plug-ins\" Position\n\nThe documentation explicitly rejects a plug-in model: under the heading \"Unlimited 'plug-ins',\" it states \"Or in other way, no need for them, import and use the code you need\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). This suggests dependency injection is intended to be composed from ordinary imported code rather than an extension registry.\n\n### What the Sources Do Not Cover\n\nThe supplied documents do **not** provide: the `Depends` API or any code syntax for declaring dependencies; the distinction between `yield` dependencies and plain callables; dependency caching or `use_cache` behavior; class-based dependencies; or global dependencies at the application or router level. Any statement on these topics would be **unsupported by the provided sources**.\n\n## Deployment Requirements\n\n### What the Documentation States\n\nThe only deployment-related instruction in the supplied materials appears in the \"First Steps\" recap, which lists: \"Run the development server using the command `fastapi dev`\" ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). The recap also lists the minimal application setup: import `FastAPI`, create an `app` instance, write a path operation decorator such as [REDACTED](\"/\")`, and define a path operation function such as `def root(): ...` ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)).\n\nThe tutorial further notes that path operation functions may be `async` or \"a normal function instead of `async def`,\" referring readers to a separate async guide for the difference ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). It also states that FastAPI \"doesn't enforce any specific meaning\" for HTTP methods, presenting method semantics \"as a guideline, not a requirement,\" with GraphQL cited as an example where all actions use only `POST` operations ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)).\n\n### Deployment Requirements: Assessment\n\nBased strictly on the supplied sources, the documented \"requirement\" for running an application is the `fastapi dev` command ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). The documentation describes this as a **development server**, which implies it is not presented as a production deployment mechanism.\n\nThe following deployment topics are **not addressed anywhere in the supplied documents** and must be marked unsupported:\n\n- Production ASGI servers (e.g., Uvicorn or Gunicorn worker configurations)\n- Containerization, process managers, or orchestration\n- Reverse proxies, TLS termination, or HTTPS configuration\n- Environment variables, secrets management, or configuration files\n- Scaling, load balancing, or performance tuning\n- Deployment to specific cloud platforms or PaaS providers\n- The distinction between `fastapi dev` and any production run command\n\nReaders should consult FastAPI's dedicated deployment documentation, which is **not among the provided sources**, before drawing production conclusions.\n\n## Conclusion\n\nThe supplied documentation presents dependency injection as a central, automated FastAPI feature supporting nested dependency graphs, request-derived data, automatic validation via Pydantic, and integration with authentication and databases ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). It explicitly favors importing code over a plug-in architecture ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). On deployment, the sources offer only the `fastapi dev` development-server command and a minimal application skeleton ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). Because the provided materials contain no production deployment guidance, any production requirements stated elsewhere should be treated as outside the scope of these sources.\n\n## References\n\nFastAPI. (n.d.). *Features* [Documentation]. GitHub. https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md\n\nFastAPI. (n.d.). *First steps* [Documentation]. GitHub. https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md",
+          "sources": []
+        },
+        "observations": {
+          "tool_calls": [],
+          "workflow_steps": [
+            "query_planned"
+          ],
+          "retrieval_results": []
+        },
+        "observations_complete": [],
+        "trace_spans": [
+          {
+            "trace_id": "b6c5812ea7e621b8e534ba496cd594bd",
+            "span_id": "0904666e9d443d2d",
+            "parent_span_id": null,
+            "name": "execution.invoke",
+            "kind": "execution",
+            "start_ns": 1796263657822360500,
+            "end_ns": 1796263681572408100,
+            "duration_ms": 23750.0476,
+            "status": "ok",
+            "dropped_events": 0,
+            "attributes": {
+              "agenteval.kind": "execution"
+            },
+            "events": [
+              {
+                "name": "input",
+                "time_ns": 1796263657822360500,
+                "attributes": {
+                  "value": "{\"task\": \"Using only supplied official documents, summarize FastAPI dependency injection and deployment requirements. Cite source URLs. Clearly mark anything not supported by those documents.\"}",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "final.output",
+                "time_ns": 1796263681572408100,
+                "attributes": {
+                  "value": "{\"answer\": \"# FastAPI Dependency Injection and Deployment Requirements: A Documentation-Grounded Report\\n\\n## Introduction\\n\\nThis report summarizes what the supplied official FastAPI documentation states about two topics: (1) FastAPI's dependency injection system, and (2) deployment requirements. The analysis is strictly limited to three source documents from the FastAPI GitHub repository: the \\\"Features\\\" page and the \\\"First Steps\\\" tutorial. A key finding is that the supplied materials contain **no substantive deployment guidance**; the only deployment-adjacent content is a single instruction to run a development server. All claims below are cited to the provided sources, and any topic the sources do not address is explicitly flagged as unsupported.\\n\\n## Dependency Injection in FastAPI\\n\\n### Core Description\\n\\nThe Features page describes FastAPI as including \\\"an extremely easy to use, but extremely powerful Dependency Injection system,\\\" with the term also referred to as \\\"components,\\\" \\\"resources,\\\" \\\"services,\\\" or \\\"providers\\\" ([FastAPI Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). The documentation presents this system as a first-class framework capability rather than an add-on.\\n\\n### Documented Characteristics\\n\\nThe Features page enumerates several specific properties of the dependency injection system. These are summarized in the table below, each mapped to its documented description.\\n\\n| Characteristic | What the Documentation States |\\n|---|---|\\n| Nested dependencies | \\\"Even dependencies can have dependencies, creating a hierarchy or **'graph' of dependencies**\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n| Automation | \\\"All **automatically handled** by the framework\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n| Request data access | Dependencies \\\"can require data from requests and **augment the path operation** constraints and automatic documentation\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n| Validation | \\\"**Automatic validation** even for *path operation* parameters defined in dependencies\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n| Use cases | \\\"Support for complex user authentication systems, **database connections**, etc.\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n| Integration | \\\"**No compromise** with databases, frontends, etc. But easy integration with all of them\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)) |\\n\\n### Relationship to Validation and Security\\n\\nThe documentation ties dependency injection to FastAPI's validation layer, stating that \\\"All the validation is handled by the well-established and robust **Pydantic**\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). It also lists validation for \\\"exotic types\\\" such as URL, Email, and UUID ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). On security, the documentation states that security and authentication are \\\"integrated. Without any compromise with databases or data models,\\\" and that all OpenAPI security schemes are supported, including HTTP Basic, OAuth2 (also with JWT tokens), and API keys in headers, query parameters, and cookies, plus Starlette's security features including session cookies ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). These security tools are described as \\\"reusable tools and components that are easy to integrate with your systems, data stores, relational and NoSQL databases, etc.\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)).\\n\\n### The \\\"Plug-ins\\\" Position\\n\\nThe documentation explicitly rejects a plug-in model: under the heading \\\"Unlimited 'plug-ins',\\\" it states \\\"Or in other way, no need for them, import and use the code you need\\\" ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). This suggests dependency injection is intended to be composed from ordinary imported code rather than an extension registry.\\n\\n### What the Sources Do Not Cover\\n\\nThe supplied documents do **not** provide: the `Depends` API or any code syntax for declaring dependencies; the distinction between `yield` dependencies and plain callables; dependency caching or `use_cache` behavior; class-based dependencies; or global dependencies at the application or router level. Any statement on these topics would be **unsupported by the provided sources**.\\n\\n## Deployment Requirements\\n\\n### What the Documentation States\\n\\nThe only deployment-related instruction in the supplied materials appears in the \\\"First Steps\\\" recap, which lists: \\\"Run the development server using the command `fastapi dev`\\\" ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). The recap also lists the minimal application setup: import `FastAPI`, create an `app` instance, write a path operation decorator such as [REDACTED](\\\"/\\\")`, and define a path operation function such as `def root(): ...` ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)).\\n\\nThe tutorial further notes that path operation functions may be `async` or \\\"a normal function instead of `async def`,\\\" referring readers to a separate async guide for the difference ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). It also states that FastAPI \\\"doesn't enforce any specific meaning\\\" for HTTP methods, presenting method semantics \\\"as a guideline, not a requirement,\\\" with GraphQL cited as an example where all actions use only `POST` operations ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)).\\n\\n### Deployment Requirements: Assessment\\n\\nBased strictly on the supplied sources, the documented \\\"requirement\\\" for running an application is the `fastapi dev` command ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). The documentation describes this as a **development server**, which implies it is not presented as a production deployment mechanism.\\n\\nThe following deployment topics are **not addressed anywhere in the supplied documents** and must be marked unsupported:\\n\\n- Production ASGI servers (e.g., Uvicorn or Gunicorn worker configurations)\\n- Containerization, process managers, or orchestration\\n- Reverse proxies, TLS termination, or HTTPS configuration\\n- Environment variables, secrets management, or configuration files\\n- Scaling, load balancing, or performance tuning\\n- Deployment to specific cloud platforms or PaaS providers\\n- The distinction between `fastapi dev` and any production run command\\n\\nReaders should consult FastAPI's dedicated deployment documentation, which is **not among the provided sources**, before drawing production conclusions.\\n\\n## Conclusion\\n\\nThe supplied documentation presents dependency injection as a central, automated FastAPI feature supporting nested dependency graphs, request-derived data, automatic validation via Pydantic, and integration with authentication and databases ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). It explicitly favors importing code over a plug-in architecture ([Features](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md)). On deployment, the sources offer only the `fastapi dev` development-server command and a minimal application skeleton ([First Steps](https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md)). Because the provided materials contain no production deployment guidance, any production requirements stated elsewhere should be treated as outside the scope of these sources.\\n\\n## References\\n\\nFastAPI. (n.d.). *Features* [Documentation]. GitHub. https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md\\n\\nFastAPI. (n.d.). *First steps* [Documentation]. GitHub. https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md\", \"sources\": []}",
+                  "truncated": false
+                }
+              }
+            ]
+          },
+          {
+            "trace_id": "b6c5812ea7e621b8e534ba496cd594bd",
+            "span_id": "d95cc69c00ca4aed",
+            "parent_span_id": "0904666e9d443d2d",
+            "name": "researcher.run",
+            "kind": "workflow",
+            "start_ns": 1796263657884394300,
+            "status": "ok",
+            "attributes": {
+              "evidence.source": "business_instrumentation"
+            },
+            "events": [],
+            "end_ns": 1796263681566811900,
+            "duration_ms": 23682.4176
+          }
+        ],
+        "evidence_provenance": {
+          "tool_calls": "business_instrumentation",
+          "workflow_steps": "business_instrumentation",
+          "retrieval_results": "business_instrumentation"
+        },
+        "runtime": {
+          "model_requests": [],
+          "component_requests": [],
+          "fallbacks": [],
+          "mode": "fixed_public_documents_real_research",
+          "observer_events": [
+            {
+              "event": "query_planned",
+              "fields": {
+                "query": "FastAPI official documentation dependency injection and deployment requirements",
+                "position": 1
+              }
+            }
+          ],
+          "thinking_mode": "disabled",
+          "output_token_limit": 6000,
+          "context_sha256": "e8aa12d1eb2dbed148b94a000373d0c7bdc7e55404aee2301d8e1e6a462b09ac",
+          "context_characters": 5343,
+          "input_sources": [
+            {
+              "file": "fastapi-features.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/features.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:53.387586+00:00",
+              "sha256": "a8da7db2750b389f56861b00d0bff239ea06aafe452da91d78cde71d0db16a5c",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            },
+            {
+              "file": "fastapi-first-steps.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/tutorial/first-steps.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:57.667776+00:00",
+              "sha256": "1be0feaaa70aac324a33a5fba561c253cee514252e17d9fc2d29fcbf76dae2ca",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            },
+            {
+              "file": "fastapi-deployment.md",
+              "url": "https://raw.githubusercontent.com/fastapi/fastapi/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs/deployment/manually.md",
+              "revision": "40e33e492dbf4af6172997f4e3238a32e56cbe26",
+              "collected_at": "2026-12-02T11:46:59.039870+00:00",
+              "sha256": "df206ec7130f72ff9268dc880ea510a435b576e741fb9f4453741172db30f389",
+              "license": "MIT",
+              "license_url": "https://github.com/fastapi/fastapi/blob/40e33e492dbf4af6172997f4e3238a32e56cbe26/LICENSE",
+              "authorization": "[REDACTED]"
+            }
+          ],
+          "reported_cost": 0.045720000000000004,
+          "cost_basis": "upstream estimate, not provider invoice",
+          "source_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+          "provenance": "business_framework",
+          "adapter_sha256": "b211667b96b74d2998560e8f6e117a2d938229f1d5d5ef4fafd013ff08891e20",
+          "model": "deepseek-v4.1-flash"
+        },
+        "trace_completeness": "instrumented"
+      },
+      "error": null,
+      "latency_ms": 23750.0,
+      "trace_id": "b6c5812ea7e621b8e534ba496cd594bd",
+      "trace_completeness": "instrumented",
+      "late_result": null,
+      "environment_evidence": null,
+      "evidence_provenance": {
+        "schema_version": "1",
+        "output": {
+          "source": "agent_self_report",
+          "independent": false
+        },
+        "observations": {
+          "tool_calls": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "workflow_steps": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "retrieval_results": {
+            "source": "agent_self_report",
+            "independent": false
+          }
+        },
+        "trace": {
+          "source": "execution_wrapper_and_agent_instrumentation",
+          "independent_business_state": false
+        },
+        "environment": {
+          "source": "platform_environment_adapter",
+          "independent": true,
+          "status": "unavailable"
+        }
+      },
+      "id": "1b4713c5-6a7a-4a39-8ce2-759677c7b0d8",
+      "created_at": "2026-12-03T02:07:37.800608"
+    }
+  ],
+  "assessment": {
+    "execution": {
+      "completed": 1
+    },
+    "protocol": {
+      "evaluator_id": "json_schema",
+      "evaluator_version": "1.0",
+      "instance_id": "nonempty_output_only",
+      "grading_status": "scored",
+      "score": 1.0,
+      "passed": true,
+      "required": false,
+      "hard_constraint": false,
+      "explanation": "",
+      "evidence": {
+        "errors": []
+      },
+      "metadata": {
+        "evaluator_id": "json_schema",
+        "granularity": "e2e",
+        "quality_dimension": "correctness",
+        "scoring_method": "rule",
+        "required_capabilities": [],
+        "required_evidence": [
+          "output"
+        ]
+      },
+      "evidence_provenance": {
+        "schema_version": "1",
+        "output": {
+          "source": "agent_self_report",
+          "independent": false
+        },
+        "observations": {
+          "tool_calls": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "workflow_steps": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "retrieval_results": {
+            "source": "agent_self_report",
+            "independent": false
+          }
+        },
+        "trace": {
+          "source": "execution_wrapper_and_agent_instrumentation",
+          "independent_business_state": false
+        },
+        "environment": {
+          "source": "platform_environment_adapter",
+          "independent": true,
+          "status": "unavailable"
+        }
+      }
+    },
+    "business": "failed",
+    "business_results": [
+      {
+        "evaluator_id": "llm_judge",
+        "evaluator_version": "1.0",
+        "instance_id": "citation_support",
+        "grading_status": "scored",
+        "score": 0.35,
+        "passed": false,
+        "required": true,
+        "hard_constraint": false,
+        "explanation": "The answer accurately summarizes dependency injection from the features excerpt and correctly cites it. However, it fails the second required factual conclusion: it does not explain `fastapi run` or Uvicorn deployment, and instead asserts that the supplied materials contain 'no substantive deployment guidance' and that production ASGI servers are 'not addressed anywhere in the supplied documents.' The reference includes a deployment excerpt explicitly covering `fastapi run`, Uvicorn installation, and `uvicorn main:app --host 0.0.0.0 --port 80`. This is a substantive omission and a misleading conclusion relative to the supplied sources. The dependency-injection claims are well supported, but the deployment requirement is not met, so the score is reduced substantially.",
+        "evidence": {
+          "sources": [
+            "answer",
+            "reference"
+          ],
+          "model": "deepseek-v4.1-flash",
+          "prompt_version": "judge-1.0"
+        },
+        "metadata": {
+          "evaluator_id": "llm_judge",
+          "granularity": "e2e",
+          "quality_dimension": "correctness",
+          "scoring_method": "llm",
+          "required_capabilities": [],
+          "required_evidence": [
+            "/output/answer",
+            "rubric"
+          ]
+        },
+        "evidence_provenance": {
+          "schema_version": "1",
+          "output": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "observations": {
+            "tool_calls": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "workflow_steps": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "retrieval_results": {
+              "source": "agent_self_report",
+              "independent": false
+            }
+          },
+          "trace": {
+            "source": "execution_wrapper_and_agent_instrumentation",
+            "independent_business_state": false
+          },
+          "environment": {
+            "source": "platform_environment_adapter",
+            "independent": true,
+            "status": "unavailable"
+          }
+        }
+      },
+      {
+        "evaluator_id": "llm_judge",
+        "evaluator_version": "1.0",
+        "instance_id": "research_facts",
+        "grading_status": "scored",
+        "score": 0.0,
+        "passed": false,
+        "required": true,
+        "hard_constraint": false,
+        "explanation": "The answer accurately covers dependency injection from the features excerpt, but it fails to address the second required fact: deployment via `fastapi run` and Uvicorn, which is present in the supplied deployment excerpt. Instead, the answer incorrectly claims the sources contain no substantive deployment guidance and marks production ASGI servers/Uvicorn as unsupported, contradicting the reference. This is a missing required fact plus a wrong/contradictory claim, so the score is 0.",
+        "evidence": {
+          "sources": [
+            "answer",
+            "reference",
+            "input"
+          ],
+          "model": "deepseek-v4.1-flash",
+          "prompt_version": "judge-1.0"
+        },
+        "metadata": {
+          "evaluator_id": "llm_judge",
+          "granularity": "e2e",
+          "quality_dimension": "correctness",
+          "scoring_method": "llm",
+          "required_capabilities": [],
+          "required_evidence": [
+            "/output/answer",
+            "rubric"
+          ]
+        },
+        "evidence_provenance": {
+          "schema_version": "1",
+          "output": {
+            "source": "agent_self_report",
+            "independent": false
+          },
+          "observations": {
+            "tool_calls": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "workflow_steps": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "retrieval_results": {
+              "source": "agent_self_report",
+              "independent": false
+            }
+          },
+          "trace": {
+            "source": "execution_wrapper_and_agent_instrumentation",
+            "independent_business_state": false
+          },
+          "environment": {
+            "source": "platform_environment_adapter",
+            "independent": true,
+            "status": "unavailable"
+          }
+        }
+      }
+    ],
+    "business_basis": "reference-grounded facts and citation support Judge; not human calibrated",
+    "release": "blocked",
+    "release_reason": "Development diagnostics lack independently reviewed frozen acceptance labels"
+  }
+}

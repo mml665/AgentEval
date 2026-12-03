@@ -155,22 +155,27 @@ def test_money_budget_reconciles_usage_and_keeps_uncertain_reservations(
     assert client.get(f"/api/v1/evaluations/{run_id}/judge-budget").json()["cost"] == budget["cost"]
 
 
-async def test_run_budget_survives_worker_environment_change(client, setup_run, judge_server):
+@pytest.mark.parametrize("thinking", [None, False, True])
+async def test_run_budget_survives_worker_environment_change(client, setup_run, judge_server, thinking):
     from agenteval.durable import Coordinator
     s = setup_run
     profile = s["post"]("profile-versions", {"project_id": s["project"]["id"], "name": "Frozen budget", "version": "1",
         "evaluators": [{"instance_id": "judge", "id": "llm_judge", "config": {"rubric": "Check correctness."}}]})
     url = "sqlite:///" + client.app.state.engine.url.database
     config = Settings(database_url=url, api_token=TOKEN, execution_mode="celery", judge_max_calls=2,
-                      judge_endpoint=judge_server["endpoint"], judge_model="fixture-model", judge_api_key="")
+                      judge_endpoint=judge_server["endpoint"], judge_model="fixture-model", judge_api_key="", judge_enable_thinking=thinking)
     app = create_app(config)
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as queued:
         run = queued.post("/api/v1/evaluations", json={**s["body"], "profile_version_id": profile["id"]}).json()
         assert run["manifest"]["judge"]["max_calls"] == 2
+        assert run["manifest"]["judge"].get("enable_thinking") is thinking
         changed = Settings(database_url=url, api_token=TOKEN, execution_mode="celery", judge_max_calls=1,
-                           judge_endpoint=judge_server["endpoint"], judge_model="changed-environment-model", judge_api_key="")
+                           judge_endpoint=judge_server["endpoint"], judge_model="changed-environment-model", judge_api_key="", judge_enable_thinking=thinking is not True)
         await Coordinator(app.state.sessions, changed).drain(run["id"])
         budget = queued.get(f"/api/v1/evaluations/{run['id']}/judge-budget").json()
         assert budget["max_calls"] == budget["reserved_calls"] == 2
         assert queued.get(f"/api/v1/evaluations/{run['id']}/report").json()["success_rate"] == 1
         assert all(r["model"] == "fixture-model" for r in judge_server["requests"])
+        assert all(r.get("enable_thinking") is thinking for r in judge_server["requests"])
+        if thinking is None:
+            assert all("enable_thinking" not in r for r in judge_server["requests"])

@@ -32,6 +32,8 @@ uv pip install --python E:/AgentEval-acceptance-workspaces/browser-use-env/Scrip
 ```powershell
 .venv/Scripts/python.exe -m integrations.external.pilot --output .build/external-agents/new-pilot
 # 只重跑研究：加 --agents researcher；只跑浏览器：加 --agents browser
+# 研究业务评分（使用已配置供应商，最多 4 次 Judge 调用；目录必须全新）
+.venv/Scripts/python.exe -m integrations.external.pilot --agents researcher --output .build/external-agents/research-business --reference-root .build/real-agents-20261202/career-state --judge-env-file .build/real-agents-20261202/provider-new.env
 ```
 
 ## 执行和证据边界
@@ -44,6 +46,7 @@ uv pip install --python E:/AgentEval-acceptance-workspaces/browser-use-env/Scrip
 - 框架转录不等于逐点击事件；observer 也不覆盖全部模型/工具。两个桥接都不声明观察通道完整，未采集的工具/轨迹评分不能记为通过。内部来源是业务框架，不是平台独立观察。
 - 失败保留已采集 Span 和原始错误类型；超时不证明远端停止。桥接串行、平台禁用自动重试，不支持远端 Tool Fault Injection。
 - 服务启动即冻结适配文件摘要，SDK 在持久事件循环上运行，避免跨请求缓存客户端依赖的循环被关闭。
-- 当前评分只验证输出非空；不是事实、引用支持性、业务正确率或发布批准。全部开发诊断，未进行独立人工盲评。
+- 未配置 Judge 时研究仅检查协议，业务未知；显式配置后事实与引用支持均进入正式必需评分，参考从独立快照读取并校验哈希，不向 Agent 泄露。浏览器必需评分为独立保存状态/写入审计。全部仍为开发诊断，未进行独立人工盲评或生产发布验收。
+- Judge 的可选供应商参数 `AGENTEVAL_JUDGE_ENABLE_THINKING=false` 会冻结到运行快照，Worker 配置变化不改写已创建任务；留空不发送该参数，只有供应商支持时才显式设置。本地研究诊断显式关闭思考模式。
 
 真实结果与失败实验索引见 [外部接入报告](../../docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)。结束时 Ctrl+C 关闭各自服务，保留数据。

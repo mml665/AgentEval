@@ -48,6 +48,8 @@ def judge(spec, case, response, settings, coordinator, work_id, owner, epoch, ba
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}],
             "response_format": {"type": "json_schema", "json_schema": {
                 "name": "agent_judgment", "strict": True, "schema": Decision.model_json_schema()}}}
+    if settings.judge_enable_thinking is not None:
+        body["enable_thinking"] = settings.judge_enable_thinking
     with coordinator.sessions() as session:
         previous = list(session.scalars(select(JudgeCall).filter_by(batch_id=batch_id, execution_id=execution_id, instance_id=spec.instance_id).order_by(JudgeCall.attempt_index)))
         cached = next((c.result for c in reversed(previous) if c.status == "completed" and c.result and

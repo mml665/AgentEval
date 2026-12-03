@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-03",
+  "base_commit": "5c31bc036727975d77d95759eeada3d1db1c6e22",
+  "run_source": "Uncommitted development working tree based on base_commit. No exact run-time whole-tree hash was captured; later code/document commit is not the run revision.",
+  "replay_source_note": "Replay ran before deployment URL selector was corrected: the second URL was first-steps. Original results retained; no retroactive regrading.",
+  "live_framework_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "live_loaded_service_sha256": "b211667b96b74d2998560e8f6e117a2d938229f1d5d5ef4fafd013ff08891e20",
+  "live_assessment": {
+    "execution": {
+      "completed": 1
+    },
+    "business": "failed",
+    "release": "blocked"
+  },
+  "replay_trigger_records": [
+    {
+      "case": "wrong_facts",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    },
+    {
+      "case": "missing_reference",
+      "label": "unknown",
+      "output_mutation_delivered": true,
+      "verdict": "unknown",
+      "classification": "unknown"
+    },
+    {
+      "case": "replayed_original",
+      "label": "unlabelled",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "unlabelled"
+    },
+    {
+      "case": "unsupported_citation",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    }
+  ],
+  "sample_note": "One new real Agent task, not independently human reviewed. Replays and mutations do not add independent business samples.",
+  "artifacts_sha256": {
+    "live.json": "a5c1f5b81cd3f199a22d7e020f3b81f48f361b352dcb0aed8b0cfff032b367e7",
+    "paired.json": "723b25e8b2af57602aac51c478d6eb9bb3c6340207f6793bdb8670aca3e0a299",
+    "reference.json": "bb59ec05136e8eec44b1a348a8609afd65a822c91f6951a971bb665319e544f8",
+    "replay.json": "22a0a86f35fabc7b80d7a9f265788c97827fd3c1f2652165cb96f1c49ec56dac",
+    "research-context.json": "e8aa12d1eb2dbed148b94a000373d0c7bdc7e55404aee2301d8e1e6a462b09ac"
+  },
+  "limits": [
+    "No independent human labels or frozen acceptance set",
+    "No false positive rate, human agreement or stability estimate",
+    "Judge verdicts require review; not confirmed root causes",
+    "No production acceptance"
+  ],
+  "paired_trigger_records": [
+    {
+      "case": "wrong_facts",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    },
+    {
+      "case": "constructed_supported",
+      "label": "passed",
+      "output_mutation_delivered": true,
+      "verdict": "passed",
+      "classification": "detected"
+    },
+    {
+      "case": "replayed_original",
+      "label": "unlabelled",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "unlabelled"
+    },
+    {
+      "case": "unsupported_citation",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    },
+    {
+      "case": "missing_reference",
+      "label": "unknown",
+      "output_mutation_delivered": true,
+      "verdict": "unknown",
+      "classification": "unknown"
+    }
+  ],
+  "paired_note": "New real Judge calls on replayed/constructed outputs, not new Agent samples. Normal control is developer authored. Historical classification detected on the supported control means verdict matched the passed developer label; exporter does not rewrite it.",
+  "context_literal_checks": {
+    "deployment_url_present": false,
+    "uvicorn_present": false,
+    "fastapi_run_present": false
+  },
+  "preserved_setup_failure": {
+    "directory": ".build/research-scoring-dec03-paired",
+    "reason": "Preflight budget: 5 cases times 2 evaluators requires budget 10, configured 8; execution rejected before Judge dispatch",
+    "judge_call_records": 0,
+    "recovery": "New output directory, configured budget 10; missing reference skips actual calls"
+  },
+  "new_real_agent_tasks": 1
+}

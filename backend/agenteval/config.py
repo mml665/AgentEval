@@ -4,6 +4,15 @@ from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 
 
+def optional_bool(name):
+    value = os.getenv(name, "").strip().lower()
+    if not value:
+        return None
+    if value not in ("true", "false"):
+        raise ValueError(f"{name} must be true, false or empty")
+    return value == "true"
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str = field(default_factory=lambda: os.getenv(
@@ -25,6 +34,7 @@ class Settings:
     project_concurrency: int = field(default_factory=lambda: int(os.getenv("AGENTEVAL_PROJECT_CONCURRENCY", "8")))
     judge_endpoint: str = field(default_factory=lambda: os.getenv("AGENTEVAL_JUDGE_ENDPOINT", ""))
     judge_model: str = field(default_factory=lambda: os.getenv("AGENTEVAL_JUDGE_MODEL", ""))
+    judge_enable_thinking: bool | None = field(default_factory=lambda: optional_bool("AGENTEVAL_JUDGE_ENABLE_THINKING"))
     judge_api_key: str = field(default_factory=lambda: os.getenv("AGENTEVAL_JUDGE_API_KEY", ""), repr=False)
     judge_max_calls: int = field(default_factory=lambda: int(os.getenv("AGENTEVAL_JUDGE_MAX_CALLS", "100")))
     judge_input_micro_usd_per_million: int = field(default_factory=lambda: int(os.getenv("AGENTEVAL_JUDGE_INPUT_MICRO_USD_PER_MILLION", "-1")))
@@ -34,6 +44,8 @@ class Settings:
     environment_root: str = field(default_factory=lambda: os.getenv("AGENTEVAL_ENVIRONMENT_ROOT", "./data/environments"))
 
     def __post_init__(self):
+        if self.judge_enable_thinking is not None and type(self.judge_enable_thinking) is not bool:
+            raise ValueError("Judge thinking option must be boolean or unspecified")
         if self.auth_mode not in ("legacy", "team") or not 60 <= self.session_idle_seconds <= self.session_absolute_seconds <= 604800:
             raise ValueError("Invalid authentication mode or session lifetimes")
         import ipaddress

@@ -24,6 +24,8 @@ def snapshot(session, run, settings=None):
     profile = session.get(ProfileVersion, run.profile_version_id)
     judge = {"endpoint": settings.judge_endpoint, "model": settings.judge_model,
              "prompt_version": "judge-1.0", "max_calls": settings.judge_max_calls}
+    if settings.judge_enable_thinking is not None:
+        judge["enable_thinking"] = settings.judge_enable_thinking
     if any(spec["id"] == "llm_judge" for spec in profile.definition["evaluators"]) and (pricing := policy(settings)):
         judge["pricing"] = pricing
     return {

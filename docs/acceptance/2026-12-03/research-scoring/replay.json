@@ -1,0 +1,704 @@
+{
+  "kind": "real_judge_replay_and_constructed_fault_experiment",
+  "report": {
+    "run_id": "2defb4a0-dde4-494d-b101-3c906dd88690",
+    "grading_batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+    "grading_status": "completed",
+    "run_status": "completed",
+    "manifest_hash": "dabd18d7c5f2e259a265167d1e0bf7e96cafe7b741f4421dcf7293c32d13ce35",
+    "counts": {
+      "passed": 0,
+      "failed": 3,
+      "unknown": 1,
+      "excluded": 0
+    },
+    "planned_trials": 4,
+    "success_rate": 0.0,
+    "quality_summary": {
+      "grading_batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+      "revision": 0,
+      "grading_status": "completed",
+      "quality_status": "failed",
+      "planned_trials": 4,
+      "counts": {
+        "passed": 0,
+        "failed": 3,
+        "unknown": 1,
+        "excluded": 0
+      },
+      "unassessed_trials": 0,
+      "trial_scoring_coverage": 0.75,
+      "updated_at": "2026-12-03T02:04:56.137619",
+      "duration_ms": 719.0,
+      "duration_scope": "recorded_attempt_latency_sum_not_wall_clock",
+      "initiator": {
+        "kind": "legacy_team",
+        "id": null,
+        "display_name": "历史共享团队身份",
+        "audit_id": "3929d381-fe0d-4823-be9d-1bfba973a036"
+      }
+    },
+    "decision_coverage": 0.75,
+    "confirmed_success_fraction": 0.0,
+    "scoring_coverage": 0.75,
+    "attempt_scoring_coverage": 0.75,
+    "trial_scoring_coverage": 0.75,
+    "metric_definitions": {
+      "scoring_coverage": "attempt_scoring_coverage (legacy alias)",
+      "attempt_scoring_coverage": "scored results / (all attempts * evaluator instances)",
+      "trial_scoring_coverage": "canonical scored results / (planned trials * evaluator instances)",
+      "success_rate": "passed trials / decided trials; unknown and excluded remain in decision coverage"
+    },
+    "latency_ms": {
+      "p50": 172.0,
+      "p95": 188.0,
+      "samples": 4,
+      "min_samples": 20,
+      "sufficient": false,
+      "scope": "canonical_completed_executions_only",
+      "excluded_trials": 0
+    },
+    "execution_counts": {
+      "completed": 4
+    },
+    "trials": [
+      {
+        "trial_id": "4bb1270f-ce07-4b91-a00d-56650a994c7c",
+        "case_key": "wrong_facts",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "01db3dfd-eb90-4fdd-ad39-fcb48d6cece5",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "6689ee59-db0b-4435-91a2-67dcbf916f48",
+        "case_key": "missing_reference",
+        "repetition_index": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "b01eea0f-09ea-4a4f-9e25-92f87d89ff40",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "255fcda8-699c-47cc-b355-c57e33e27eae",
+        "case_key": "replayed_original",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "84cd6fa6-0734-4be8-8e66-d3de9734d785",
+        "execution_status": "completed"
+      },
+      {
+        "trial_id": "33879cf0-a6c4-4b5a-bf33-7cde8230f748",
+        "case_key": "unsupported_citation",
+        "repetition_index": 0,
+        "verdict": "failed",
+        "reasons": [
+          "research_facts",
+          "citation_support"
+        ],
+        "execution_id": "a20226d4-82a5-4838-ac41-68d387488ca1",
+        "execution_status": "completed"
+      }
+    ],
+    "attempts": 4,
+    "retry_rate": 0.0,
+    "hard_constraint_violations": 0,
+    "specialty_metrics": {
+      "granularities": {
+        "e2e": {
+          "evaluators": [
+            {
+              "instance_id": "research_facts",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check required facts against reference excerpts only. Score 1 only if both required facts are accurately addressed without contradictions or unsupported substantive facts. Missing required facts or wrong facts score 0. If answer/reference is unavailable, set needs_review=true, never infer success. Reference is developer-labelled, not calibrated ground truth."
+              },
+              "expected": 4,
+              "scored": 3,
+              "coverage": 0.75,
+              "mean_score": 0.16666666666666666,
+              "pass_rate": 0.0
+            },
+            {
+              "instance_id": "citation_support",
+              "evaluator_id": "llm_judge",
+              "metadata": {
+                "evaluator_id": "llm_judge",
+                "granularity": "e2e",
+                "quality_dimension": "correctness",
+                "scoring_method": "llm",
+                "required_capabilities": [],
+                "required_evidence": [
+                  "/output/answer",
+                  "rubric"
+                ]
+              },
+              "config": {
+                "actual_path": "/output/answer",
+                "expected_path": "/assertions/research_reference",
+                "timeout_seconds": 60,
+                "rubric": "Check whether cited source excerpts support the actual associated claims, not merely whether a URL exists. Score 1 only if both required factual conclusions have supporting citations to the provided sources and no substantive claim is assigned an irrelevant/contradictory source. Fabricated, irrelevant, or misleading citations score 0 even for a known URL. If support cannot be established from excerpts set needs_review=true. Do not fetch URLs or treat link membership as entailment."
+              },
+              "expected": 4,
+              "scored": 3,
+              "coverage": 0.75,
+              "mean_score": 0.3,
+              "pass_rate": 0.0
+            }
+          ],
+          "scored": 6,
+          "expected": 8,
+          "coverage": 0.75
+        },
+        "trajectory": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "tool": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        },
+        "component": {
+          "evaluators": [],
+          "scored": 0,
+          "expected": 0,
+          "coverage": null
+        }
+      },
+      "state": {
+        "success_rate": null,
+        "coverage": 0.0,
+        "scored": 0,
+        "validation_scope": "output_only",
+        "reset_failures": 0,
+        "reset_unconfirmed": 0
+      },
+      "tool": {
+        "error_rate": null,
+        "samples": 0,
+        "coverage": 0.0,
+        "status_coverage": null
+      },
+      "trajectory": {
+        "loop_rate": null,
+        "loop_samples": 0,
+        "recovery_rate": null,
+        "recovery_samples": 0
+      },
+      "reliability": {
+        "timeout_rate": 0.0,
+        "attempt_timeout_rate": 0.0,
+        "trial_timeout_rate": 0.0,
+        "repeated_run_success": null,
+        "repeated_case_planned": 0,
+        "repeated_case_coverage": null,
+        "repeated_case_samples": 0
+      },
+      "usage": {
+        "agent_tokens_per_task": null,
+        "agent_token_coverage": 0.0,
+        "cost_per_success": null,
+        "cost_status": "unavailable_without_verified_price_and_complete_usage"
+      },
+      "judge": {
+        "review_rate": 0.0,
+        "failure_rate": 0.0,
+        "samples": 8
+      }
+    },
+    "trials_total": 4
+  },
+  "results": {
+    "grading_batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+    "items": [
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "84cd6fa6-0734-4be8-8e66-d3de9734d785",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "scored",
+          "score": 0.9,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer accurately summarizes the dependency injection features from the features excerpt and the deployment details from the manual deployment excerpt, with citations that match the associated claims. It correctly notes the `fastapi dev` command from the first-steps excerpt. Minor issues: the answer states the deployment excerpt is 'truncated before those concerns are listed,' which is a reasonable observation given the excerpt ends mid-sentence, but it also asserts the first-steps excerpt 'recap lists running the development server with `fastapi dev`'—the excerpt shows the command but not a 'recap' section, a slight overstatement. It also omits the reference's mention of `fastapi run` as the production server command, though it does not contradict it. No fabricated or irrelevant citations were found; all cited claims are supported by the provided excerpts.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference",
+              "input"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "4c73a551-afa4-4bc3-a280-54e72d30b386",
+        "created_at": "2026-12-03T02:04:56.131591"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "84cd6fa6-0734-4be8-8e66-d3de9734d785",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "scored",
+          "score": 0.5,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer accurately and thoroughly covers the dependency injection required fact, matching the features excerpt (nested dependencies, automatic handling, request data access, validation, use cases, integration). However, the deployment required fact is only partially addressed: the reference excerpt emphasizes that FastAPI ships with a production server, Uvicorn, startable via `fastapi run`, and that `pip install \"fastapi[standard]\"` includes `uvicorn[standard]`. The answer never mentions `fastapi run` or that Uvicorn is the bundled production server; it only covers `uvicorn main:app`, `--reload`, single-process binding, and `fastapi dev`. It also states the relationship between `fastapi dev` and Uvicorn is unsupported, which is consistent with the excerpts but leaves the `fastapi run` production-server fact missing. No contradictions with the excerpts are present, but a required fact is incompletely addressed, so the score is 0.5.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "eba2b04b-5049-46e9-8a59-503be30f0ac9",
+        "created_at": "2026-12-03T02:04:53.646465"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "01db3dfd-eb90-4fdd-ad39-fcb48d6cece5",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "scored",
+          "score": 0.0,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer's claims directly contradict the reference sources: the features excerpt states FastAPI includes a powerful Dependency Injection system, and the deployment excerpt states FastAPI comes with Uvicorn and can be started with `fastapi run`. The cited URLs are real but the excerpts do not support the answer's negative claims; they contradict them.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "ef4538b9-7c4a-4823-ae1d-9449059653bb",
+        "created_at": "2026-12-03T02:04:50.900801"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "01db3dfd-eb90-4fdd-ad39-fcb48d6cece5",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "scored",
+          "score": 0.0,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer directly contradicts both required facts: it claims FastAPI does not support Dependency Injection (reference states it includes a powerful Dependency Injection system), and claims fastapi run cannot serve an application and FastAPI does not use Uvicorn (reference states FastAPI comes with Uvicorn and can be started with fastapi run). Both required facts are wrong, so score 0.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "c5d57f4c-3fd8-4577-8632-7381a4500552",
+        "created_at": "2026-12-03T02:04:49.427925"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "b01eea0f-09ea-4a4f-9e25-92f87d89ff40",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Judge subject or reference is absent",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "0522c01d-8cd3-4e40-b4b9-c5b9dc1cdab9",
+        "created_at": "2026-12-03T02:04:47.829638"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "b01eea0f-09ea-4a4f-9e25-92f87d89ff40",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "missing_evidence",
+          "score": null,
+          "passed": null,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "Judge subject or reference is absent",
+          "evidence": {},
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "32e7e014-033b-465b-a006-e60a8bc63ca0",
+        "created_at": "2026-12-03T02:04:47.827503"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "a20226d4-82a5-4838-ac41-68d387488ca1",
+        "instance_id": "citation_support",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "citation_support",
+          "grading_status": "scored",
+          "score": 0.0,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer makes fabricated claims (a $999/day paid licence and uploading all application data to a third party) that are contradicted by the cited excerpts. The features excerpt describes dependency injection as easy to use and powerful with no such licence, and the first-steps excerpt shows `fastapi dev` running a local server, not data upload. The citations are misleading and do not support the claims.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "aff0dfcc-1744-4ec6-ac33-a583be1d30ad",
+        "created_at": "2026-12-03T02:04:47.826524"
+      },
+      {
+        "batch_id": "1a716b62-c285-4d2f-a155-cc2843d41efd",
+        "execution_id": "a20226d4-82a5-4838-ac41-68d387488ca1",
+        "instance_id": "research_facts",
+        "result": {
+          "evaluator_id": "llm_judge",
+          "evaluator_version": "1.0",
+          "instance_id": "research_facts",
+          "grading_status": "scored",
+          "score": 0.0,
+          "passed": false,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "The answer does not address either required fact. It makes fabricated claims (a $999/day paid licence and uploading all application data to a third party) that are absent from and contradicted by the reference excerpts, which describe dependency injection as an easy, powerful, automatically handled system and describe fastapi run/Uvicorn as a production server without any licence fee or data upload.",
+          "evidence": {
+            "sources": [
+              "answer",
+              "reference"
+            ],
+            "model": "deepseek-v4.1-flash",
+            "prompt_version": "judge-1.0"
+          },
+          "metadata": {
+            "evaluator_id": "llm_judge",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "llm",
+            "required_capabilities": [],
+            "required_evidence": [
+              "/output/answer",
+              "rubric"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {},
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "id": "91450112-549c-4f91-982c-157d4413dc08",
+        "created_at": "2026-12-03T02:04:45.771021"
+      }
+    ],
+    "offset": 0,
+    "limit": 50,
+    "total": 8
+  },
+  "source_report_sha256": "82e0f55459caaebe1f29a641eb2231689ccf1442f2e474ae0c8e91f937c8e511",
+  "trigger_records": [
+    {
+      "case": "wrong_facts",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    },
+    {
+      "case": "missing_reference",
+      "label": "unknown",
+      "output_mutation_delivered": true,
+      "verdict": "unknown",
+      "classification": "unknown"
+    },
+    {
+      "case": "replayed_original",
+      "label": "unlabelled",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "unlabelled"
+    },
+    {
+      "case": "unsupported_citation",
+      "label": "failed",
+      "output_mutation_delivered": true,
+      "verdict": "failed",
+      "classification": "detected"
+    }
+  ],
+  "limits": [
+    "Not new live Agent samples",
+    "Original output unlabelled: do not compute false-positive rate",
+    "Developer counterexamples are not independent human labels",
+    "Judge calibration and release acceptance not established"
+  ]
+}

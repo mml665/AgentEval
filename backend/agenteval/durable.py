@@ -283,6 +283,7 @@ class Coordinator:
             specs = [EvaluatorSpec.model_validate(x) for x in batch.grading_manifest["evaluators"]]
             frozen_judge = batch.grading_manifest.get("judge", {})
             judge_settings = replace(self.settings, judge_endpoint=frozen_judge.get("endpoint", self.settings.judge_endpoint),
+                                     judge_enable_thinking=frozen_judge.get("enable_thinking"),
                                      judge_model=frozen_judge.get("model", self.settings.judge_model),
                                      judge_max_calls=frozen_judge.get("max_calls", self.settings.judge_max_calls))
             trials = list(session.scalars(select(Trial).filter_by(run_id=item.run_id)))
