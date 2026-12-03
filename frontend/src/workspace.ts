@@ -1,3 +1,4 @@
+import { businessLabel,versionLabel } from './businessText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { API } from './api';
 import type { Agent, AgentVersion, Benchmark, BenchmarkVersion, Comparison, Profile, Run } from './types';
@@ -36,9 +37,9 @@ export function useWorkspace(api: API, projectId: string) {
 
 export function agentName(data: Workspace, versionId: string) {
   const version = data.agentVersions.find(v => v.id === versionId);
-  return `${data.agent_names?.[version?.agent_id || ''] || data.agents.find(a => a.id === version?.agent_id)?.name || 'Agent'}${version ? ` · v${version.version}` : ''}`;
+  return `${businessLabel(data.agent_names?.[version?.agent_id || ''] || data.agents.find(a => a.id === version?.agent_id)?.name || 'Agent')}${version ? ` · ${versionLabel(version.version)}` : ''}`;
 }
 export function benchmarkName(data: Workspace, versionId: string) {
   const version = data.benchmarkVersions.find(v => v.id === versionId);
-  return `${data.benchmark_names?.[version?.benchmark_id || ''] || data.benchmarks.find(b => b.id === version?.benchmark_id)?.name || 'Benchmark'}${version ? ` · v${version.version}` : ''}`;
+  return `${businessLabel(data.benchmark_names?.[version?.benchmark_id || ''] || data.benchmarks.find(b => b.id === version?.benchmark_id)?.name || '测试集')}${version ? ` · ${versionLabel(version.version)}` : ''}`;
 }

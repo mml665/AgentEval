@@ -1,3 +1,4 @@
+import { businessLabel } from './businessText';
 import { PagedScopeChoice, useEvaluationScope, type Option } from './EvaluationScope';
 import { CaseEditor } from './CaseEditor';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
@@ -106,4 +107,4 @@ export function CompareForm({ api, projectId, saved, close }: { api: API; projec
   </Form>;
 }
 
-export function ProfileCard({ profile }: { profile: Profile }) { return <div className="profile-card"><div className="card-title"><span className="resource-icon"><Icon name="sliders"/></span><span className="tag">v{profile.version}</span></div><h3>{profile.name}</h3><p>{profile.definition.evaluators.length} 个评分器 · {profile.definition.execution.repetitions} 次重复试验</p><div className="rule-list">{profile.definition.evaluators.map(e => <div key={e.instance_id}><span>{e.id}</span>{e.hard_constraint ? <span className="tag amber">硬约束</span> : <span className="tag">{e.required === false ? '可选' : '必需'}</span>}</div>)}</div><div className="profile-footer"><span><Icon name="clock" size={14}/>{profile.definition.execution.timeout_seconds}s 超时</span><Badge status="completed"/></div></div>; }
+export function ProfileCard({ profile }: { profile: Profile }) { return <div className="profile-card"><div className="card-title"><span className="resource-icon"><Icon name="sliders"/></span><span className="tag">v{profile.version}</span></div><h3>{businessLabel(profile.name)}</h3>{businessLabel(profile.name)!==profile.name&&<details><summary>原始方案名称</summary><p>{profile.name}</p></details>}<p>{profile.definition.evaluators.length} 个评分器 · {profile.definition.execution.repetitions} 次重复试验</p><div className="rule-list">{profile.definition.evaluators.map(e => <div key={e.instance_id}><span>{e.id}</span>{e.hard_constraint ? <span className="tag amber">硬约束</span> : <span className="tag">{e.required === false ? '可选' : '必需'}</span>}</div>)}</div><div className="profile-footer"><span><Icon name="clock" size={14}/>{profile.definition.execution.timeout_seconds}s 超时</span><Badge status="completed"/></div></div>; }

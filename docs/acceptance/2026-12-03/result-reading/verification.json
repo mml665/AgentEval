@@ -1,0 +1,21 @@
+{
+  "baseline_ui_commit": "338f207",
+  "baseline_method": "Built baseline frontend from git archive in an isolated artifact directory; same existing real records and API; no new runs.",
+  "source_run_id": "aeb5a9fe-c14b-48d3-a313-f9b24cc45ef3",
+  "source_project_id": "64d4e7e4-f772-4427-a937-1cd1c9d8c785",
+  "new_agent_runs": 0,
+  "new_judge_calls": 0,
+  "source_sha256": {
+    "frontend\\src\\ResultSummary.tsx": "e5a5baa88dba9df9c4bfac49d84199335156df26d328059649913181159dfb39",
+    "frontend\\src\\SafeMarkdown.tsx": "6e948ed015959a72f47b33bd58cf4f07da84dd5f28b4d1cd3634941ccdd8eb3e",
+    "frontend\\src\\businessText.ts": "8e1905dbcdfe30051722e10f53a57a371ba9013ce52f96e1e116b9df892c9ec1",
+    "frontend\\src\\ui.tsx": "0fe52129b7feeefa58be87bf6fbda4b4872e9e4a937f723e7df258884c8165f1",
+    "frontend\\src\\styles.css": "997585ee54a3ce8d99e94e4e320d6f3de7f72bc73e64af67cd4109b86c32cadc"
+  },
+  "checks": [
+    "33 browser tests passed before final text and sticky-header refinement",
+    "5 focused tests passed after refinement",
+    "npm audit: 0 vulnerabilities at install"
+  ],
+  "business_acceptance": "not_assessed"
+}

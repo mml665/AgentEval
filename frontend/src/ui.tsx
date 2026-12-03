@@ -38,19 +38,23 @@ export function date(value: string) { return new Date(value.endsWith('Z') || /[+
 export function short(value: string) { return value.slice(0, 8); }
 export function Heading({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description: string; action?: ReactNode }) { return <div className="page-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1><p>{description}</p></div>{action}</div>; }
 
-export function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
+export function Modal({ title, children, onClose, wide = false, className = '' }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean; className?:string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
     const dialog = ref.current!;
     const trigger = document.activeElement;
     dialog.showModal();
+    const header=dialog.querySelector('.modal-header')!,nav=dialog.querySelector('.case-detail-nav');
+    const measure=()=>{dialog.style.setProperty('--modal-header-height',`${header.getBoundingClientRect().height}px`);if(nav)dialog.style.setProperty('--modal-nav-height',`${nav.getBoundingClientRect().height}px`);};
+    const observer=new ResizeObserver(measure);observer.observe(header);if(nav)observer.observe(nav);measure();
     return () => {
+      observer.disconnect();
       dialog.close();
       if (trigger instanceof HTMLElement && trigger.isConnected && document.activeElement === document.body) trigger.focus();
     };
   }, []);
-  return <dialog ref={ref} aria-labelledby={titleId} className={`modal ${wide ? 'modal-wide' : ''}`} onCancel={event => { event.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="modal-header"><h2 id={titleId}>{title}</h2><button className="icon-button" onClick={onClose} aria-label="关闭弹窗"><Icon name="close"/></button></div>{children}</dialog>;
+  return <dialog ref={ref} aria-labelledby={titleId} className={`modal ${wide ? 'modal-wide' : ''} ${className}`} onCancel={event => { event.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="modal-header"><h2 id={titleId}>{title}</h2><button className="icon-button" onClick={onClose} aria-label="关闭弹窗"><Icon name="close"/></button></div>{children}</dialog>;
 }
 
 export function Pager({ page, total, size = 10, loading = false, onChange }: { page: number; total: number; size?: number; loading?: boolean; onChange: (page: number) => void }) {

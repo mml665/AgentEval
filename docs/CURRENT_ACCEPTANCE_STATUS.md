@@ -1,6 +1,8 @@
 # 统一当前验收状态
 
-最新功能交付代码 **`a05ed63`** 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：**288 项 Python、30 项浏览器及 PostgreSQL/Redis**。真实 Career 组件新复测和归档恢复单独留证；文档随后提交，不能计作另一次真实运行。
+最新阅读体验增量已完成评分摘要/回答预览分离、安全 Markdown、单一详情滚动和快捷跳转，以及已知项目/版本中文展示。[本轮截图与验证](RESULT_READING_IMPROVEMENTS_2026-12-03.md)。这些展示改动不改变既有业务验收状态。
+
+上一轮功能交付代码 **`a05ed63`** 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：**288 项 Python、30 项浏览器及 PostgreSQL/Redis**。真实 Career 组件新复测和归档恢复单独留证；文档随后提交，不能计作另一次真实运行。
 
 最新产品体验整改已经完成默认摘要表、实际任务分层、Agent/Judge 调用分组和独立终态三种证据状态，并把逐用例复核、问题、固定回归版本、真实新运行及比较验证写入正式数据库。Career 真实历史 BM25 失败以新运行 `5e863878` 复测通过；演示意见带自动化来源，不计独立人工验收。此前本机原型继续保留明确标识。[交付、截图与剩余限制](P1_PRODUCT_EXPERIENCE_REVIEW_2026-12-03.md)
 

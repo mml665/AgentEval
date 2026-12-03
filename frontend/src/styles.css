@@ -152,3 +152,24 @@ summary { cursor: pointer; line-height: 1.7; }
 
 .repair-workflow{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.repair-step-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.repair-form{display:grid;gap:14px;min-width:0}.repair-form .field{margin:0}.repair-form .button-group{flex-wrap:wrap}.repair-form>.button{justify-self:start;white-space:normal;max-width:100%}.repair-preview{display:block}.repair-preview p{line-height:1.7}.repair-preview .button{display:block;margin-top:14px}.repair-workflow .json-code{max-height:320px;overflow:auto}.case-summary-table .button{white-space:normal;min-width:110px}
 @media(max-width:650px){.repair-step-tabs .button{white-space:normal;min-height:42px}.repair-form .journey-comparison{grid-template-columns:1fr}.repair-form .button-group .button{flex:1;white-space:normal}}
+
+/* One vertical scrolling surface for result details; raw evidence still wraps. */
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
+.case-result-modal{width:min(1000px,calc(100% - 28px));overscroll-behavior:contain;scrollbar-gutter:stable}
+.case-result-modal .readable-output,.case-result-modal .json-code,.case-result-modal .trace-tree{max-height:none;overflow:visible;overflow-wrap:anywhere}
+.case-result-detail{gap:14px;padding:16px 22px}
+.case-result-detail .case-detail-nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:var(--modal-header-height,62px);z-index:1;background:var(--panel);padding:8px 0;border-bottom:1px solid var(--line)}
+.case-detail-nav .button{white-space:normal;min-height:38px}
+.case-detail-section{scroll-margin-top:calc(var(--modal-header-height,62px) + var(--modal-nav-height,60px) + 16px);min-width:0;outline-offset:4px}
+.case-detail-section>h3{margin:0 0 12px}.case-detail-section .score-evidence{padding:12px 0}.case-detail-section .score-evidence p{font-size:13px}
+.result-summary .panel-heading{padding:14px 20px}.result-summary .panel-heading p{margin-top:4px}
+.summary-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:8px 20px 12px}
+.summary-badges{display:flex;gap:6px;flex-wrap:wrap}.summary-meta>details[open]{flex-basis:100%}.summary-meta summary{cursor:pointer;font-size:12px}
+.summary-meta .error-box{flex-basis:100%}.finding-summary>strong{font-size:12px;color:var(--muted)}.finding-summary>p{font-size:13px;line-height:1.7;margin-top:4px}
+.answer-markdown{line-height:1.8;overflow-wrap:anywhere;min-width:0}.answer-markdown :is(p,ul,ol,blockquote,pre,.markdown-table){margin:10px 0}
+.answer-markdown :is(h4,h5,h6){font-size:16px;line-height:1.6;margin:18px 0 8px}.answer-markdown ul,.answer-markdown ol{padding-left:24px}
+.answer-markdown a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.answer-markdown blockquote{border-left:3px solid var(--line);padding-left:14px;color:var(--muted)}
+.answer-markdown pre{padding:14px;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg)}
+.markdown-table{max-width:100%;overflow-x:auto}.answer-markdown table{min-width:0;width:100%;border-collapse:collapse}.answer-markdown :is(td,th){white-space:normal;min-width:100px}
+.original-reason{white-space:pre-wrap;overflow-wrap:anywhere}.answer-original summary{color:var(--muted)}
+@media(max-width:600px){.summary-meta{padding:8px 14px}.result-summary .panel-heading{padding:12px 14px}.case-result-detail{padding:12px 14px;gap:12px}.case-detail-nav .button{flex:1;min-width:115px}.answer-markdown :is(h4,h5,h6){font-size:15px}}

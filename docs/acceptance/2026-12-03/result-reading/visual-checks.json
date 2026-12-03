@@ -1,0 +1,23 @@
+{
+  "scope": "Read-only presentation of an existing real Researcher run; no new Agent or Judge call.",
+  "source": {
+    "id": "researcher",
+    "name": "GPT Researcher",
+    "project_id": "64d4e7e4-f772-4427-a937-1cd1c9d8c785",
+    "run_id": "aeb5a9fe-c14b-48d3-a313-f9b24cc45ef3"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "innerVerticalScrollers": [],
+      "rootOverflow": "hidden",
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 390,
+      "innerVerticalScrollers": [],
+      "rootOverflow": "hidden",
+      "noHorizontalOverflow": true
+    }
+  ]
+}
