@@ -45,6 +45,8 @@
 
 ## 自动验证与界面验证
 
+核心交付 `5b54d68` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47114793742) 已全部通过：288 项 Python、30 项浏览器及 PostgreSQL/Redis 检查。后续 `a05ed63` 补充取消离开时的 URL 恢复及对应专项，其 [最终 CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 也全部通过（288 项 Python、30 项浏览器及 PostgreSQL/Redis）。真实组件运行服务端代码未变化。
+
 - 前端完整构建通过；最新 **30 项 Playwright 全量测试通过**，包括正式八步流程、新运行身份、刷新后复核草稿、筛选恢复、390 像素窄屏、Escape 返回、只读真实成员和受控 503 重试；既有桌面、可访问性、项目隔离及执行恢复流程同步回归。后续离开保护增量通过全部 2 项修复流程专项：取消地址切换恢复原 URL，取消 Escape 保留未暂存输入。
 - Python 全量 **286 项通过**；随后补充的筛选/仲裁与正式接线、归档专项 **8 项通过**（其中 2 项是全量之后新增）。新增检查覆盖三种筛选、批次绑定、空白/未知复核、草稿发布条件、幂等复测、未知候选阻止关闭、后续意见重开、独立仲裁及项目权限。
 - [只读成员截图](acceptance/2026-12-03/p1-experience-review/readonly-fixture.png)、[服务异常截图](acceptance/2026-12-03/p1-experience-review/unavailable-fixture.png)使用独立构造订单测试，不标成真实外部 Agent 业务结果。前者使用实际只读成员权限；后者显式模拟页面收到 503，不代表真实服务事故。

@@ -4,6 +4,8 @@
 
 **本轮产品体验整改：** 结果页默认用例摘要和失败筛选，实际任务与技术参数分层，Agent/Judge 调用分组，独立终态区分缺失与不适用。从用例详情可完成“复核 → 问题 → 发布回归用例 → 真实复测 → 并排对比 → 更新问题”，进度保存在评测数据库；原本机原型仍明确标记并收进高级设置。[逐项截图、操作路径及验收边界](docs/P1_PRODUCT_EXPERIENCE_REVIEW_2026-12-03.md)
 
+**最新自动验证：** 交付代码 `a05ed63` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：288 项 Python、30 项浏览器及 PostgreSQL/Redis 检查；真实修复记录另通过独立签名归档恢复。
+
 **真实失败复测演示：** 验收环境 → 已接入 Agent → Career · 检索回归（开发演示）→ 查看历史失败。新增真实运行 `5e863878` 已召回目标资料，并完成来源可追溯的修复记录；自动化演示意见不等于独立人工标签，发布判断仍保留证据不足。[运行与版本证据](docs/acceptance/2026-12-03/p1-experience-review/repair-summary.json)
 
 **旧原型入口：** 高级设置 → Career 失败修复闭环（原型）仍只保存本机演练数据。[原型说明](docs/PRODUCT_WORKFLOW_PROTOTYPE_2026-12-03.md)
@@ -16,7 +18,7 @@
 
 **本轮真实诊断：** Qwen 主批次 19 条，Career 5/5、研究型 7/8、浏览器型 5/6；另有独立状态故障与联网搜索未知对照。保留全部失败，开发数据未经过独立人工冻结，不作为正式业务成功率。日常页面 [8010](http://127.0.0.1:8010/)；隔离验收工作台 [8011](http://127.0.0.1:8011/) 使用同一本机访问令牌，诊断数据库与日常部署分离。[证据与复现](docs/PM_COMPLETION_2026-12-03.md)
 
-**本轮自动验收：** 产品闭环代码 `18eab70` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 通过 279 项 Python、25 项浏览器及 PostgreSQL/Redis 检查；后续状态文案修复的两项页面专项再次通过。独立 Docker 故障恢复的已执行基线仍为 `2d74c27`，不冒充本轮页面改动的再次部署实验。[全栈原始报告](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json)
+**历史验收基线：** 产品闭环代码 `18eab70` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 通过 279 项 Python、25 项浏览器及 PostgreSQL/Redis 检查；后续状态文案修复的两项页面专项再次通过。独立 Docker 故障恢复的已执行基线仍为 `2d74c27`，不冒充本轮页面改动的再次部署实验。[全栈原始报告](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json)
 
 **新增外部真实接入：** GPT Researcher 固定资料研究、Browser Use 真实 Chromium 操作及独立 SQLite 状态核验已运行，共用评测核心且项目隔离。事实/引用评分仍属未校准开发诊断，完整轨迹及正式业务验收仍待补齐。[历史接入结果](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
 

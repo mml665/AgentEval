@@ -1,10 +1,12 @@
 # 统一当前验收状态
 
+最新功能交付代码 **`a05ed63`** 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：**288 项 Python、30 项浏览器及 PostgreSQL/Redis**。真实 Career 组件新复测和归档恢复单独留证；文档随后提交，不能计作另一次真实运行。
+
 最新产品体验整改已经完成默认摘要表、实际任务分层、Agent/Judge 调用分组和独立终态三种证据状态，并把逐用例复核、问题、固定回归版本、真实新运行及比较验证写入正式数据库。Career 真实历史 BM25 失败以新运行 `5e863878` 复测通过；演示意见带自动化来源，不计独立人工验收。此前本机原型继续保留明确标识。[交付、截图与剩余限制](P1_PRODUCT_EXPERIENCE_REVIEW_2026-12-03.md)
 
 原型文档中的“正式接线待开发”是当时阶段状态，已由本轮逐用例路径更新；跨用例连续盲评、两人独立人工校准及完整业务验收仍未交付/验收。
 
-核心交付代码 `18eab70` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 全部通过：279 项 Python、25 项浏览器及 PostgreSQL/Redis 集成检查。随后仅将 insufficient 状态文案改为“证据不足”，构建及两项发现／管理员配置页面专项再次通过。
+历史核心交付代码 `18eab70` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 全部通过：279 项 Python、25 项浏览器及 PostgreSQL/Redis 集成检查。随后仅将 insufficient 状态文案改为“证据不足”，构建及两项发现／管理员配置页面专项再次通过。
 
 新增 [接入发现与复测产品闭环](PRODUCT_DISCOVERY_DELIVERY_2026-12-03.md)：已完成页面开发与自动走查，实际 Career 页面复测 5 条通过；独立新用户的五步最小验收仍待执行。环境、来源、人工复核及证据边界已显式展示，正式业务结论不变。
 
