@@ -22,6 +22,7 @@ def snapshot(session, run, settings=None):
     agent = session.get(Agent, agent_version.agent_id)
     benchmark = session.get(BenchmarkVersion, run.benchmark_version_id)
     profile = session.get(ProfileVersion, run.profile_version_id)
+    from agenteval.discovery import provenance
     judge = {"endpoint": settings.judge_endpoint, "model": settings.judge_model,
              "prompt_version": "judge-1.0", "max_calls": settings.judge_max_calls}
     if settings.judge_enable_thinking is not None:
@@ -38,6 +39,7 @@ def snapshot(session, run, settings=None):
         "environment": {"python": sys.version.split()[0], "platform": platform.system()},
         "reproducibility": "limited", "execution_mode": settings.execution_mode,
         "judge": judge,
+        "product_context": session.info.get("product_context") or {"source": session.info.get("product_source") or provenance(settings, benchmark.id, session), "stage": "development", "human_review": "pending"},
     }
 
 

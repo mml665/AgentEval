@@ -14,7 +14,7 @@ TOKEN = "test-token-for-local-tests-only"
 
 @pytest.fixture
 def client(tmp_path):
-    app = create_app(Settings(database_url=f"sqlite:///{(tmp_path / 'test.db').as_posix()}", api_token=TOKEN))
+    app = create_app(Settings(database_url=f"sqlite:///{(tmp_path / 'test.db').as_posix()}", api_token=TOKEN, environment_root=str(tmp_path / 'environments')))
     Base.metadata.create_all(app.state.engine)
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as client:
         yield client

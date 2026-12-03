@@ -15,6 +15,14 @@ async function fixture(post: (path:string,body:unknown) => Promise<any>, name:st
   return {project,agent,av,av2,bm,bv,profile,run};
 }
 
+async function openTechnical(page: Page) {
+  const section=page.locator('details.technical-records');
+  await section.waitFor();
+  if (!(await section.getAttribute('open'))) {
+    if (!(await section.evaluate(e => (e as HTMLDetailsElement).open))) await section.locator(':scope > summary').click();
+  }
+}
+
 async function login(page: Page) {
   await page.goto('/');
   await page.getByLabel('访问令牌', { exact: true }).fill(token);
@@ -45,11 +53,13 @@ test('login rejects invalid token, then completes real evaluation, evidence and 
   await page.getByLabel('关闭弹窗').click();
   await page.getByRole('link', { name: '评测任务', exact: false }).click();
   await page.getByRole('link', { name: 'Order Assistant · v2.0', exact: true }).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   await expect(page.getByRole('heading', { name: '专项评分与观测覆盖' })).toBeVisible();
   await expect(page.getByText('仅验证输出与声明的过程观测；未独立核验业务环境状态。')).toBeVisible();
   await page.getByLabel('用例结果筛选').selectOption('bad');
   await expect(page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '用例执行结果' }) }).locator('tbody tr')).toHaveCount(1);
+  await openTechnical(page);
   await page.getByRole('button', { name: '查看证据' }).click();
   await expect(page.getByRole('region', { name: '观测通道覆盖' })).toContainText('模型请求');
   await expect(page.getByRole('region', { name: '观测通道覆盖' })).toContainText('浏览器动作');
@@ -136,6 +146,7 @@ test('manual configuration publishes resources and creates a preflighted evaluat
   await page.getByRole('button', { name: '预检并核对配置' }).click();
   await expect(page.getByRole('heading', { name: '提交前配置确认' })).toBeVisible();
   await page.getByRole('button', { name: '执行复用评测' }).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   await expect(page.locator('.metric-card').filter({ hasText: '任务成功率' }).locator('strong')).toHaveText('100%', { timeout: 40000 });
   await expect(page.getByRole('heading', { name: '投递与执行保护' })).toBeVisible();
@@ -161,8 +172,10 @@ test('health, standalone component, trace timeline, export and pagination work t
   await expect(page.locator('.metric-card').filter({ hasText: '执行就绪' }).locator('strong')).toHaveText('就绪');
   await page.getByRole('link', { name: '组件评测', exact: true }).click();
   await page.getByRole('button', { name: '运行组件示例' }).first().click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   await expect(page.locator('.metric-card').filter({ hasText: '任务成功率' }).locator('strong')).toHaveText('100%');
+  await openTechnical(page);
   await page.getByRole('button', { name: '查看证据' }).first().click();
   await expect(page.getByRole('heading', { name: '执行链路与时间线' })).toBeVisible();
   await expect(page.locator('.span-row')).toHaveCount(2);
@@ -228,10 +241,12 @@ test('independent state evidence rejects a false success claim and is inspectabl
   await page.getByLabel('当前项目', { exact: true }).selectOption(project.id);
   await page.getByRole('link', { name: '评测任务', exact: true }).click();
   await page.getByRole('link', { name: `查看任务 ${run.id.slice(0,8)}`, exact: true }).click();
+  await openTechnical(page);
   await expect(page.getByText('已使用独立环境状态快照评分；快照在环境重置前保存。')).toBeVisible();
   const table = page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '专项评分与观测覆盖' }) });
   await expect(table.locator('tr').filter({ hasText: 'state_assertion' })).toContainText('0%');
   await expect(table.locator('tr').filter({ hasText: 'exact_match' })).toContainText('100%');
+  await openTechnical(page);
   await page.getByRole('button', { name: '查看证据' }).click();
   await expect(page.getByRole('dialog')).toContainText('答案符合预期，但独立状态未出现预期退款记录。');
   await page.getByRole('dialog').getByText('最终输出与独立环境快照（原始数据）', { exact: true }).click();
@@ -250,6 +265,7 @@ test('guided evaluation diagnoses false success, tracks repair, verifies retest 
   }
   await login(page);
   await page.getByRole('link', { name: '开始评测', exact: true }).click();
+  await page.getByRole('link', { name: '接入自己的 Agent', exact: true }).click();
   await page.getByLabel('Agent 名称', { exact: true }).fill('向导退款反例');
   await page.getByLabel('部署插件').selectOption('example.refund.liar');
   await page.getByRole('button', { name: '校验接入并继续' }).click();
@@ -261,6 +277,7 @@ test('guided evaluation diagnoses false success, tracks repair, verifies retest 
   await page.getByRole('button', { name: '预检并核对配置' }).click();
   await expect(page.getByRole('heading', { name: '提交前配置确认' })).toBeVisible();
   await page.getByRole('button', { name: '执行评测并查看分析' }).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   const runId = new URL(page.url()).hash.split('?')[0].split('/')[2];
   const runResponse = await request.get(`/api/v1/evaluations/${runId}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -317,6 +334,7 @@ test('guided setup fits mobile viewport without requiring resource terminology',
   await login(page);
   await page.getByLabel('打开导航').click();
   await page.getByRole('link', { name: '开始评测', exact: true }).click();
+  await page.getByRole('link', { name: '接入自己的 Agent', exact: true }).click();
   await expect(page.getByRole('heading', { name: '三步开始评测' })).toBeVisible();
   await expect.poll(() => page.locator('aside.sidebar').evaluate(e => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
@@ -431,6 +449,7 @@ test('team task query searches all pages, preserves URL context, rejects stale r
     await route.fulfill({ response, json: data });
   });
   await page.getByRole('button', { name: '刷新任务', exact: true }).click();
+  await openTechnical(page);
   await expect(page.getByText('证据未形成有效判定', { exact: true })).toBeVisible();
   await expect(page.getByText('全部必需项通过', { exact: true })).toHaveCount(0);
   await expect(page.locator('.metric-card').filter({ hasText: '任务成功率' }).locator('strong')).toHaveText('—');
@@ -648,6 +667,7 @@ test('protected views keep secrets hidden, policy UI versions settings, and orig
   await page.getByLabel('当前项目', { exact: true }).selectOption(project.id);
   await page.goto(`/#/runs/${run.id}?project_id=${project.id}`);
   const panel = page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '受审计的原始证据', exact: true }) });
+  await openTechnical(page);
   await expect(panel).toBeVisible();
   await expect(page.locator('body')).not.toContainText(secret);
   await panel.getByText('按授权读取原文（需理由）', { exact: true }).click();
@@ -694,6 +714,7 @@ test('copy evaluation, private draft restoration and lost response recovery crea
   await page.getByRole('button',{name:'恢复我的草稿',exact:true}).click();
   await expect(page.getByRole('heading',{name:'提交结果尚未确认'})).toBeVisible();
   await page.getByRole('button',{name:'查询原请求结果',exact:true}).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading',{name:'用例执行结果'})).toBeVisible();
   expect(new URL(page.url()).hash.split('?')[0]).toBe(`/runs/${committed}`.replace('/runs/','#/runs/'));
   const list=await (await request.get(`/api/v1/evaluations?project_id=${f.project.id}`,{headers})).json();
@@ -821,6 +842,7 @@ test('historical detail and tracking pin the selected run and batch across navig
   await page.goto(`/#/runs/${old.id}?project_id=${f.project.id}`);
   await page.getByLabel('访问令牌', { exact: true }).fill(token);
   await page.getByRole('button', { name: '进入工作台' }).click();
+  await openTechnical(page);
   await expect(page.getByLabel('评分批次', { exact: true })).toHaveValue(oldSecond.id);
   await expect.poll(() => scope().get('candidate_run_id')).toBe(old.id);
   await expect.poll(() => scope().get('candidate_batch_id')).toBe(oldSecond.id);
@@ -899,6 +921,7 @@ test('a restored pending draft can query a missing receipt and retry the identic
   const retry = page.waitForRequest(r => r.url().endsWith('/api/v1/onboarding/reuse') && r.method() === 'POST');
   await page.getByRole('button', { name: '按原请求重试' }).click();
   expect((await retry).postDataJSON()).toEqual(original);
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   const list = await (await request.get(`/api/v1/evaluations?project_id=${f.project.id}`, { headers })).json();
   expect(list.total).toBe(2);
@@ -935,6 +958,7 @@ test('first-project recovery can query and retry before a project ID exists', as
   await page.getByRole('button', { name: '按原请求重试' }).click();
   await expect(page.getByRole('button', { name: '查询原请求结果' })).toBeEnabled();
   await page.getByRole('button', { name: '查询原请求结果' }).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   expect(new URL(page.url()).hash.split('?')[0]).toBe(`#/runs/${committed}`);
 });
@@ -995,6 +1019,7 @@ test('core workflows pass accessibility scans and support keyboard navigation', 
     await scan(title);
   }
   await page.goto(`/#/runs/${f.run.id}?project_id=${f.project.id}`);
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
   await scan('运行详情');
   const inspect = page.getByRole('button', { name: '查看证据', exact: true });
@@ -1111,7 +1136,7 @@ test('scoring templates keep invalid schema text and show the actual grading met
     expect(response.ok(), await response.text()).toBeTruthy();
     return response.json();
   }, '评分模板项目');
-  await page.goto(`/#/start?project_id=${f.project.id}`);
+  await page.goto(`/#/start?project_id=${f.project.id}&mode=new`);
   await page.getByLabel('访问令牌').fill(token);
   await page.getByRole('button', { name: '进入工作台' }).click();
   // Initial project loading remounts the wizard. Choose the plugin only after
@@ -1136,5 +1161,6 @@ test('scoring templates keep invalid schema text and show the actual grading met
   await page.getByRole('button', { name: '预检并核对配置' }).click();
   await expect(page.getByText(/评分项 answer（json_schema）/)).toBeVisible();
   await page.getByRole('button', { name: '执行评测并查看分析' }).click();
+  await openTechnical(page);
   await expect(page.getByRole('heading', { name: '用例执行结果' })).toBeVisible();
 });

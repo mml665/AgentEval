@@ -19,6 +19,8 @@ actor_context = ContextVar("http_actor", default=None)
 MUTATING_EVENTS = {"developer_update", "scope_changed", "bulk_confirm", "bulk_ignore", "bulk_merge", "bulk_assign",
     "retest_started", "retest", "promoted_to_regression"}
 SCOPED_ROUTES = {
+    "/connected-agents/{entry_id}/check", "/connected-agents/{entry_id}/retest-preview", "/connected-agents/retest",
+    "/evaluations/{run_id}/story", "/benchmark-versions/{version_id}/source",
     "/quality/scope-options/{project_id}", "/quality/scope-selection/{project_id}",
     "/quality/notifications/{project_id}", "/quality/trends/{project_id}", "/quality/ci-gate",
     "/workspace-versions/{project_id}", "/onboarding/probe",
@@ -195,7 +197,7 @@ class Security:
             raise HTTPException(403, detail={"code": "PASSWORD_CHANGE_REQUIRED"})
         body = await request.json() if write and request.headers.get("content-type", "").startswith("application/json") else {}
         if not isinstance(body, dict): body = {}
-        public_metadata = {"/capabilities", "/evaluators", "/environments", "/components", "/onboarding/options", "/openapi.json"}
+        public_metadata = {"/capabilities", "/evaluators", "/environments", "/components", "/onboarding/options", "/openapi.json", "/workspace-context", "/connected-agents"}
         administrative = route.startswith(("/team/users", "/team/machines", "/team/audit", "/operations/")) or route == "/projects" and write
         administrative |= route == "/quality/policy/{project_id}" and write
         administrative |= route.startswith("/team/members") and write
@@ -228,7 +230,7 @@ class Security:
                     if data.get(key):
                         if not isinstance(data[key], str) or len(data[key]) > 128: raise HTTPException(422, detail={"code": "INVALID_RESOURCE_ID"})
                         project_ids |= self.project_for(session, model, data[key])
-            if route in ("/benchmark-versions/{version_id}/cases", "/benchmark-versions/{version_id}/diff"): project_ids |= self.project_for(session, BenchmarkVersion, request.path_params["version_id"])
+            if route in ("/benchmark-versions/{version_id}/cases", "/benchmark-versions/{version_id}/diff", "/benchmark-versions/{version_id}/source"): project_ids |= self.project_for(session, BenchmarkVersion, request.path_params["version_id"])
             if route == "/traces/{trace_id}":
                 execution = session.scalar(select(Execution).where(Execution.trace_id == request.path_params["trace_id"]))
                 if not execution: raise HTTPException(404, detail={"code": "NOT_FOUND"})

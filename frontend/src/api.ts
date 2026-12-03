@@ -106,7 +106,7 @@ export function createAPI(token: string, unauthorized: () => void, csrf = '') {
     anchor.download = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') || '')?.[1] || 'agenteval-report.json';
     anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  return { download, get: <T,>(path: string) => request<T>(path), post: <T,>(path: string, body?: unknown) => request<T>(path, body, 'POST'), all };
+  return { download, get: <T,>(path: string) => request<T>(path), post: <T,>(path: string, body?: unknown) => request<T>(path, body, 'POST'), put: <T,>(path: string, body?: unknown) => request<T>(path, body, 'PUT'), all };
 }
 export type API = ReturnType<typeof createAPI>;
 

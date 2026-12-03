@@ -55,6 +55,20 @@ def register(client, reference_root):
             focused = post(f"benchmarks/{benchmark['id']}/versions", {'version':'focused-regression-1','cases':cases[:1]})
             result[name]['focused_baseline'] = {**body,'agent_version_id':baseline['id'],'benchmark_version_id':focused['id']}
             result[name]['focused_candidate'] = {**body,'benchmark_version_id':focused['id']}
+    names = {'career': ('Career', '岗位匹配、履历事实与公开文档检索'),
+             'researcher': ('GPT Researcher', '公开资料研究、事实与引用支持核验'),
+             'browser': ('Browser Use', '浏览器岗位筛选、详情查看与保存核验')}
+    sources = {'career': ['public', 'constructed'], 'researcher': ['public', 'constructed'], 'browser': ['constructed']}
+    directory = {'environment': 'acceptance', 'label': '验收环境',
+        'switches': [{'label': '日常环境', 'url': 'http://127.0.0.1:8010/#/connected-agents'}],
+        'agents': [{'id': name, 'name': names[name][0], 'purpose': names[name][1],
+            'project_id': row['project_id'], **row['candidate'],
+            'impact': '隔离测试环境中执行；浏览器会写入随机会话下的构造保存记录，独立读取终态并按执行范围清理。' if name == 'browser' else '使用公开资料和隔离构造数据；Career 会在隔离数据库中准备测试履历和岗位，研究任务可能联网。不会访问生产业务数据。',
+            'source': {'kinds': sources[name], 'details': '公开 FastAPI 固定版本资料与人工编写的开发任务/预期；岗位、履历、冲突来源和网页操作场景为构造数据，未经过独立人工冻结。' if name != 'browser' else '真实浏览器操作隔离 HTML/SQLite 站点；网页、岗位及预期保存记录均为构造测试数据，不是生产业务。',
+                'urls': ['https://github.com/fastapi/fastapi/tree/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs'] if name != 'browser' else []}}
+            for name, row in result.items()]}
+    current = client.get('/api/v1/operations/workspace-config').raise_for_status().json()
+    client.put('/api/v1/operations/workspace-config', json={'configuration': directory, 'revision': current['revision']}).raise_for_status()
     return result
 
 

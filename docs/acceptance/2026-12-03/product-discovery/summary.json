@@ -1,0 +1,21 @@
+{
+  "scope": "Product workflow automated validation; human novice and formal business acceptance pending",
+  "model": "qwen3.8-max",
+  "career_retest_run_id": "8e8a6064-b5db-4243-9c77-430bdbc10391",
+  "career_counts": {
+    "passed": 5,
+    "failed": 0,
+    "unknown": 0,
+    "excluded": 0
+  },
+  "test_scope_note": "The five Career executions repeat existing tasks; not five new independent business samples.",
+  "artifact_sha256": {
+    "agents.png": "7acc81aa56b46634de0787bfdc401ad13e4bd463558a7c64af8b4f393846251c",
+    "career-retest.json.gz": "f9f07c6e6d3b67b91a4a5480366e23675caf7ca68c646614386233cfa02a5760",
+    "career-story.json": "5115fae8a843b979cbdc72df026b5ac2fba12f912c3f3b786d43eb462fe2fa46",
+    "daily.png": "b6064e0a087f8643de2d260f506bf435b00af48c243815124d853505d415d105",
+    "report.json": "e20633a9672c7b13da197a6442bfb8838d4a6754d78126375cacee85a937e457",
+    "result-evidence.png": "a65768f4e2ede093cfb723b70016eb55ff6d5c4f587a9a3d495f848be66ca1a1",
+    "retest-confirmation.png": "77ffc869143f091a2b4123c6731ac79fb7f729ce4c0f07e6a300bb2c966866bf"
+  }
+}

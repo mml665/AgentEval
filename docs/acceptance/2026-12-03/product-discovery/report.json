@@ -1,0 +1,25 @@
+{
+  "scope": "Automated product flow on existing real SDK data; not an independent user usability study",
+  "agent_names": [
+    "Career",
+    "GPT Researcher",
+    "Browser Use"
+  ],
+  "existing_run_url": "http://127.0.0.1:8011/#/runs/c2db865b-6054-4cb8-9b10-9214a5e1589f?project_id=6c02a621-20cf-4b19-b299-6484dd09bc65&agent_id=4e22cc8e-e088-457b-adab-869a4c42d1ae&candidate_version_id=4cfe6b86-270e-474c-ab8e-b1750c67254e&baseline_version_id=&benchmark_version_id=0a460e29-47fd-41fe-a684-572f132c4d03&candidate_run_id=c2db865b-6054-4cb8-9b10-9214a5e1589f&baseline_run_id=&candidate_batch_id=b654d922-39e0-4ec9-b36a-f4d03c5d5399&baseline_batch_id=&scope=1&grading_batch_id=b654d922-39e0-4ec9-b36a-f4d03c5d5399",
+  "cost_and_impact_previewed": true,
+  "retest_run_id": "8e8a6064-b5db-4243-9c77-430bdbc10391",
+  "result": {
+    "execution": "completed",
+    "grading": "completed",
+    "counts": {
+      "passed": 5,
+      "failed": 0,
+      "unknown": 0,
+      "excluded": 0
+    }
+  },
+  "browser_errors": [],
+  "status": "passed",
+  "execution_source_note": "UI smoke used a development worktree. Existing SDK run retains its original model/source; subsequent metadata and administrator UI refinements are covered separately by final CI. No immutable final-code execution claim.",
+  "independent_novice_user_acceptance": "pending; automated navigation does not replace an uninvolved participant"
+}

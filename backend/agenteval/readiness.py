@@ -116,6 +116,7 @@ def install(router, settings, sessions, database, get, serialize, create_run, he
                 session.add(TestCase(benchmark_version_id=bv.id, case_key=case["case_key"], definition=case))
             runs = []
             session.info["defer_run_commit"] = True
+            session.info["product_source"] = {"kinds": ["constructed"], "details": "平台离线订单示例：构造订单、确定性本地插件与开发标签；不调用真实模型，不是外部 Agent 业务验收。", "urls": []}
             try:
                 for n in (1, 2):
                     config = {"plugin_id": f"example.order.v{n}"}
@@ -127,6 +128,7 @@ def install(router, settings, sessions, database, get, serialize, create_run, he
                         profile_version_id=pv.id), tasks, None, session))
             finally:
                 session.info.pop("defer_run_commit", None)
+                session.info.pop("product_source", None)
             workspace = SampleWorkspace(owner_key=owner, project_id=project.id,
                 resources={"agent_id": agent.id, "benchmark_version_id": bv.id, "run_ids": [r["id"] for r in runs]})
             session.add(workspace)

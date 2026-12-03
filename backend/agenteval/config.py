@@ -42,6 +42,7 @@ class Settings:
     judge_max_micro_usd: int = field(default_factory=lambda: int(os.getenv("AGENTEVAL_JUDGE_MAX_MICRO_USD", "0")))
     judge_reserve_input_tokens: int = field(default_factory=lambda: int(os.getenv("AGENTEVAL_JUDGE_RESERVE_INPUT_TOKENS", "65536")))
     environment_root: str = field(default_factory=lambda: os.getenv("AGENTEVAL_ENVIRONMENT_ROOT", "./data/environments"))
+    workspace_config_path: str = field(default_factory=lambda: os.getenv("AGENTEVAL_WORKSPACE_CONFIG_PATH", ""))
 
     def __post_init__(self):
         if self.judge_enable_thinking is not None and type(self.judge_enable_thinking) is not bool:

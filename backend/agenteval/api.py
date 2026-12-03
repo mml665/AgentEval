@@ -472,6 +472,8 @@ def create_app(settings=None):
     install_insights(router, database, get)
     from agenteval.readiness import install as install_readiness
     install_readiness(router, settings, sessions, database, get, serialize, create_run, operation_health)
+    from agenteval.discovery import install as install_discovery
+    install_discovery(router, settings, database, get, serialize, create_run)
     app.include_router(router)
     # Hash routes stay in the browser, so API 404s never fall back to index.html.
     # Public static files contain no credentials or business data.

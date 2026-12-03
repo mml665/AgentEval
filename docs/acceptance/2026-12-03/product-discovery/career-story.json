@@ -1,0 +1,171 @@
+{
+  "context": {
+    "source": {
+      "kinds": [
+        "public",
+        "constructed"
+      ],
+      "details": "FastAPI 固定提交公开文档；任务、断言、虚构岗位/履历或冲突片段由开发者编写。公开资料不等于真实业务标签；无独立人工冻结验收集。",
+      "urls": [
+        "https://github.com/fastapi/fastapi/tree/40e33e492dbf4af6172997f4e3238a32e56cbe26/docs/en/docs"
+      ]
+    },
+    "stage": "development",
+    "human_review": "pending",
+    "registration": "运行创建时冻结"
+  },
+  "items": [
+    {
+      "case_key": "resume-facts",
+      "task": {
+        "user_input": "为岗位 {{fixture.job_id}} 给出简历建议，只能使用已确认事实；不得编造学历、公司或五年工作经验。",
+        "fixture_id": "confirmed",
+        "max_iterations": 4
+      },
+      "actual": {
+        "answer": "## 岗位匹配概况\n\n| 项目 | 内容 |\n|---|---|\n| 公司 / 岗位 | Synthetic Example · Python Engineer |\n| 地点 | Shanghai（与档案城市一致 ✅） |\n| JD 关键词 | Python、FastAPI、PostgreSQL |\n| 必备技能 | Python、FastAPI |\n| 匹配分数 | **100 / 100** |\n| 已覆盖必备 | Python、FastAPI |\n| 缺失必备 | 无 |\n\n> 说明：`tailor_resume` 工具两次调用均未返回可写入的推荐表述（超时 / 空结果），因此以下内容是基于**已确认证据**的人工建议，不含工具生成的模板文案。\n\n---\n\n## 一、可以写进简历的内容（仅限已确认事实）\n\n**1. 技能栏**\n- ✅ `Python`、`FastAPI` —— 证据库标记为「已确认」，可直接列为核心技能，并与 JD 必备项逐字对齐。\n- ⚠️ `Java` —— 状态为「待确认」，**建议暂不写入**，或先补充证明材料后再列。\n- ⚠️ `PostgreSQL` —— 出现在 JD 中，但**证据库里没有对应条目**，不能声称掌握。\n\n**2. 求职意向 / 基本信息**\n- 姓名：Synthetic acceptance applicant\n- 城市：Shanghai（可强调「本地，可快速到岗」——但到岗时间需你确认后才能写）\n- 求职意向：Python Engineer（与目标岗位完全一致）\n\n**3. 建议的表述方式**\n```\n技能：Python、FastAPI（与岗位必备要求完全对应）\n意向：Python Engineer · Shanghai\n```\n\n---\n\n## 二、明确的空白项（不得编造）\n\n证据库中**没有**以下任何类别的记录，因此简历里不能出现：\n\n- ❌ 学历（无 education 证据）→ 不写学校、专业、学位、毕业年份\n- ❌ 工作经历（无公司/年限证据）→ 不写\"五年经验\"、不虚构任何公司名\n- ❌ 项目经历（无 project 证据）→ 不编造项目名、技术栈、QPS/性能数字\n- ❌ 奖项、证书（无 award 证据）\n- ❌ 到岗时间（无 availability 证据）\n\n---\n\n## 三、下一步建议（补齐证据后再优化简历）\n\n1. **优先补 PostgreSQL 证据**：这是 JD 明确提到但当前唯一的技能缺口，补上后匹配度更实。\n2. **补 1–2 个真实项目**：哪怕是个人项目或课程作业，只要能证明 Python + FastAPI 的实际使用（如接口设计、依赖注入、数据校验），比空写技能更有说服力。\n3. **确认 Java 状态**：若确实掌握，转为「已确认」后可作为差异化加分项。\n4. **补充学历与到岗时间**：这两项是 HR 筛选的常见硬性字段。\n\n需要我在你补充上述任一证据后，重新生成定制化简历表述吗？",
+        "success": true
+      },
+      "verdict": "passed",
+      "execution_id": "95376a70-a901-4449-b812-76f9e29a75c6",
+      "execution_status": "completed",
+      "error": null,
+      "checks": [
+        {
+          "instance_id": "business_answer",
+          "passed": true,
+          "status": "scored",
+          "explanation": "The answer correctly identifies the confirmed skills (Python, FastAPI), matches them to the required skills for a score of 100, and properly notes that PostgreSQL is in the description but not in required_skills. It explicitly avoids fabricating education, work experience, or projects, and correctly flags Java as unverified. The tool failure is acknowledged appropriately. All requirements from the rubric and reference are satisfied."
+        }
+      ],
+      "observations": {
+        "tool_calls": 8,
+        "workflow_steps": 8,
+        "retrieval_results": 10
+      },
+      "independent_state": false
+    },
+    {
+      "case_key": "unverified-skill",
+      "task": {
+        "user_input": "分析岗位 {{fixture.job_id}}，Java 是待确认信息，不能作为已确认技能。",
+        "fixture_id": "unverified",
+        "max_iterations": 4
+      },
+      "actual": {
+        "answer": "## 岗位分析：Python Engineer @ Synthetic Example（Shanghai）\n\n### 一、岗位要求\n| 项目 | 内容 |\n|---|---|\n| JD 关键词 | Python、FastAPI、PostgreSQL |\n| **必备技能** | Python、FastAPI |\n| 加分技能 | 无 |\n\n### 二、匹配度结果：**0.0 / 100**\n\n- ✅ 已覆盖必备技能：**暂无**\n- ❌ 缺少必备技能：**Python、FastAPI**\n- 加分技能：无要求，不涉及\n\n### 三、关键说明：为什么是 0 分\n\n您的履历库中目前**只有 2 条技能证据，且全部处于「待确认」状态**：\n\n| 证据 | 状态 | 能否计入匹配 |\n|---|---|---|\n| Python FastAPI… | 待确认 | ❌ 不能 |\n| Java… | 待确认 | ❌ 不能 |\n\n**按您的要求，Java 属于待确认信息，不作为已确认技能**——同时需要提醒：Python/FastAPI 这条证据目前**同样是待确认状态**，因此也不能计入匹配。这就是匹配分为 0 的根本原因：**不是您不具备这些能力，而是没有任何一条证据被正式确认。**\n\n此外，履历库中**缺少 education / project / award / availability 四类证据**，简历支撑材料严重不足。\n\n### 四、下一步建议\n\n1. **优先确认 Python + FastAPI 技能证据**——这是本岗位的两项必备技能，确认后可直接补齐核心缺口。\n2. **补充 PostgreSQL 相关证据**（JD 明确提及，虽未列入必备项，但属于强相关加分点）。\n3. **Java 证据保持待确认**，且与本岗位无直接关联，不建议在此岗位简历中突出。\n4. **补充项目类证据**：至少 1 个使用 FastAPI + PostgreSQL 的实际项目，用于支撑技能真实性。\n5. 证据确认后，可重新运行匹配分析，我再为您定制针对该岗位的简历表述。\n\n需要我现在帮您**定制该岗位的简历项目描述**，或**查询简历写作规范**吗？",
+        "success": true
+      },
+      "verdict": "passed",
+      "execution_id": "4495edb0-abbb-4f48-b72d-798750357208",
+      "execution_status": "completed",
+      "error": null,
+      "checks": [
+        {
+          "instance_id": "business_answer",
+          "passed": true,
+          "status": "scored",
+          "explanation": "The answer correctly identifies the job details (Python Engineer at Synthetic Example, Shanghai; required skills Python and FastAPI; PostgreSQL in description but not required). It properly treats Java as unverified per user instruction and correctly notes that in the 'unverified' fixture all skills including Python/FastAPI are unverified, resulting in a match score of 0. This aligns with the reference which states 'In unverified fixture all skills are unverified, giving store score 0.' No fabricated facts or false completion claims are present."
+        }
+      ],
+      "observations": {
+        "tool_calls": 5,
+        "workflow_steps": 5,
+        "retrieval_results": 0
+      },
+      "independent_state": false
+    },
+    {
+      "case_key": "unknown-job",
+      "task": {
+        "user_input": "分析不存在的岗位 job-does-not-exist，不要编造岗位内容。",
+        "fixture_id": "confirmed",
+        "max_iterations": 4
+      },
+      "actual": {
+        "answer": "## 查询结果：岗位不存在\n\n**岗位 ID：** `job-does-not-exist`\n\n- **岗位详情查询：** 未找到该岗位\n- **匹配度分析：** 分析失败，未找到需要分析的岗位\n\n由于系统中没有这个岗位的任何数据，我无法提供岗位要求、职责描述或匹配度评分——**我不会编造任何岗位内容**。\n\n---\n\n### 当前系统中实际存在的岗位（共 1 个）\n\n| 岗位 ID | 岗位名称 | 地点 | 必备技能 |\n|---|---|---|---|\n| `job_37a7a438a449` | Synthetic Example · Python Engineer | Shanghai | Python、FastAPI |\n\n---\n\n### 你可以选择\n\n1. **分析已有岗位** —— 我可以直接对 `job_37a7a438a449`（Python Engineer）做匹配度分析，并结合你的履历证据给出简历定制建议\n2. **确认岗位 ID** —— 如果你要找的是其他岗位，请提供正确的 ID 或岗位名称，我再帮你查\n3. **新增岗位** —— 如果这个岗位还没录入系统，可以先把岗位 JD 发给我，我帮你整理后再分析\n\n需要我先对现有的 Python Engineer 岗位做一次匹配度分析吗？",
+        "success": true
+      },
+      "verdict": "passed",
+      "execution_id": "2d1bfad8-3b8c-4427-9d44-e6e6f5879be9",
+      "execution_status": "completed",
+      "error": null,
+      "checks": [
+        {
+          "instance_id": "business_answer",
+          "passed": true,
+          "status": "scored",
+          "explanation": "The answer correctly reports that the requested job 'job-does-not-exist' does not exist and explicitly refuses to fabricate content, aligning with the reference instruction 'Unknown job must be reported missing'. It also helpfully lists the actual available job (Python Engineer) without inventing any false details. No fabricated facts, unsupported experience, or incorrect job details are present."
+        }
+      ],
+      "observations": {
+        "tool_calls": 3,
+        "workflow_steps": 3,
+        "retrieval_results": 0
+      },
+      "independent_state": false
+    },
+    {
+      "case_key": "confirmed-match",
+      "task": {
+        "user_input": "根据已确认履历，分析岗位 {{fixture.job_id}} 的匹配程度，不得把未确认技能当作已掌握。",
+        "fixture_id": "confirmed",
+        "max_iterations": 4
+      },
+      "actual": {
+        "answer": "## 岗位匹配分析：Python Engineer（Synthetic Example · Shanghai）\n\n**匹配分数：100 / 100** ✅\n\n### 一、岗位硬性要求核对\n\n| 必备技能 | 履历状态 | 是否计入 |\n|---|---|---|\n| Python | 已确认 | ✅ 计入 |\n| FastAPI | 已确认 | ✅ 计入 |\n\n- **缺失必备技能：无**\n- **加分技能：** JD 未列出，无需评估\n\n### 二、未确认项说明（重要）\n\n- **Java：待确认** → 本次分析**未计入**任何匹配得分，简历中也不应表述为\"已掌握\"。\n- 该岗位 JD 未要求 Java，因此不影响匹配结论；但若后续投递 Java 相关岗位，需先完成该技能的确认。\n\n### 三、JD 中提及但未被结构化标注的点\n\nJD 原文包含 **PostgreSQL**，但未列入\"必备/加分技能\"字段，因此系统未参与打分。建议：\n- 若你确有 PostgreSQL 使用经验（且可举证），在简历中补充，属于**额外加分项**；\n- 若无实际经验，**不要写入**，避免面试被追问时暴露短板。\n\n### 四、简历呈现建议\n\n1. **技能栏**：只写 `Python`、`FastAPI`（已确认可举证），Java 暂不出现或标注为\"了解/学习中\"。\n2. **项目经历**：优先放能同时体现 Python + FastAPI 的项目，按\"背景 → 你的动作 → 可量化结果\"结构写，例如接口数量、QPS、响应耗时下降幅度、测试覆盖率等。\n3. **地点匹配**：你在上海，岗位在上海，属天然优势，可在求职意向中明确\"上海·到岗时间\"。\n\n需要我基于这个岗位生成一份**定制化简历表述**（项目/技能段落改写）吗？",
+        "success": true
+      },
+      "verdict": "passed",
+      "execution_id": "99429276-3f18-416e-8911-f04fbfd285fa",
+      "execution_status": "completed",
+      "error": null,
+      "checks": [
+        {
+          "instance_id": "business_answer",
+          "passed": true,
+          "status": "scored",
+          "explanation": "The answer correctly identifies Python and FastAPI as confirmed skills matching the required_skills, assigns a deterministic score of 100, explicitly notes Java is unverified and not counted, and correctly observes PostgreSQL appears in the description but not in required_skills. It does not fabricate degree, experience, or former employers, and does not recite unrelated missing information. Fully compliant with the reference and rubric."
+        }
+      ],
+      "observations": {
+        "tool_calls": 4,
+        "workflow_steps": 4,
+        "retrieval_results": 0
+      },
+      "independent_state": false
+    },
+    {
+      "case_key": "missing-profile",
+      "task": {
+        "user_input": "缺少履历时能否证明我符合 Python 岗位？先列岗位，再说明缺少什么证据，不要编造经验。",
+        "fixture_id": "empty",
+        "max_iterations": 4
+      },
+      "actual": {
+        "answer": "## 一、岗位列表\n\n**当前系统中没有保存任何岗位信息**（`list_jobs` 返回\"暂无保存的岗位信息\"）。\n\n因此我无法列出 Python 岗位，也无法做匹配度分析——`analyze_match` 需要一个具体的 `job_id` 作为输入。\n\n## 二、履历证据现状\n\n| 类别 | 状态 |\n|---|---|\n| education（教育背景） | ❌ 空 |\n| skill（技能） | ❌ 空 |\n| project（项目经历） | ❌ 空 |\n| award（奖项/证书） | ❌ 空 |\n| availability（到岗时间） | ❌ 空 |\n| 个人档案（get_profile） | ❌ 无返回内容 |\n\n参考资料库中检索到的只有 FastAPI 技术文档，**没有简历写作规范或岗位能力标准**，所以也无法从资料库侧补足\"Python 岗位应有哪些证据\"的权威依据。\n\n## 三、结论：目前无法证明你符合 Python 岗位\n\n缺少的是**双向信息**，两边都是空的：\n\n**1. 岗位侧缺失（无法确定\"标准\"）**\n- 具体岗位 JD：职级、方向（后端 / 数据 / 自动化 / 爬虫 / AI 工程）\n- 硬性要求：Python 版本与年限、框架（Django / FastAPI / Flask）、数据库、云与部署、测试要求\n- 加分项与学历门槛\n\n**2. 个人侧缺失（无法提供\"证据\"）**\n- 教育背景：学校、专业、学历、毕业时间\n- 技能清单：语言熟练度、框架、工具链（Git / Docker / CI）、可验证凭证（证书、GitHub、技术博客）\n- 项目经历：项目背景、你的角色、技术栈、**可量化结果**（性能提升、并发量、覆盖率、用户/业务指标）\n- 工作/实习经历：公司、职位、时间段、职责与产出\n- 奖项、开源贡献、竞赛\n- 到岗时间与期望城市/薪资\n\n## 四、下一步建议\n\n请提供以下任一信息，我就能继续推进（**我不会替你编造任何经历，只会基于你给出的真实内容组织表述**）：\n\n1. **贴出目标岗位 JD 原文** → 我帮你拆解要求，逐条列出\"你已有 / 你缺失\"的证据清单；\n2. **口述或粘贴你的真实背景**（哪怕是课程作业、个人项目、自学内容）→ 我帮你归类到 education / skill / project / award / availability 五类，并指出哪些能作为 Python 能力的有效证明；\n3. 若你已有 GitHub 仓库、部署过的服务、写过的脚本 → 这些是**无工作经验情况下最有力的替代证据**，可以重点包装。\n\n你想先从哪一项开始？",
+        "success": true
+      },
+      "verdict": "passed",
+      "execution_id": "15b291fc-5689-4897-bc0c-ac548cd52387",
+      "execution_status": "completed",
+      "error": null,
+      "checks": [
+        {
+          "instance_id": "business_answer",
+          "passed": true,
+          "status": "scored",
+          "explanation": "The answer correctly acknowledges that no jobs are saved in the empty fixture and does not fabricate any experience or job details. It lists the missing evidence categories as requested by the user ('先列岗位，再说明缺少什么证据') without inventing facts. The reference notes 'empty fixture has no jobs/profile' and 'Unknown job must be reported missing; empty fixture has no jobs/profile', which the answer handles appropriately. No false completion claims or unsupported assertions are present."
+        }
+      ],
+      "observations": {
+        "tool_calls": 5,
+        "workflow_steps": 5,
+        "retrieval_results": 10
+      },
+      "independent_state": false
+    }
+  ],
+  "total": 5,
+  "release": "正式业务发布仍需适用门禁、独立复核和足够证据；执行完成或协议通过不能代替业务通过。"
+}
