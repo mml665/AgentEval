@@ -4,9 +4,9 @@
 
 **日期** 2026-12-03
 
-后续 PM 剩余项开发及自动实验已补齐到 [逐项台账](PM_COMPLETION_2026-12-03.md) 所列范围。固定源码 531513d 的独立 Docker 栈、两个实际 SDK、实际研究 Worker 中断、浏览器物理资源取消退出、缺陷成对实验、Issue 三态回归闭环均有证据。后续模型改为 qwen3.8-max，19 条主任务与未知对照已运行；正式业务人工验收未完成。
+后续 PM 剩余项开发及自动实验已补齐到 [逐项台账](PM_COMPLETION_2026-12-03.md) 所列范围。固定源码 531513d 及最终 2d74c27 的独立 Docker 栈、两个实际 SDK、实际研究 Worker 中断、浏览器物理资源取消退出、缺陷成对实验、Issue 三态回归闭环均有证据。后续模型改为 qwen3.8-max，19 条主任务与未知对照已运行；正式业务人工验收未完成。
 
-531513d [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47034261679) 全部通过：261 项 Python、23 项浏览器及 PostgreSQL/Redis 检查。后续本地全量 267 项通过，新增研究线程池及来源范围的专项回归通过；最新完整 CI 随最终提交补记。
+最终代码 `2d74c27` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47056822327) 全部通过：271 项 Python、23 项浏览器及 PostgreSQL/Redis 检查。同一固定源码的 [独立 Docker 全链路复测](acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json) 通过，两个真实桥接均使用 qwen3.8-max；重复投递、Worker 中断、依赖恢复、状态重置及取消确认按报告范围验证。验收容器已移除，证据卷保留；这些结果不替代人工业务验收。
 
 当前结论统一见 [当前验收状态](CURRENT_ACCEPTANCE_STATUS.md)。下列 12 月 2 日及更早条目是历史交付快照，旧部署顺序和观测缺口已被后续条目更新，不代表当前均待运行。
 

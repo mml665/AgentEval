@@ -14,7 +14,8 @@
       "misses": 0,
       "unknown": 1,
       "trigger_failed": 1
-    }
+    },
+    "remote_full_stack_2d74c27": "passed; actual bridges qwen3.8-max; dedicated containers removed, evidence volumes retained"
   },
   "current_model": "qwen3.8-max",
   "qwen_preflight": "passed",
@@ -27,7 +28,9 @@
   },
   "artifact_sha256": {
     "browser-cancellation.json": "605465437b84372afa9655a1536e0fa0d64a0bbe31364911da7b46d59196c309",
+    "channel-coverage.png": "8797c0156f12ef441204494cd4c9ed2329e989863f5393a245f6aac5cf12be55",
     "deepseek-judge-stability.json": "f7ec54b1fabac594926de7ef5c34ca2be3a88d9393ae458607e313b2be94ed21",
+    "FASTAPI_LICENSE.txt": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
     "fault-lab.json": "80277a40c574614d49e16b202d8562c6e00c02268fba2a28b8c63db05bf43c9d",
     "observer-cleanup.json": "d06f24cbfc892839934c9445e3934dd03c5be6df4d87d229c732b3d27439744b",
     "online-before-model-switch.json": "f48fdf963f691015090885fbcfe9b982723bc84b8978e020b4005d2d9aebb3fb",
@@ -37,6 +40,7 @@
     "qwen-online-discovery.json": "703e7360aa1b5619ee9508fa2db5f4404c56f1eed039e7fa7579ce8872164d96",
     "qwen-preflight.json": "b9781fcca3cf281d3ed73edf3b97bfd061d7b8a43507c167aaedf81bdda68c45",
     "research-close-loop.json": "b1dbd98b8691bd3b43a7c095f91d0cd67c65b2d3dd3f0c639c0ceaed3717d4ca",
+    "stack-2d74c27.json": "d83273c6789d26282b968d0d6c4fcbabca3bc3995a0338c697cfff1af96ca55f",
     "stack-531513d.json": "761b45e6a982033ace892cf354ba1d70394690d3276a6d9fcf34521d2f204011",
     "unavailable-observer.json": "61e4d4cd61149efb5da239c3ae147d3b0b9eea96a8b2933f2e16dcc1e88eea3b",
     "workspace-ui.json": "0b4efedfd9becc0a1494e61ab31850e7b26675df295ab02aad7984283cdd9c5a",
@@ -72,5 +76,12 @@
     "scored_ratings": 18,
     "human_agreement": "not_available",
     "not_business_sample_count": true
+  },
+  "verified_code_commit": "2d74c27eeed3a8f26f0059b9dcfa80bdaf220d0b",
+  "ci": {
+    "url": "https://github.com/mml665/AgentEval/actions/runs/47056822327",
+    "python_passed": 271,
+    "browser_passed": 23,
+    "postgres_redis": "passed"
   }
 }

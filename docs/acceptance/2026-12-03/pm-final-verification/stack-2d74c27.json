@@ -1,0 +1,70 @@
+{
+  "commit": "2d74c27eeed3a8f26f0059b9dcfa80bdaf220d0b",
+  "driver_script_sha256": "c3f7633ba3b4d21bb2ec4086e23f3415de23ca87151763ad02b6acf23235429b",
+  "archive_sha256": "5eb49f71e6c096de401406d75473e2845daf06b784464343c99fdc58da3d6e93",
+  "project": "pm-external-548d38de-acceptance",
+  "checks": {
+    "duplicate_delivery_and_reset": {
+      "writes": 1,
+      "reset": "verified"
+    },
+    "worker_interruption": {
+      "platform_verdict": "unknown",
+      "remote_state": "completed",
+      "writes": 1,
+      "automatic_reexecution": false
+    },
+    "dependency_restart": "passed",
+    "cancel_confirmed_no_write": {
+      "state": "cancelled_confirmed",
+      "cleanup_acknowledged": true,
+      "safe_to_retry": false
+    },
+    "real_bridges": [
+      {
+        "agent": "researcher",
+        "model": "qwen3.8-max",
+        "bridge_adapter_sha256": "898a867b4a00467597c864dbc6203bfd2690d1f3d8a238d1aced95fbdac380b5",
+        "source_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+        "run_id": "8ce921b9-cad2-4e8a-920e-fc8fbc724fbc",
+        "execution_id": "0014c25d-fbf1-4e30-a2af-11ddd7062a8c",
+        "platform_execution": "completed",
+        "remote_state": "completed",
+        "independent_state_probe": null,
+        "business_acceptance": "not_evaluated_in_reliability_probe"
+      },
+      {
+        "agent": "browser",
+        "model": "qwen3.8-max",
+        "bridge_adapter_sha256": "898a867b4a00467597c864dbc6203bfd2690d1f3d8a238d1aced95fbdac380b5",
+        "source_revision": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+        "run_id": "49a90cfd-b8e7-4a49-a11d-4e854fa91955",
+        "execution_id": "08248c00-cef8-4282-8442-c38dafc7005f",
+        "platform_execution": "completed",
+        "remote_state": "completed",
+        "independent_state_probe": {
+          "saved": [
+            "fastapi-features.md"
+          ],
+          "written_documents": [
+            "fastapi-features.md"
+          ]
+        },
+        "business_acceptance": "not_evaluated_in_reliability_probe"
+      }
+    ],
+    "real_researcher_worker_interruption": {
+      "platform_verdict": "unknown",
+      "remote_state": "completed",
+      "attempts": 1,
+      "cached_replay_identical": true,
+      "remote_execution_id": "777f91f8-7e81-4e56-8730-fc665b5e082e",
+      "automatic_reexecution": false
+    }
+  },
+  "status": "passed",
+  "limits": [
+    "Controlled remote fixture is not a real Agent",
+    "Real bridge protocol probes are reliability checks, not business scores or human acceptance"
+  ]
+}

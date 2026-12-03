@@ -1,5 +1,7 @@
 # PM 剩余项开发与验收台账
 
+最终代码 `2d74c27` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47056822327) 全部通过：271 项 Python、23 项浏览器及 PostgreSQL/Redis 检查。同一固定源码的 [独立 Docker 全链路复测](acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json) 通过，两个真实桥接均使用 qwen3.8-max；重复投递、Worker 中断、依赖恢复、状态重置及取消确认按报告范围验证。验收容器已移除，证据卷保留；这些结果不替代人工业务验收。
+
 依据 2026-12-03 PM 评审继续开发；本表分别记录代码、自动实验与人工业务验收，不能将它们合并成一个“完成率”。
 
 | ID | 开发及已取得证据 | 尚需验收 |
