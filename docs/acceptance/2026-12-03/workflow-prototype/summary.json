@@ -10,8 +10,16 @@
   "source_fixture_sha256": "9ec92a22016a9f839609cf462d55ac1588d688535233e2dcc5c3e09954c48340",
   "verification_source": "Pre-commit frontend worktree smoke; does not relabel historical SDK runs",
   "artifact_sha256": {
-    "comparison.png": "670d891b76612d1c1beee70aa180b84e39fdac8de3aabec55a98eb2a618076c3",
-    "review.png": "2f15b61556a9a322fa1c19cb9b3ddc282918d900f4344dbc3dfdabb26964c695",
+    "comparison.png": "53dc780cf258672b45d7175d7e6ec80b84cab484a0076822e19793e2c36175f1",
+    "review.png": "4e8ef2abe32a129df6b55df7e961b0318b00c070be7fc148b19ed0796477236e",
     "smoke.json": "ad2ace4d3e33be94279d4345f00fc81ac1c36e0ca9d56e77df85740eda445aed"
-  }
+  },
+  "ci": {
+    "source_commit": "38d4c3e0a42cd812c2bdb9c7e3006c130303a28a",
+    "url": "https://github.com/mml665/AgentEval/actions/runs/47070646551",
+    "python_passed": 280,
+    "browser_passed": 28,
+    "postgres_redis": "passed"
+  },
+  "incremental_check": "Candidate-review return context and missing-opinion gate: build and all 3 journey browser tests passed after full CI baseline."
 }

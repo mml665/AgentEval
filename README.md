@@ -2,7 +2,7 @@
 
 面向大语言模型与智能体研发团队的统一 AI 智能评测平台。
 
-**产品流程原型：** 从“已接入 Agent”进入“Career 失败修复闭环（原型）”，可体验真实历史失败 → 证据 → 原型复核 → 问题 → 回归草稿 → 已有候选结果 → 并排对比。状态保存在本机浏览器，不提交正式标签、用例或新运行。[原型与后续正式接线规格](docs/PRODUCT_WORKFLOW_PROTOTYPE_2026-12-03.md)
+**产品流程原型：** 从“已接入 Agent”进入“Career 失败修复闭环（原型）”，可体验真实历史失败 → 证据 → 原型复核 → 问题 → 回归草稿 → 已有候选结果 → 并排对比。状态保存在本机浏览器，不提交正式标签、用例或新运行。[原型与后续正式接线规格](docs/PRODUCT_WORKFLOW_PROTOTYPE_2026-12-03.md) · [原型基线 CI：280 项 Python／28 项浏览器及 PostgreSQL/Redis 通过](https://github.com/mml665/AgentEval/actions/runs/47070646551)
 
 **直接从页面使用真实接入：** 首页／主导航新增“已接入 Agent”，可找到 Career、GPT Researcher、Browser Use 的中文用途、已有结果、数据来源和执行证据，再确认模型、调用预算及写入影响后复测。每页明确日常／验收环境，管理员可配置切换入口，数据库保持隔离。[本轮产品交付与独立用户验收清单](docs/PRODUCT_DISCOVERY_DELIVERY_2026-12-03.md)
 

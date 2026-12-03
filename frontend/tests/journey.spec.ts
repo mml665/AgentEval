@@ -31,10 +31,6 @@ test('real historical Career failure traverses the prototype without creating ru
   await page.getByRole('button', { name: '提交本条原型复核' }).click();
   await expect(page.getByText('已提交，原始意见保留')).toBeVisible();
   await page.getByRole('checkbox', { name: '盲评布局：隐藏自动分数和版本身份' }).uncheck();
-  await page.getByRole('button', { name: '下一条执行' }).click();
-  await page.getByLabel('复核结论', { exact: true }).selectOption('passed');
-  await page.getByLabel('证据理由（至少 8 个字）').fill('修复候选返回指定相关文档，满足当前检索开发条件。');
-  await page.getByRole('button', { name: '提交本条原型复核' }).click();
   await page.getByRole('button', { name: '继续关联问题' }).click();
   await page.getByLabel('负责人（原型说明）').fill('原型体验角色');
   await page.getByRole('button', { name: '创建并关联原型问题' }).click();
@@ -58,6 +54,15 @@ test('real historical Career failure traverses the prototype without creating ru
   await page.getByRole('button', { name: '进入同一用例并排比较' }).click();
   await expect(page.locator('.journey-comparison')).toContainText('空集合');
   await expect(page.locator('.journey-comparison')).toContainText('fastapi-features.md');
+  await expect(page.getByRole('button', { name: '更新问题验证状态' })).toBeDisabled();
+  await page.getByRole('button', { name: '核对候选并补充原型复核' }).click();
+  await expect(page.getByLabel('执行条目', { exact: true })).toHaveValue('1');
+  await page.getByLabel('复核结论', { exact: true }).selectOption('passed');
+  await page.getByLabel('证据理由（至少 8 个字）').fill('修复候选返回指定相关文档，满足当前检索开发条件。');
+  await page.getByRole('button', { name: '提交本条原型复核' }).click();
+  await page.getByRole('button', { name: '返回并排比较', exact: true }).click();
+  await expect(page.getByLabel('实验名称', { exact: true })).toHaveValue('Career 检索大小写修复对比');
+
   await page.getByRole('button', { name: '记录已核对比较' }).click();
   await page.getByRole('button', { name: '更新问题验证状态' }).click();
   await page.getByRole('checkbox', { name: '我确认该验证仅覆盖本条用例与发生记录，不代表全部问题或正式业务已经解决。' }).check();
