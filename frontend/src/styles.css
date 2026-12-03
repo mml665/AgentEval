@@ -108,3 +108,11 @@ summary { cursor: pointer; line-height: 1.7; }
 .scope-panel details { margin-top: 12px; }
 
 .environment-banner{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid var(--mint);border-left:5px solid var(--mint);padding:14px 18px;margin-bottom:24px;border-radius:9px;background:var(--panel)}.environment-banner>strong{font-size:16px}.environment-banner>span{color:var(--muted)}.start-choices{padding:20px;margin-bottom:24px}.start-choices article{border:1px solid var(--line);border-radius:9px;padding:18px}.story-case{padding:20px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.story-case h4{color:var(--mint);margin-bottom:8px}.readable-output{white-space:pre-wrap;line-height:1.8;max-height:320px;overflow:auto}.run-story .protocol-list dd{min-width:0;overflow-wrap:anywhere}.technical-records>summary{padding:20px;cursor:pointer;font-weight:600}fieldset{border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}
+
+/* Keep directory actions inside each card at narrow widths and browser zoom. */
+.connected-agent-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.connected-agent-grid>.resource-card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.connected-agent-grid .card-title{flex-wrap:wrap;gap:8px}
+.agent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:16px}
+.agent-actions>.button{min-width:0;max-width:100%;min-height:42px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.agent-actions>:last-child{grid-column:1/-1}

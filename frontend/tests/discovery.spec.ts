@@ -23,6 +23,26 @@ test('home discovers three Agents, explains sources and evidence, and requires i
     await expect(page.getByRole('complementary',{name:'当前环境'})).toContainText('验收环境');
     await page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'已接入 Agent',exact:true}).click();
     for(const name of ['Career','GPT Researcher','Browser Use'])await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+    // Directory actions must stay inside their own card and receive the click,
+    // including narrow desktop columns, mobile layouts and both color themes.
+    for(const theme of ['light','dark']){
+      await page.setViewportSize({width:1440,height:1000});
+      await page.getByLabel('主题',{exact:true}).selectOption(theme);
+      for(const width of [1585,1280,1024,768,390]){
+        await page.setViewportSize({width,height:1000});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+        for(const button of await page.locator('.agent-actions > *').all()){
+          await button.scrollIntoViewIfNeeded();
+          const hit=await button.evaluate(el=>{
+            const b=el.getBoundingClientRect(),c=el.closest('article')!.getBoundingClientRect();
+            return {inside:b.left>=c.left&&b.right<=c.right+1&&b.top>=c.top&&b.bottom<=c.bottom+1,
+              clickable:el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2))};
+          });
+          expect(hit,`${theme} at ${width}px`).toEqual({inside:true,clickable:true});
+        }
+      }
+    }
+    await page.setViewportSize({width:1280,height:1000});
     const career=page.locator('article.resource-card').filter({has:page.getByRole('heading',{name:'Career',exact:true})});
     await expect(career).toContainText('岗位匹配与履历事实检查');await career.getByRole('link',{name:'查看结果',exact:true}).click();
     await expect(page.getByRole('heading',{name:'先看任务与业务结果'})).toBeVisible();
