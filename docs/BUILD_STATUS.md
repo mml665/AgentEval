@@ -1,6 +1,6 @@
 # AgentEval 构建状态
 
-**最新阅读体验增量：** 评分摘要与回答预览分开、安全 Markdown、单一详情纵向滚动及快捷跳转、紧凑标签和已知资源中文展示名已经交付开发。构建、33 项页面全量及后续 5 项专项通过。[截图与验证边界](RESULT_READING_IMPROVEMENTS_2026-12-03.md)；最终远端结果随后登记。
+**最新阅读体验增量：** 评分摘要与回答预览分开、安全 Markdown、单一详情纵向滚动及快捷跳转、紧凑标签和已知资源中文展示名已经交付开发。构建、33 项页面全量及后续 5 项专项通过。[截图与验证边界](RESULT_READING_IMPROVEMENTS_2026-12-03.md)；最终交付 `91fce41` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47120991779) 全部通过：288 项 Python、33 项浏览器及 PostgreSQL/Redis 检查。
 
 上一轮功能交付代码 **`a05ed63`** 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：**288 项 Python、30 项浏览器及 PostgreSQL/Redis**。真实 Career 组件新复测和归档恢复单独留证；文档随后提交，不能计作另一次真实运行。
 

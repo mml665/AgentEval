@@ -17,5 +17,13 @@
     "5 focused tests passed after refinement",
     "npm audit: 0 vulnerabilities at install"
   ],
-  "business_acceptance": "not_assessed"
+  "business_acceptance": "not_assessed",
+  "delivery_code_commit": "91fce41",
+  "ci": {
+    "url": "https://github.com/mml665/AgentEval/actions/runs/47120991779",
+    "conclusion": "success",
+    "python_tests": 288,
+    "browser_tests": 33,
+    "postgres_redis": "passed"
+  }
 }
