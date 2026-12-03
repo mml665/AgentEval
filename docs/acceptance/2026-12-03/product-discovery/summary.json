@@ -14,8 +14,20 @@
     "career-retest.json.gz": "f9f07c6e6d3b67b91a4a5480366e23675caf7ca68c646614386233cfa02a5760",
     "career-story.json": "5115fae8a843b979cbdc72df026b5ac2fba12f912c3f3b786d43eb462fe2fa46",
     "daily.png": "b6064e0a087f8643de2d260f506bf435b00af48c243815124d853505d415d105",
+    "fixed-code-retest-preview.png": "f1b6609282be30fdd9999a608ff839f0792215118d1ed2ee8fe8596b197ddb00",
+    "fixed-code-ui.json": "53fe834e2f54f8ace6fd76c0875a337864ff146842fa56a6ddcc5cd3d591add8",
     "report.json": "e20633a9672c7b13da197a6442bfb8838d4a6754d78126375cacee85a937e457",
     "result-evidence.png": "a65768f4e2ede093cfb723b70016eb55ff6d5c4f587a9a3d495f848be66ca1a1",
     "retest-confirmation.png": "77ffc869143f091a2b4123c6731ac79fb7f729ce4c0f07e6a300bb2c966866bf"
-  }
+  },
+  "readonly_verification_code": "18eab7038576f33528dbb14b4ee5804da66726a5",
+  "readonly_verification_scope": "Existing real results, sources, trace and model/budget preview; no additional paid retest.",
+  "ci": {
+    "code_commit": "18eab7038576f33528dbb14b4ee5804da66726a5",
+    "url": "https://github.com/mml665/AgentEval/actions/runs/47064025629",
+    "python_passed": 279,
+    "browser_passed": 25,
+    "postgres_redis": "passed"
+  },
+  "later_status_label_patch": "insufficient displayed as 证据不足; build and both discovery browser tests passed; no scoring change"
 }

@@ -8,7 +8,7 @@
 
 **本轮真实诊断：** Qwen 主批次 19 条，Career 5/5、研究型 7/8、浏览器型 5/6；另有独立状态故障与联网搜索未知对照。保留全部失败，开发数据未经过独立人工冻结，不作为正式业务成功率。日常页面 [8010](http://127.0.0.1:8010/)；隔离验收工作台 [8011](http://127.0.0.1:8011/) 使用同一本机访问令牌，诊断数据库与日常部署分离。[证据与复现](docs/PM_COMPLETION_2026-12-03.md)
 
-**最终自动验收：** 代码 `2d74c27` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47056822327) 通过 271 项 Python、23 项浏览器及 PostgreSQL/Redis 检查。同一固定源码的独立 Docker 全链路及两个 Qwen 真实桥接恢复实验通过。[原始报告](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json)
+**本轮自动验收：** 产品闭环代码 `18eab70` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 通过 279 项 Python、25 项浏览器及 PostgreSQL/Redis 检查；后续状态文案修复的两项页面专项再次通过。独立 Docker 故障恢复的已执行基线仍为 `2d74c27`，不冒充本轮页面改动的再次部署实验。[全栈原始报告](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json)
 
 **新增外部真实接入：** GPT Researcher 固定资料研究、Browser Use 真实 Chromium 操作及独立 SQLite 状态核验已运行，共用评测核心且项目隔离。事实/引用评分仍属未校准开发诊断，完整轨迹及正式业务验收仍待补齐。[历史接入结果](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
 

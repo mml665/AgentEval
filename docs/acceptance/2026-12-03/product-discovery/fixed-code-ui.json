@@ -1,0 +1,15 @@
+{
+  "scope": "Automated product flow on existing real SDK data; not an independent user usability study",
+  "agent_names": [
+    "Career",
+    "GPT Researcher",
+    "Browser Use"
+  ],
+  "existing_run_url": "http://127.0.0.1:8011/#/runs/8e8a6064-b5db-4243-9c77-430bdbc10391?project_id=6c02a621-20cf-4b19-b299-6484dd09bc65&agent_id=4e22cc8e-e088-457b-adab-869a4c42d1ae&candidate_version_id=4cfe6b86-270e-474c-ab8e-b1750c67254e&baseline_version_id=&benchmark_version_id=0a460e29-47fd-41fe-a684-572f132c4d03&candidate_run_id=8e8a6064-b5db-4243-9c77-430bdbc10391&baseline_run_id=&candidate_batch_id=a2b68e82-f2c7-4ae0-a04a-071df897bfe2&baseline_batch_id=&scope=1&grading_batch_id=a2b68e82-f2c7-4ae0-a04a-071df897bfe2",
+  "cost_and_impact_previewed": true,
+  "status": "passed",
+  "readonly": true,
+  "code_commit": "18eab7038576f33528dbb14b4ee5804da66726a5",
+  "retest_submitted": false,
+  "browser_errors": []
+}

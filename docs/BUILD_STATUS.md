@@ -1,5 +1,7 @@
 # AgentEval 构建状态
 
+核心交付代码 `18eab70` 的 [远端 CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 全部通过：279 项 Python、25 项浏览器及 PostgreSQL/Redis 集成检查。随后仅将 insufficient 状态文案改为“证据不足”，构建及两项发现／管理员配置页面专项再次通过。
+
 **版本** 0.15.0 / 已验证的平台功能可用于开发诊断，真实业务验收未通过
 
 **日期** 2026-12-03
