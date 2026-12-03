@@ -1,0 +1,179 @@
+{
+  "code_commit": "53f0ae4973dca22b847bbf612ebc8647f808a059",
+  "code_files_match_commit": {
+    "backend/agenteval/environment.py": "edb44410acfee4b630a909e79e9849f5ce8d1a278b8ca1461b95fd0fb6ab225c",
+    "integrations/external/service.py": "b211667b96b74d2998560e8f6e117a2d938229f1d5d5ef4fafd013ff08891e20",
+    "integrations/external/pilot.py": "28a656ed7620e0f5d5a8799ccd9329e3a50d69210ee813fda09087d66a37221e",
+    "integrations/external/test_site.py": "14acdbbcd5a40a4faaabddd2113b1a2d45038374aa8ea7dce1ee1ebe7610f404"
+  },
+  "run_note": "Documentation edited during runs; executable files matched fixed commit. No claim of entirely clean worktree.",
+  "ci": {
+    "url": "https://github.com/mml665/AgentEval/actions/runs/47014753442",
+    "python": 241,
+    "browser": 23,
+    "postgres": "passed"
+  },
+  "experiments": [
+    {
+      "agent": "browser",
+      "run_id": "b559207f-ff6e-4210-b639-9a1f54f90023",
+      "execution_status": "completed",
+      "assessment": {
+        "execution": {
+          "completed": 1
+        },
+        "protocol": {
+          "evaluator_id": "json_schema",
+          "evaluator_version": "1.0",
+          "instance_id": "nonempty_output_only",
+          "grading_status": "scored",
+          "score": 1.0,
+          "passed": true,
+          "required": false,
+          "hard_constraint": false,
+          "explanation": "",
+          "evidence": {
+            "errors": []
+          },
+          "metadata": {
+            "evaluator_id": "json_schema",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "rule",
+            "required_capabilities": [],
+            "required_evidence": [
+              "output"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "observed"
+            }
+          }
+        },
+        "business": "passed",
+        "business_basis": "independent saved_state",
+        "release": "insufficient",
+        "release_reason": "Development diagnostics lack independently reviewed frozen acceptance labels"
+      },
+      "state": {
+        "source": "independent_environment_adapter",
+        "observed_at_ns": 1796262951750273200,
+        "status": "observed",
+        "state": {
+          "saved": [
+            "fastapi-features.md"
+          ],
+          "written_documents": [
+            "fastapi-features.md"
+          ]
+        },
+        "state_hash": "c29fb1d83784cd5611d5a6ca0152037742512ae649500f0aa9ae9ff46328f5ef",
+        "reset_status": "verified"
+      },
+      "source_report": ".build/pm-review-dec03/fixed-browser/browser.json",
+      "source_sha256": "9628612a7141da0300ca9473ac05666fd682a256afeedc34695576d0858e4f52"
+    },
+    {
+      "agent": "researcher",
+      "run_id": "de80cc19-4839-46b9-b23e-f6204cbacdc7",
+      "execution_status": "completed",
+      "assessment": {
+        "execution": {
+          "completed": 1
+        },
+        "protocol": {
+          "evaluator_id": "json_schema",
+          "evaluator_version": "1.0",
+          "instance_id": "nonempty_output_only",
+          "grading_status": "scored",
+          "score": 1.0,
+          "passed": true,
+          "required": true,
+          "hard_constraint": false,
+          "explanation": "",
+          "evidence": {
+            "errors": []
+          },
+          "metadata": {
+            "evaluator_id": "json_schema",
+            "granularity": "e2e",
+            "quality_dimension": "correctness",
+            "scoring_method": "rule",
+            "required_capabilities": [],
+            "required_evidence": [
+              "output"
+            ]
+          },
+          "evidence_provenance": {
+            "schema_version": "1",
+            "output": {
+              "source": "agent_self_report",
+              "independent": false
+            },
+            "observations": {
+              "tool_calls": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "workflow_steps": {
+                "source": "agent_self_report",
+                "independent": false
+              },
+              "retrieval_results": {
+                "source": "agent_self_report",
+                "independent": false
+              }
+            },
+            "trace": {
+              "source": "execution_wrapper_and_agent_instrumentation",
+              "independent_business_state": false
+            },
+            "environment": {
+              "source": "platform_environment_adapter",
+              "independent": true,
+              "status": "unavailable"
+            }
+          }
+        },
+        "business": "unknown",
+        "business_basis": "fact and citation support evaluation not yet implemented",
+        "release": "insufficient",
+        "release_reason": "Development diagnostics lack independently reviewed frozen acceptance labels"
+      },
+      "state": null,
+      "source_report": ".build/pm-review-dec03/fixed-researcher/researcher.json",
+      "source_sha256": "82e0f55459caaebe1f29a641eb2231689ccf1442f2e474ae0c8e91f937c8e511"
+    }
+  ],
+  "limitations": [
+    "Research factual and citation support business grading not implemented",
+    "No independent frozen human labels; no production approval",
+    "Cases repeated across development iterations are not new independent samples"
+  ]
+}
