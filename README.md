@@ -1,42 +1,48 @@
 # AgentEval · AI Evaluation Platform
 
-**12 月 4 日自动检查：** 收尾代码 `49928cc` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47244508943) 通过 293 项 Python、33 项页面及 PostgreSQL/Redis。正式业务验收状态单独记录。
+面向 Agent 开发团队的自动化质量评测与回归决策平台，帮助团队判断新版本哪里改进、哪里退化、证据是否充分，以及是否具备发布条件。
 
-**12 月 4 日收尾：** 中文评分摘要保留原文，业务标题与模型/版本分层；代理模拟发现并修复重复复测对比错配、旧请求回退及问题状态衔接。真实组件闭环已复测；独立真人与正式业务验收仍未完成。[分层验收与已知限制](docs/PRODUCT_CLOSEOUT_2026-12-04.md)。
+主流程：**找到 Agent → 评测 → 核对证据 → 确认问题 → 修复复测 → 对比结果**。
 
-面向大语言模型与智能体研发团队的统一 AI 智能评测平台。
+**当前版本：0.15.0 · 文档更新：2026-12-04。** 已有平台功能用于开发诊断；正式业务验收尚未通过。LLM Evaluation / Agent Evaluation 双空间为后续规划，当前暂停扩展，不代表已经交付。[升级 PRD](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)
 
-**本轮结果阅读优化：** 摘要优先展示评分结论，无理由时明确标为回答预览；回答支持安全 Markdown 与原文切换；详情保留一个纵向滚动容器并提供判断/修复快捷按钮。开发标签并排，已有接入的项目与版本增加中文展示名称。[前后截图、验证及解释边界](docs/RESULT_READING_IMPROVEMENTS_2026-12-03.md)
+## 当前交付与验收状态
 
-**最新自动验证：** 阅读体验交付代码 `91fce41` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47120991779) 全部通过：288 项 Python、33 项页面及 PostgreSQL/Redis 检查。
+| 层次 | 当前结论 | 证据 |
+|---|---|---|
+| 页面与流程 | 摘要筛选、安全 Markdown、单一详情滚动、中文评分摘要与原文、业务标题分层已实现；普通复核、固定回归版本、真实复测与对比写入数据库 | [结果阅读整改](docs/RESULT_READING_IMPROVEMENTS_2026-12-03.md) · [流程交付](docs/P1_PRODUCT_EXPERIENCE_REVIEW_2026-12-03.md) |
+| 自动检查 | 代码 `49928cc` 通过 **293 项 Python、33 项页面及 PostgreSQL/Redis 检查** | [对应 CI](https://github.com/mml665/AgentEval/actions/runs/47244508943) |
+| 真实组件闭环 | Career 历史检索失败完成新运行复测与对比；修复了重复复测复用旧报告、旧请求回退及问题状态衔接 | [真实复测证据](docs/acceptance/2026-12-04/closeout/real-closeout.json) |
+| 裁判语言抽查 | qwen3.8-max 实际返回具体中文理由，保存原文、摘要、模型和 `judge-1.1-zh`；旧批次保留原协议 | [真实裁判抽查](docs/acceptance/2026-12-04/closeout/judge-language-check.json) |
+| 使用走查 | 完成代理模拟；不计作未参与开发的真人独立验收，首页未继续改版 | [操作路径、截图及卡点](docs/PRODUCT_CLOSEOUT_2026-12-04.md) |
+| 正式业务验收 | **未完成**独立真人走查、完整业务 Agent 新运行证据抽查、人工一致性校准和冻结业务 Benchmark | [统一验收状态](docs/CURRENT_ACCEPTANCE_STATUS.md) |
 
-**本轮产品体验整改：** 结果页默认用例摘要和失败筛选，实际任务与技术参数分层，Agent/Judge 调用分组，独立终态区分缺失与不适用。从用例详情可完成“复核 → 问题 → 发布回归用例 → 真实复测 → 并排对比 → 更新问题”，进度保存在评测数据库；原本机原型仍明确标记并收进高级设置。[逐项截图、操作路径及验收边界](docs/P1_PRODUCT_EXPERIENCE_REVIEW_2026-12-03.md)
+页面完成、测试通过、真实组件诊断与正式业务验收分别记录，不能合并为“全部完成”。
 
-**上轮自动验证：** 交付代码 `a05ed63` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47115638464) 全部通过：288 项 Python、30 项浏览器及 PostgreSQL/Redis 检查；真实修复记录另通过独立签名归档恢复。
+## 从页面开始
 
-**真实失败复测演示：** 验收环境 → 已接入 Agent → Career · 检索回归（开发演示）→ 查看历史失败。新增真实运行 `5e863878` 已召回目标资料，并完成来源可追溯的修复记录；自动化演示意见不等于独立人工标签，发布判断仍保留证据不足。[运行与版本证据](docs/acceptance/2026-12-03/p1-experience-review/repair-summary.json)
+已启动本机服务时，打开 [日常工作台](http://127.0.0.1:8010/)；管理员配置环境切换入口后，可进入隔离的[验收工作台](http://127.0.0.1:8011/)。这些地址仅适用于运行服务的本机，不是公开在线演示。两个环境数据隔离，切换后需单独登录。
 
-**旧原型入口：** 高级设置 → Career 失败修复闭环（原型）仍只保存本机演练数据。[原型说明](docs/PRODUCT_WORKFLOW_PROTOTYPE_2026-12-03.md)
+1. 首页选择“评测已接入 Agent”，找到 Career、GPT Researcher、Browser Use 的用途、最近结果和数据来源。
+2. 点击“查看结果”，先看用例摘要，按未通过、证据不足或执行异常筛选，再打开判断清单和执行证据。
+3. 点击“开始评测”，核对测试范围、模型、调用预算、未知费用与写入影响后提交。
+4. 从失败用例的“修复与复测”继续复核、关联问题、保存并发布回归用例、发起新运行，再比较和更新问题。
 
-**直接从页面使用真实接入：** 首页／主导航新增“已接入 Agent”，可找到 Career、GPT Researcher、Browser Use 的中文用途、已有结果、数据来源和执行证据，再确认模型、调用预算及写入影响后复测。每页明确日常／验收环境，管理员可配置切换入口，数据库保持隔离。[本轮产品交付与独立用户验收清单](docs/PRODUCT_DISCOVERY_DELIVERY_2026-12-03.md)
+真实历史闭环入口：**验收环境 → 已接入 Agent → Career · 检索回归（开发演示）→ 查看历史失败**。它是同一 Career 实现的组件任务，不是第四个外部 Agent。新复测 `ad0074f3` 与报告 `2bfbd89c` 绑定，原失败与旧报告保留。代理提交的确认不作为独立人工标签。
 
-目录卡片已修复窄屏按钮溢出与相邻卡片点击遮挡：查看／检查并排，复测独占一行；浅深主题和 5 种屏幕宽度的边界与点击检查通过。
+“开始评测”另提供离线样例和接入自己的 Agent。高级设置中的 Career 流程原型仍只在本机保存演练数据，不能代替正式记录或真实新运行。[首次安装见下文](#第一次使用)
 
-**当前验收结论（2026-12-03）：** 后续 Agent 与 Judge 已按用户要求切换为 qwen3.8-max。业务评分、观测、取消去重、工作台与独立 Compose 故障恢复已完成开发及所列自动实验；三项目正式业务验收仍待人工校准和冻结集。[统一当前状态](docs/CURRENT_ACCEPTANCE_STATUS.md) · [PM 开发与验收台账](docs/PM_COMPLETION_2026-12-03.md)
+## 真实接入与适用边界
 
-**本轮真实诊断：** Qwen 主批次 19 条，Career 5/5、研究型 7/8、浏览器型 5/6；另有独立状态故障与联网搜索未知对照。保留全部失败，开发数据未经过独立人工冻结，不作为正式业务成功率。日常页面 [8010](http://127.0.0.1:8010/)；隔离验收工作台 [8011](http://127.0.0.1:8011/) 使用同一本机访问令牌，诊断数据库与日常部署分离。[证据与复现](docs/PM_COMPLETION_2026-12-03.md)
+- **Career：** 已运行模型自主工具调用、公开资料向量/BM25 融合与重排及独立检索组件；广泛岗位/履历业务效果仍需冻结集验收。
+- **GPT Researcher：** 已运行资料研究、事实/引用与联网诊断；无资料或缺少独立依据时保持未知。
+- **Browser Use：** 已运行真实 Chromium 操作、独立状态保存和写入检查；不能把 Agent 自述当作业务状态证据。
 
-**历史验收基线：** 产品闭环代码 `18eab70` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47064025629) 通过 279 项 Python、25 项浏览器及 PostgreSQL/Redis 检查；后续状态文案修复的两项页面专项再次通过。独立 Docker 故障恢复的已执行基线仍为 `2d74c27`，不冒充本轮页面改动的再次部署实验。[全栈原始报告](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json)
+后续 Agent 与 Judge 配置使用 qwen3.8-max。12 月 3 日 Qwen 主批次共 19 条开发任务，Career 5/5、研究型 7/8、浏览器型 5/6；保留全部失败。这些数据没有经过独立人工冻结，不是正式业务成功率。[实验台账与复现](docs/PM_COMPLETION_2026-12-03.md) · [历史接入报告](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
 
-**新增外部真实接入：** GPT Researcher 固定资料研究、Browser Use 真实 Chromium 操作及独立 SQLite 状态核验已运行，共用评测核心且项目隔离。事实/引用评分仍属未校准开发诊断，完整轨迹及正式业务验收仍待补齐。[历史接入结果](docs/EXTERNAL_AGENT_INTEGRATION_2026-12-02.md)
+已知限制：结构化组件比较仍有较长文档 JSON；历史记录缺少实际参数或文字理由时不猜测补齐；中文理由仍可能受提供商响应影响；不同裁判协议应作为比较条件差异。独立 Compose 故障恢复证据对应历史固定代码 `2d74c27`，不能算成本轮再次部署验证。[全栈历史证据](docs/acceptance/2026-12-03/pm-final-verification/stack-2d74c27.json) · [收尾与未完成事项](docs/PRODUCT_CLOSEOUT_2026-12-04.md)
 
-产品升级采用 LLM Evaluation 与 Agent Evaluation 双评测空间，共享项目权限、数据版本、执行调度、评分和证据报告。双空间首期规划为 0.16.0，当前 0.15.0 已交付能力见下表。[产品需求](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格与开发验收](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)
-
-按 12 月 3 日 PM 评审，双空间规划暂缓实施，先补齐三个已有接入的业务评分和验收证据。
-
-**当前版本 0.15.0 · 最后更新 2026-12-03。** 帮助团队回答新版本是否更好、哪里退化、证据是什么、是否具备发布条件。主线为“接入 → 评测 → 诊断 → 修复 → 回归 → 发布建议”。
-
-**本轮优先真实接入验收，暂停无关扩展。** Career 独立 HTTP 服务已跑通真实模型自主工具调用、公开文档的向量/BM25 融合与重排，以及独立混合检索组件。旧环境密钥覆盖问题已修复；三项模型预检及 76 片段真实索引成功。七类受控缺陷已有成对开发实验，三个项目的人工冻结集和正式业务验收仍未完成，诊断通过不代表业务可发布。[任务要求](docs/REAL_AGENT_ACCEPTANCE_SPEC_2026-12-02.md) · [当前结果](docs/PM_COMPLETION_2026-12-03.md) · [复现](integrations/career/README.md)
+## 已有能力
 
 | 能力 | 当前状态与边界 |
 |---|---|
@@ -50,7 +56,7 @@
 | 版本发布决策 | 当前评测范围满足门禁 / 阻断 / 证据不足，按 Agent、Benchmark、用例内容及显式适用版本匹配开放阻断项，冻结快照，另列当前有效性与重评提示，支持 JSON/HTML 报告 |
 | CI 发布门禁 | GitHub Actions 或 CLI 提交固定版本评测，复用请求并输出三态门禁及 JSON 工件 |
 | 通知与趋势 | 项目内评分批次与缺陷事件可追溯到源记录。按固定评测范围查看每日判定和业务标签覆盖 |
-| Agent 接入 | HTTP、可信 Python、实际 LangGraph；真实业务双项目验收待提供资源，本地集成样例不替代该验收 |
+| Agent 接入 | HTTP、可信 Python、实际 LangGraph；Career、GPT Researcher、Browser Use 已有真实开发诊断，独立业务验收仍未完成 |
 | 团队身份 | 个人会话、部署管理员/项目评测/只读角色，服务端项目隔离，成员分配与实际操作者审计；旧共享 Token 显式兼容 |
 | HTTP 鉴权 | 服务端版本化环境秘密引用、Bearer/Header API Key、HEAD 与显式测试分开、凭据失效及协议错误反馈 |
 | 展示与原文保护 | 业务 API/导出共用版本化字段路径及内容规则；原文单独个人授权、填写理由并审计，历史证据及评分不改写 |
@@ -60,7 +66,7 @@
 | 证据与恢复 | 平台来源标记、状态哈希校验、租约保护、崩溃前快照保留；未确认重置不放行门禁 |
 | 工具故障注入 | 受控 Python/LangGraph 工具支持 Mock、异常和超时；并发/递归调用序号按入口分配 |
 | 回归与统计 | Trial/Attempt 覆盖率分别报告；严格比较校验环境配置，支持样本量受限的 P95/工具错误率门禁 |
-| Judge | 结构化调用、次数和金额预算、用量估算与预留、标签校准。Qwen 受控样例三次重复稳定性已有报告，独立人工一致性仍待复核标签 |
+| Judge | 结构化调用、中文摘要与原文、冻结提示版本、次数和金额预算、用量估算与预留、标签校准。Qwen 受控样例三次重复稳定性已有报告，独立人工一致性仍待复核标签 |
 | 部署 | 0.12 在独立 Compose 栈验证五服务启动、队列/Worker 故障、全库及环境卷恢复、同结构版本回滚；生产容量与恢复目标待实际验收 |
 
 主题可在登录页和侧栏切换，支持深色、浅色和跟随系统。
@@ -90,7 +96,7 @@
 
 ## 第一次使用
 
-团队部署可下载 [0.15 固定镜像发布包](https://github.com/mml665/AgentEval/actions/runs/46275428585/artifacts/15315634409)。包内提供 install、check、start、stop、init-admin、upgrade、backup、restore 命令，默认个人账户。完整步骤见 [团队安装与操作手册](docs/TEAM_DEPLOYMENT.md)。
+团队部署可下载历史 [0.15 固定镜像发布包](https://github.com/mml665/AgentEval/actions/runs/46275428585/artifacts/15315634409)。包内提供 install、check、start、stop、init-admin、upgrade、backup、restore 命令，默认个人账户。该固定包不是当前源码最新收尾提交的重新构建。完整步骤见 [团队安装与操作手册](docs/TEAM_DEPLOYMENT.md)。
 
 Windows 源码体验可运行 `scripts/install-local.ps1` 安装依赖与构建前端，再运行 `scripts/start-local.ps1 -TeamLocal -InitializeAdmin`。以后启动去掉 InitializeAdmin。
 
