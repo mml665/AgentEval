@@ -1,5 +1,7 @@
 # AgentEval · AI Evaluation Platform
 
+**12 月 4 日自动检查：** 收尾代码 `49928cc` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47244508943) 通过 293 项 Python、33 项页面及 PostgreSQL/Redis。正式业务验收状态单独记录。
+
 **12 月 4 日收尾：** 中文评分摘要保留原文，业务标题与模型/版本分层；代理模拟发现并修复重复复测对比错配、旧请求回退及问题状态衔接。真实组件闭环已复测；独立真人与正式业务验收仍未完成。[分层验收与已知限制](docs/PRODUCT_CLOSEOUT_2026-12-04.md)。
 
 面向大语言模型与智能体研发团队的统一 AI 智能评测平台。
