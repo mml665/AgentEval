@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import time
 import threading
 
@@ -56,6 +57,8 @@ stop_heartbeat = threading.Event()
 
 @worker_ready.connect
 def start_worker_health(**kwargs):
+    logger = logging.getLogger("agenteval.worker")
+
     def heartbeat():
         engine, sessions = make_database(settings.database_url)
         state = LoopHealth("worker")
@@ -66,13 +69,17 @@ def start_worker_health(**kwargs):
                     persist(sessions, state)
                 except Exception as exc:
                     state.fail(exc)
+                    # Losing a heartbeat write is otherwise invisible: the panel only
+                    # shows "stale" after 15s, so the operator cannot tell a crashed
+                    # worker from a database hiccup. Keep the reason in logs.
+                    logger.warning("Worker heartbeat could not be persisted", exc_info=True)
                 stop_heartbeat.wait(2)
         finally:
             state.state = "stopped"
             try:
                 persist(sessions, state)
             except Exception:
-                pass
+                logger.warning("Final worker heartbeat could not be persisted", exc_info=True)
             engine.dispose()
     threading.Thread(target=heartbeat, daemon=True).start()
 

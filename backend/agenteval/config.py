@@ -74,4 +74,10 @@ class Settings:
     http_allowlist: tuple[str, ...] = field(default_factory=lambda: tuple(
         x.strip().lower() for x in os.getenv(
             "AGENTEVAL_HTTP_ALLOWLIST", "127.0.0.1:9001,localhost:9001").split(",") if x.strip()))
+    # When false (default), an allowlisted hostname is additionally rejected if it
+    # resolves to a private, link-local or reserved address. This blocks DNS
+    # rebinding and cloud-metadata (169.254.169.254) abuse. Loopback stays allowed
+    # so local Agents keep working. Set to 1 only for trusted intranet deployments.
+    allow_private_endpoints: bool = field(
+        default_factory=lambda: os.getenv("AGENTEVAL_ALLOW_PRIVATE_ENDPOINTS", "0") == "1")
 

@@ -481,12 +481,16 @@ def create_app(settings=None):
     # Hash routes stay in the browser, so API 404s never fall back to index.html.
     # Public static files contain no credentials or business data.
     frontend = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-    if (frontend / "index.html").is_file():
-        app.mount("/assets", StaticFiles(directory=frontend / "assets"), name="assets")
+    index_file, assets_dir = frontend / "index.html", frontend / "assets"
+    # Mount the SPA only when both the entry document and its asset bundle exist.
+    # A partially built or pruned dist/ must never make importing this module fail:
+    # tests, `agenteval check` and headless deployments import it without a frontend.
+    if index_file.is_file() and assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
 
         @app.get("/", include_in_schema=False)
         def web_index():
-            return FileResponse(frontend / "index.html")
+            return FileResponse(index_file)
 
     return app
 

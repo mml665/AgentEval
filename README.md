@@ -4,7 +4,7 @@
 
 主流程：**找到 Agent → 评测 → 核对证据 → 确认问题 → 修复复测 → 对比结果**。
 
-**当前版本：0.15.0 · 文档更新：2026-12-04。** 已有平台功能用于开发诊断；正式业务验收尚未通过。LLM Evaluation / Agent Evaluation 双空间为后续规划，当前暂停扩展，不代表已经交付。[升级 PRD](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)
+**当前版本：0.15.1 · 文档更新：2026-12-04。** 已有平台功能用于开发诊断；正式业务验收尚未通过。LLM Evaluation / Agent Evaluation 双空间为后续规划，当前暂停扩展，不代表已经交付。[升级 PRD](docs/AI_EVALUATION_PLATFORM_PRD_V2.0.md) · [功能规格](docs/AI_EVALUATION_PLATFORM_FUNCTIONAL_SPEC_V1.0.md)
 
 ## 当前交付与验收状态
 

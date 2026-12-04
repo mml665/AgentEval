@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from sqlalchemy import JSON, DateTime, ForeignKey, String, UniqueConstraint, create_engine, event
+from sqlalchemy import JSON, DateTime, ForeignKey, Index, String, UniqueConstraint, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -85,6 +85,9 @@ class ProfileVersion(Entity):
 
 class Run(Entity):
     __tablename__ = "evaluation_runs"
+    # Run lists filter by status within a project and order by recency; without this
+    # composite index those queries degrade to a full scan as history grows.
+    __table_args__ = (Index("ix_evaluation_runs_status_created_at", "status", "created_at"),)
     project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
     agent_version_id: Mapped[str] = mapped_column(ForeignKey("agent_versions.id"))
     benchmark_version_id: Mapped[str] = mapped_column(ForeignKey("benchmark_versions.id"))
@@ -361,6 +364,8 @@ class LoginThrottle(Entity):
 
 class SecurityAudit(Entity):
     __tablename__ = "security_audits"
+    # Audit pages sort by created_at desc; index it so paging stays cheap as the log grows.
+    __table_args__ = (Index("ix_security_audits_created_at", "created_at"),)
     actor: Mapped[dict] = mapped_column(JSON)
     action: Mapped[str]
     project_ids: Mapped[list] = mapped_column(JSON)

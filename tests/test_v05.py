@@ -200,6 +200,52 @@ def test_judge_calibration_counts_errors_reviews_missing_and_variance():
     assert value["repeat_stability"][1]["complete"] is False
 
 
+def test_calibration_binary_metrics_treat_failed_as_positive():
+    labels = [{"case_key": k, "label": v, "rationale": "x"} for k, v in
+              (("a", "failed"), ("b", "failed"), ("c", "passed"), ("d", "passed"))]
+    rows = [{"case_key": "a", "grading_status": "scored", "passed": False, "score": 0},
+            {"case_key": "b", "grading_status": "scored", "passed": True, "score": 1},
+            {"case_key": "c", "grading_status": "scored", "passed": False, "score": 0},
+            {"case_key": "d", "grading_status": "scored", "passed": True, "score": 1}]
+    value = analyze(labels, rows)
+    binary = value["binary"]
+    assert (binary["true_positive"], binary["false_negative"], binary["false_positive"], binary["true_negative"]) == (1, 1, 1, 1)
+    assert binary["accuracy"] == .5 and binary["precision"] == .5 and binary["recall"] == .5 and binary["f1"] == .5
+    assert binary["cohen_kappa"] == 0 and value["unknown_rate"] == 0
+
+
+def test_calibration_unknown_samples_stay_in_denominator():
+    labels = [{"case_key": k, "label": v, "rationale": "x"} for k, v in
+              (("a", "failed"), ("b", "passed"), ("c", "passed"))]
+    # case b is pending review and case c has no prediction at all: both stay unknown.
+    rows = [{"case_key": "a", "grading_status": "scored", "passed": False, "score": 0},
+            {"case_key": "b", "grading_status": "pending_review", "passed": None, "score": None}]
+    value = analyze(labels, rows)
+    binary = value["binary"]
+    assert binary["decided"] == 1 and binary["true_positive"] == 1
+    assert binary["precision"] == 1 and binary["recall"] == 1 and binary["f1"] == 1
+    assert value["planned_ratings"] == 3 and abs(value["unknown_rate"] - 2 / 3) < 1e-9
+
+
+def test_calibration_perfect_balanced_agreement_reaches_unit_kappa():
+    labels = [{"case_key": "a", "label": "failed", "rationale": "x"},
+              {"case_key": "b", "label": "passed", "rationale": "x"}]
+    rows = [{"case_key": "a", "grading_status": "scored", "passed": False, "score": 0},
+            {"case_key": "b", "grading_status": "scored", "passed": True, "score": 1}]
+    value = analyze(labels, rows)
+    assert value["binary"]["cohen_kappa"] == 1 and value["binary"]["f1"] == 1
+    assert value["binary"]["accuracy"] == 1 and value["unknown_rate"] == 0
+
+
+def test_calibration_single_class_kappa_is_undefined_not_faked():
+    labels = [{"case_key": k, "label": "passed", "rationale": "x"} for k in ("a", "b")]
+    rows = [{"case_key": k, "grading_status": "scored", "passed": True, "score": 1} for k in ("a", "b")]
+    value = analyze(labels, rows)
+    # Every sample is the same class, so kappa and precision are mathematically undefined.
+    assert value["binary"]["accuracy"] == 1
+    assert value["binary"]["cohen_kappa"] is None and value["binary"]["precision"] is None
+
+
 @pytest.mark.parametrize("component_id", ["sqlite.fts5", "tfidf.cosine"])
 def test_independent_rag_algorithms_share_runner_and_labeled_metrics(client, setup_run, component_id):
     s = setup_run

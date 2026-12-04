@@ -55,12 +55,47 @@ def analyze(labels, predictions, *, planned_repetitions=1):
             "score_stddev": statistics.pstdev(scores) if len(scores) >= 2 else None,
             "score_range": max(scores) - min(scores) if len(scores) >= 2 else None})
     total = sum(confusion.values())
+    binary = binary_scores(confusion)
     return {"labels_hash": digest(labels), "planned_ratings": total, "agreement_rate": agreement / total if total else None,
         "rating_coverage": graded / total if total else 0, "judge_error_rate": errors / total if total else None,
         "review_rate": reviews / total if total else None,
         "confusion_matrix": [{"human": a, "judge": b, "count": n} for (a, b), n in sorted(confusion.items()) if n],
         "repeat_stability": stability,
+        "binary": binary,
+        "unknown_rate": binary["unknown_rate"],
         "scope": "Agreement with supplied labels; not proof of unbiased or injection-proof judging"}
+
+
+def binary_scores(confusion):
+    """Pass/fail agreement with ``failed`` treated as the positive class.
+
+    Only human/judge pairs that are both a definite passed or failed decision count
+    toward accuracy, precision, recall, F1 and Cohen's kappa. Pending reviews,
+    evaluator errors and missing predictions stay in the denominator as unknown, so
+    a weak judge is never made to look good by dropping hard samples. Undefined
+    ratios are reported as None instead of a misleading zero.
+    """
+    tp, fn = confusion[("failed", "failed")], confusion[("failed", "passed")]
+    fp, tn = confusion[("passed", "failed")], confusion[("passed", "passed")]
+    decided, total = tp + fn + fp + tn, sum(confusion.values())
+
+    def ratio(numerator, denominator):
+        return numerator / denominator if denominator else None
+
+    precision, recall = ratio(tp, tp + fp), ratio(tp, tp + fn)
+    combined = None if precision is None or recall is None else precision + recall
+    f1 = 2 * precision * recall / combined if combined else None
+    observed = ratio(tp + tn, decided)
+    # Cohen's kappa uses both raters' marginal totals over the same 2x2 grid.
+    human_positive, judge_positive = tp + fn, tp + fp
+    expected = None if not decided else ((human_positive * judge_positive)
+        + ((decided - human_positive) * (decided - judge_positive))) / (decided * decided)
+    kappa = None if expected is None or expected >= 1 else (observed - expected) / (1 - expected)
+    return {"positive_class": "failed", "true_positive": tp, "false_positive": fp,
+        "false_negative": fn, "true_negative": tn, "decided": decided,
+        "accuracy": observed, "precision": precision, "recall": recall, "f1": f1,
+        "cohen_kappa": kappa, "unknown_rate": 1 - decided / total if total else 0}
+
 
 
 def graded_outcomes(outcomes):

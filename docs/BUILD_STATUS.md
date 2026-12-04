@@ -1,5 +1,7 @@
 # AgentEval 构建状态
 
+**V0.15.1 硬化交付（2026-12-04）：** 后端导入对前端产物残缺降级、worker 心跳失败补日志、Judge 校准新增 Accuracy/Precision/Recall/F1/Cohen's Kappa（未知样本保留分母）、HTTP 出站地址 DNS/IP 内网校验（防 DNS rebinding 与云元数据，`AGENTEVAL_ALLOW_PRIVATE_ENDPOINTS` 显式放开）、审计与运行列表索引（迁移 0013）、可复现离线压测脚本（1/5/10/20/50 并发实测 0 错误）及双人独立盲化标注工具链。版本升至 0.15.1。校准专项 5 项、适配器专项 10 项通过；全量回归见下文。两人独立真人标注、24h 稳定性与正式业务验收**仍未完成**，不得宣称通过。[逐项证据](V0.15.1_HARDENING_DELIVERY.md)
+
 **12 月 4 日自动检查：** 收尾代码 `49928cc` 的 [CI](https://github.com/mml665/AgentEval/actions/runs/47244508943) 通过 293 项 Python、33 项页面及 PostgreSQL/Redis。正式业务验收状态单独记录。
 
 **12 月 4 日收尾：** 中文评分摘要保留原文，业务标题与模型/版本分层；代理模拟发现并修复重复复测对比错配、旧请求回退及问题状态衔接。真实组件闭环已复测；独立真人与正式业务验收仍未完成。[分层验收与已知限制](PRODUCT_CLOSEOUT_2026-12-04.md)。

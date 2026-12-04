@@ -1,6 +1,8 @@
 import asyncio
+import ipaddress
 import json
 import os
+import socket
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -68,6 +70,34 @@ def validate_url(url, settings):
     address = f"{parsed.hostname.lower()}:{parsed.port or (443 if parsed.scheme == 'https' else 80)}"
     if address not in settings.http_allowlist:
         raise ValueError("Endpoint is not in AGENTEVAL_HTTP_ALLOWLIST")
+    if not getattr(settings, "allow_private_endpoints", False):
+        reject_internal_address(parsed.hostname)
+
+
+def reject_internal_address(hostname):
+    """Reject allowlisted hostnames that resolve to internal or unsafe addresses.
+
+    The allowlist match above already restricts which hosts may be called, but a
+    public hostname can be re-pointed at an internal address (DNS rebinding) or a
+    cloud metadata endpoint (169.254.169.254). Loopback stays allowed because local
+    Agents are a supported deployment. A host that cannot be resolved at all is NOT
+    blocked here: offline environments legitimately register non-resolvable test
+    names, and the connection attempt will fail on its own. Set
+    AGENTEVAL_ALLOW_PRIVATE_ENDPOINTS=1 to opt out for trusted intranet deployments.
+    """
+    try:
+        infos = socket.getaddrinfo(hostname, None)
+    except socket.gaierror:
+        return
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        except ValueError:
+            continue
+        if ip.is_loopback:
+            continue
+        if ip.is_private or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified:
+            raise ValueError(f"Endpoint resolves to a disallowed internal address: {ip}")
 
 
 async def bounded_read(stream):
