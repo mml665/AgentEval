@@ -25,7 +25,7 @@ export function businessLabel(value:string){
   return value;
 }
 
-export interface BusinessCheck {instance_id:string;passed:boolean|null;status:string;explanation:string;required:boolean}
+export interface BusinessCheck {instance_id:string;passed:boolean|null;status:string;explanation:string;summary_zh?:string|null;required:boolean}
 export const ruleNames:Record<string,string>={business_answer:'业务回答核验',research_facts:'关键事实',citation_support:'引用支持',saved_state:'独立保存与写入',recall:'相关资料召回',answer:'回答正确性'};
 export function plainPreview(text:string){
   return text.replace(/```[\s\S]*?(?:```|$)/g,' ［代码片段］ ').replace(/<[^>]*>/g,' ')
@@ -40,6 +40,7 @@ const reasons:Record<string,string>={
   'Judge subject or reference is absent':'缺少待评审内容或参考依据。',
 };
 export function checkSummary(check:BusinessCheck){
+  if(check.summary_zh?.trim())return plainPreview(check.summary_zh);
   const raw=check.explanation.trim();
   if(reasons[raw])return reasons[raw];
   if((raw.match(/[\u3400-\u9fff]/g)||[]).length>raw.length*.15)return plainPreview(raw);
@@ -56,7 +57,7 @@ export function checkSummary(check:BusinessCheck){
 export function finding(checks:BusinessCheck[],preview:string){
   const failed=checks.filter(c=>c.passed===false),unknown=checks.filter(c=>c.passed==null);
   const priority=failed.length?failed:unknown.length?unknown:checks;
-  const reason=priority.find(c=>c.explanation.trim());
+  const reason=priority.find(c=>c.summary_zh?.trim()||c.explanation.trim());
   if(!reason)return {label:'回答预览',text:plainPreview(preview).slice(0,140)||'尚无回答；当前评分项未提供可用文字理由。'};
   const counts=failed.length||unknown.length?`未通过 ${failed.length} 项，证据不足 ${unknown.length} 项。`:'已完成的评分项均通过。';
   return {label:'评分结论',text:(counts+checkSummary(reason)).slice(0,180)};

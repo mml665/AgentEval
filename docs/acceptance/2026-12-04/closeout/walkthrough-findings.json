@@ -1,0 +1,22 @@
+{
+  "kind": "agent_simulated_first_use",
+  "not_independent_human": true,
+  "start": "daily homepage",
+  "steps": [
+    "Find connected Agents through homepage CTA",
+    "Choose visible historical Career retrieval failure",
+    "Sign in again after environment switch",
+    "Inspect fixed task, scoring rule and execution/retrieval spans",
+    "Confirm scope and zero Judge calls before submitting read-only retest",
+    "Open comparison and inspect candidate run"
+  ],
+  "new_run": "b0381f33-e20f-446c-8ec4-49253697a0e7",
+  "comparison_candidate_seen": "5e863878-16ed-413f-8c89-c05d119b51ef",
+  "blocking_issue": "Repeated retest reused the previous fixed comparison instead of this new run",
+  "other_friction": [
+    "Different environments require a second login as disclosed",
+    "Restored progress shows an older run as a created new run",
+    "Structured component output contains a long document body in comparison"
+  ],
+  "homepage_redesign_performed": false
+}

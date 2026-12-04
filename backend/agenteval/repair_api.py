@@ -6,7 +6,7 @@ from sqlalchemy import select
 
 from agenteval.contracts import BenchmarkVersionCreate, RunCreate, digest
 from agenteval.db import (Agent, AgentVersion, Benchmark, BenchmarkVersion, Comparison, EvaluationResult, Execution,
-    GradingBatch, HumanReview, IssueEvent, IssueScope, ProfileVersion, Project, QualityIssue, RegressionDraft, Run, TestCase, Trial, TrialAssessment)
+    GradingBatch, HumanReview, IssueEvent, IssueScope, ProfileVersion, Project, QualityIssue, RegressionDraft, RequestDedup, Run, TestCase, Trial, TrialAssessment)
 from agenteval.repair_contracts import ReviewSave, ConfirmIssue, SaveRegressionDraft, DraftRevision, DraftRetest, DraftCompare, VerifyRepair
 from agenteval.security import lock_security
 
@@ -50,6 +50,11 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
     def event(draft,action,principal,**detail):
         draft.events=[*(draft.events or []),{'action':action,'at':datetime.now(timezone.utc).isoformat(),'actor':principal.actor(),**detail}]
 
+    def comparison_matches(comparison,draft,batch_id=None):
+        report=comparison.report if comparison else {}
+        return (report.get('baseline_batch_id')==draft.batch_id and report.get('candidate',{}).get('run_id')==draft.retest_run_id
+                and (batch_id is None or report.get('candidate_batch_id')==batch_id))
+
     @router.get('/repair/executions/{execution_id}')
     def context(execution_id: str, grading_batch_id: str, request: Request, session=Depends(database)):
         execution,trial,run,batch,case=source(session,execution_id,grading_batch_id)
@@ -59,7 +64,7 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
         issue=session.scalar(select(QualityIssue).where(QualityIssue.execution_id==execution_id,QualityIssue.batch_id==batch.id))
         av=get(session,AgentVersion,run.agent_version_id)
         options=list(session.scalars(select(AgentVersion).where(AgentVersion.agent_id==av.agent_id).order_by(AgentVersion.created_at.desc()).limit(100)))
-        candidates=[]
+        candidates=[];latest=None
         if draft and draft.retest_run_id:
             latest=session.scalar(select(GradingBatch).where(GradingBatch.run_id==draft.retest_run_id).order_by(GradingBatch.revision.desc()).limit(1))
             from agenteval.quality import case_identity
@@ -70,13 +75,15 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
                     target=get(session,Execution,assessment.selected_execution_id)
                     candidates.append({'execution_id':target.id,'batch_id':latest.id,'verdict':assessment.verdict,
                         'output':(target.response or {}).get('output'),'effective_review':effective_review(reviews(session,target.id,latest.id))})
+        comparison=get(session,Comparison,draft.comparison_id) if draft and draft.comparison_id else None
+        if comparison and not comparison_matches(comparison,draft,latest.id if latest else None):comparison=None
         return {'source':{'project_id':run.project_id,'run_id':run.id,'grading_batch_id':batch.id,'execution_id':execution_id,
                     'agent_id':av.agent_id,'agent_version_id':av.id,'case_key':case.case_key,'case_id':case.id,'profile_version_id':run.profile_version_id},
             'case_definition':case.definition,'output_reference':{'output':(execution.response or {}).get('output')},
             'reviews':[serialize(r) for r in rows if r.status=='submitted' or r.actor_key==key],
             'effective_review':effective_review(rows),'draft':serialize(draft) if draft else None,'issue':serialize(issue) if issue else None,
             'versions':[{'id':v.id,'version':v.version,'effects':v.effects} for v in options],
-            'candidates':candidates,'comparison':serialize(get(session,Comparison,draft.comparison_id)) if draft and draft.comparison_id else None,
+            'candidates':candidates,'comparison':serialize(comparison) if comparison else None,
             'identity_scope':'个人复核记录' if principal.kind=='user' else '共享／自动化开发确认，不是独立人工标签',
             'formal_acceptance':'not_assessed','write_scope':'评测数据库持久化；不修改原始评分、执行输出或原始意见。'}
 
@@ -227,7 +234,18 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
 
     @router.post('/repair/drafts/{draft_id}/retest',status_code=202)
     def retest(draft_id: str, body: DraftRetest, request: Request, tasks: BackgroundTasks, session=Depends(database)):
-        draft=owned(session,draft_id,request.state.principal);value=preview(session,draft,body.agent_version_id)
+        draft=owned(session,draft_id,request.state.principal);lock_project(session,draft.project_id)
+        draft=owned(session,draft_id,request.state.principal)
+        origin=get(session,Run,get(session,GradingBatch,draft.batch_id).run_id)
+        request_body=RunCreate(agent_version_id=body.agent_version_id,benchmark_version_id=draft.published_version_id,profile_version_id=origin.profile_version_id)
+        previous=session.scalar(select(RequestDedup).where(RequestDedup.project_id==draft.project_id,RequestDedup.key_hash==digest('repair:'+body.request_key)))
+        if previous:
+            if previous.request_hash!=digest(request_body.model_dump()):raise HTTPException(409,detail={'code':'IDEMPOTENCY_CONFLICT'})
+            run=get(session,Run,previous.run_id)
+            batch=session.scalar(select(GradingBatch).where(GradingBatch.run_id==run.id).order_by(GradingBatch.revision).limit(1))
+            receipt={**serialize(run),'grading_batch_id':batch.id if batch else None}
+            session.commit();return receipt
+        value=preview(session,draft,body.agent_version_id)
         if draft.issue_id and get(session,QualityIssue,draft.issue_id).status not in ('ready_for_retest','resolved'):
             raise HTTPException(409,detail={'code':'ISSUE_NOT_READY_OR_STALE','message':'请先记录修复说明并将问题置为待复测。'})
         if not body.acknowledged or value['preview_hash']!=body.preview_hash:raise HTTPException(409,detail={'code':'PREVIEW_CHANGED'})
@@ -243,8 +261,14 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
             session.info.pop('defer_run_commit',None)
             session.info.pop('product_context',None)
         if draft.retest_run_id!=result['id']:
-            draft.retest_run_id=result['id'];draft.revision+=1;event(draft,'real_retest_submitted',request.state.principal,run_id=result['id'])
+            previous_run_id,previous_comparison_id=draft.retest_run_id,draft.comparison_id
+            draft.retest_run_id=result['id'];draft.comparison_id=None;draft.revision+=1
+            event(draft,'real_retest_submitted',request.state.principal,run_id=result['id'],previous_run_id=previous_run_id,previous_comparison_id=previous_comparison_id)
             if draft.issue_id:
+                issue=get(session,QualityIssue,draft.issue_id)
+                if issue.status=='resolved':
+                    issue.status='ready_for_retest';issue.revision+=1
+                    session.add(IssueEvent(issue_id=issue.id,action='retest_started',actor=request.state.principal.actor(),detail={'run_id':result['id'],'previous_retest_batch_id':issue.retest_batch_id}))
                 from agenteval.quality import case_identity
                 scope=session.scalar(select(IssueScope).where(IssueScope.issue_id==draft.issue_id))
                 case=get(session,TestCase,get(session,Trial,get(session,Execution,draft.execution_id).trial_id).case_id)
@@ -257,11 +281,15 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
     @router.post('/repair/drafts/{draft_id}/compare')
     def compare_results(draft_id: str, body: DraftCompare, request: Request, session=Depends(database)):
         draft=owned(session,draft_id,request.state.principal)
-        if draft.comparison_id:return {**serialize(get(session,Comparison,draft.comparison_id)),'draft':serialize(draft)}
-        if draft.revision!=body.expected_revision or not draft.retest_run_id:raise HTTPException(409,detail={'code':'RETEST_REQUIRED'})
+        lock_project(session,draft.project_id);draft=owned(session,draft_id,request.state.principal)
+        if not draft.retest_run_id:raise HTTPException(409,detail={'code':'RETEST_REQUIRED'})
         before=get(session,GradingBatch,draft.batch_id)
         after=session.scalar(select(GradingBatch).where(GradingBatch.run_id==draft.retest_run_id).order_by(GradingBatch.revision.desc()).limit(1))
         if not after or after.status!='completed':raise HTTPException(409,detail={'code':'RESULTS_NOT_FROZEN'})
+        previous=get(session,Comparison,draft.comparison_id) if draft.comparison_id else None
+        if comparison_matches(previous,draft,after.id):
+            response={**serialize(previous),'draft':serialize(draft)};session.commit();return response
+        if draft.revision!=body.expected_revision:raise HTTPException(409,detail={'code':'DRAFT_REVISION_CONFLICT'})
         from agenteval.service import compare
         report=compare(session,before,after,'exploratory')
         if not report['differences']:report=compare(session,before,after,'strict')
@@ -304,6 +332,8 @@ def install(router, settings, sessions, database, get, serialize, create_run, ru
         execution,trial,origin,source_batch,case=source(session,draft.execution_id,draft.batch_id)
         run=get(session,Run,draft.retest_run_id)
         batch=session.scalar(select(GradingBatch).where(GradingBatch.run_id==run.id).order_by(GradingBatch.revision.desc()).limit(1))
+        if not batch or not comparison_matches(get(session,Comparison,draft.comparison_id),draft,batch.id):
+            raise HTTPException(409,detail={'code':'COMPARISON_STALE','message':'固定对比未绑定当前复测和评分批次，请重新生成。'})
         matching=[c.id for c in session.scalars(select(TestCase).where(TestCase.benchmark_version_id==run.benchmark_version_id)) if case_identity(c.definition)==case_identity(case.definition)]
         if not matching:raise HTTPException(422,detail={'code':'RETEST_CASE_MISMATCH'})
         assessments=list(session.scalars(select(TrialAssessment).join(Trial).where(TrialAssessment.batch_id==batch.id,Trial.case_id.in_(matching))))

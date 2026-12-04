@@ -144,12 +144,13 @@ def validate_case(spec: EvaluatorSpec, case: dict):
 
 
 def result(spec, status, score=None, evidence=None, explanation=""):
+    from agenteval.score_explanations import chinese_summary
     return {
         "evaluator_id": spec.id, "evaluator_version": spec.version,
         "instance_id": spec.instance_id, "grading_status": status,
         "score": score, "passed": score >= spec.threshold if status == "scored" else None,
         "required": spec.required, "hard_constraint": spec.hard_constraint,
-        "explanation": explanation, "evidence": evidence or {},
+        "explanation": explanation, "summary_zh": chinese_summary(spec,status,score,evidence or {},explanation), "evidence": evidence or {},
         "metadata": metadata(spec),
     }
 

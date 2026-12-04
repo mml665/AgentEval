@@ -14,6 +14,7 @@ const messages: Record<string, string> = {
   PREVIEW_CHANGED: '范围或预算发生变化，请重新预检并确认。',
   CANDIDATE_REVIEW_REQUIRED: '候选仍有未提交、未知或争议的复核，不能关闭问题。',
   SOURCE_REVIEW_UNRESOLVED: '原始复核存在未知或争议，请先核对意见。',
+  COMPARISON_STALE: '对比未绑定当前复测或最新评分批次，请重新生成。',
   COMPARISON_REQUIRED: '请完成本次复测和固定对比，并刷新后再验证。',
   RETEST_REQUIRED: '请先完成真实复测，刷新后生成对比。',
   ASSERTION_MAPPING_REQUIRED: '预期尚不能映射到原评分规则，请补齐断言。',

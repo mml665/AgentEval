@@ -267,6 +267,7 @@ def install(router, settings, database, get, serialize, create_run):
             for key in ('user_input', 'task', 'query', 'question'):
                 if safe_case['input'].get(key) == MARKER:
                     response = {**response, 'runtime': {**response.get('runtime', {}), 'actual_task': MARKER}}
+            display_scores = [(s, r if isinstance(r,dict) else {'explanation':MARKER,'summary_zh':MARKER}) for s in scores for r in [redact(s.result,path=('result',))]]
             output = response.get('output', {})
             observed = response.get('observations', {})
             rendered = task_view(safe_case, response)
@@ -277,7 +278,7 @@ def install(router, settings, database, get, serialize, create_run):
                 'verdict': assessment.verdict if assessment else 'unknown',
                 'execution_id': execution.id if execution else None, 'execution_status': execution.status if execution else 'pending',
                 'error': execution.error if execution else None,
-                'checks': [{'instance_id': s.instance_id, 'passed': s.result.get('passed'), 'status': s.result.get('grading_status'), 'explanation': s.result.get('explanation', ''), 'required': specs.get(s.instance_id, {}).get('required', True)} for s in scores],
+                'checks': [{'instance_id': s.instance_id, 'passed': r.get('passed'), 'status': r.get('grading_status'), 'explanation': r.get('explanation', ''), 'summary_zh': r.get('summary_zh'), 'required': specs.get(s.instance_id, {}).get('required', True)} for s,r in display_scores],
                 'observations': {k: len(v) for k, v in observed.items() if isinstance(v, list)},
                 'state_evidence': state_view(execution.environment_evidence if execution else None, batch.grading_manifest if batch else run.manifest.get('profile', {})),
                 'independent_state': bool(execution and execution.environment_evidence)})

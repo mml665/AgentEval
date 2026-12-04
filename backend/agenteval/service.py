@@ -23,8 +23,9 @@ def snapshot(session, run, settings=None):
     benchmark = session.get(BenchmarkVersion, run.benchmark_version_id)
     profile = session.get(ProfileVersion, run.profile_version_id)
     from agenteval.discovery import provenance
+    from agenteval.judge import PROMPT_VERSION
     judge = {"endpoint": settings.judge_endpoint, "model": settings.judge_model,
-             "prompt_version": "judge-1.0", "max_calls": settings.judge_max_calls}
+             "prompt_version": PROMPT_VERSION, "max_calls": settings.judge_max_calls}
     if settings.judge_enable_thinking is not None:
         judge["enable_thinking"] = settings.judge_enable_thinking
     if any(spec["id"] == "llm_judge" for spec in profile.definition["evaluators"]) and (pricing := policy(settings)):

@@ -1,0 +1,19 @@
+{
+  "kind": "real_component_engineering_verification",
+  "not_independent_human": true,
+  "new_run": "ad0074f3-6ceb-4491-a548-054f9c647570",
+  "same_key_same_run": "Checked on submission before polling",
+  "comparison_id": "2bfbd89c-2afb-44b2-aae0-a0c0857a7682",
+  "candidate_run": "ad0074f3-6ceb-4491-a548-054f9c647570",
+  "issue_status": "resolved",
+  "formal_acceptance": "not_assessed",
+  "actual_task": {
+    "text": "dependency injection",
+    "source": "fixed_case_input",
+    "missing_parameters": false,
+    "note": "固定测试输入。"
+  },
+  "new_chinese_summary": "前 1 位返回 1 项，命中 1/1 个相关文档；召回率评分 1，达到阈值 1。",
+  "model_scope": "Deterministic BM25 component; no model call. Full LLM task/model completeness not verified.",
+  "old_report_retained": true
+}

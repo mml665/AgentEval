@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from agenteval.api import create_app
 from agenteval.config import Settings
 from agenteval.db import Base
+from agenteval.judge import PROMPT_VERSION
 
 TOKEN = "test-token-for-local-tests-only"
 
@@ -70,6 +71,8 @@ def judge_server():
                 decision["score"] = 9
             if state["mode"] == "review":
                 decision["needs_review"] = True
+            if state['mode']=='chinese':
+                decision['explanation']='订单状态与固定参考中的 shipped 一致，满足状态一致条件。'
             content = json.dumps(decision)
             message = {"content": content}
             if state["mode"] == "refusal":
@@ -108,11 +111,35 @@ def test_structured_judge_and_failures_are_distinct_from_agent_failure(client, s
     assert all(r["result"]["grading_status"] == grading_status for r in results)
     calls = client.get(f"/api/v1/evaluations/{run['id']}/judge-calls").json()["items"]
     assert len(calls) == (4 if mode == "unavailable" else 2)
-    assert all(c["input_hash"] and c["prompt_version"] == "judge-1.0" for c in calls)
+    assert all(c["input_hash"] and c["prompt_version"] == PROMPT_VERSION for c in calls)
     request = judge_server["requests"][0]
     assert request["response_format"]["type"] == "json_schema"
     assert "untrusted" in request["messages"][0]["content"]
     assert "tools" not in request
+
+
+def test_new_judge_prefers_specific_chinese_reason_and_keeps_verbatim_original(client,setup_run,judge_server):
+    judge_server['mode']='chinese';s=setup_run
+    profile=s['post']('profile-versions',{'project_id':s['project']['id'],'name':'中文理由','version':'1','evaluators':[{'instance_id':'judge','id':'llm_judge','config':{'rubric':'Check order status against reference'}}]})
+    run=s['post']('evaluations',{**s['body'],'profile_version_id':profile['id']})
+    assert run['manifest']['judge']['prompt_version']==PROMPT_VERSION
+    assert 'Simplified Chinese' in judge_server['requests'][0]['messages'][0]['content']
+    values=client.get(f"/api/v1/evaluations/{run['id']}/results").json()['items']
+    assert all(v['result']['explanation']==v['result']['summary_zh']=='订单状态与固定参考中的 shipped 一致，满足状态一致条件。' for v in values)
+
+
+def test_legacy_frozen_judge_keeps_its_original_prompt(client,setup_run,judge_server,monkeypatch):
+    import agenteval.api as api
+    original=api.snapshot
+    def legacy(*args,**kwargs):
+        value=original(*args,**kwargs);value['judge']['prompt_version']='judge-1.0';return value
+    monkeypatch.setattr(api,'snapshot',legacy)
+    s=setup_run
+    profile=s['post']('profile-versions',{'project_id':s['project']['id'],'name':'旧协议恢复','version':'1','evaluators':[{'instance_id':'judge','id':'llm_judge','config':{'rubric':'Check fixed reference'}}]})
+    run=s['post']('evaluations',{**s['body'],'profile_version_id':profile['id']})
+    assert 'Simplified Chinese' not in judge_server['requests'][0]['messages'][0]['content']
+    calls=client.get(f"/api/v1/evaluations/{run['id']}/judge-calls").json()['items']
+    assert all(c['prompt_version']=='judge-1.0' for c in calls)
 
 
 def test_missing_judge_config_is_rejected_before_dispatch(client, setup_run):

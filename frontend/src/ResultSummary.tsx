@@ -10,7 +10,7 @@ export interface ResultRow {
   case_key: string; business_name: string; actual_task: { text: string; source: string; note: string; missing_parameters: boolean };
   actual_preview: string; task: unknown; actual: unknown; source_case_id: string; verdict: string;
   execution_id: string | null; execution_status: string; error: unknown;
-  checks: { instance_id: string; passed: boolean | null; status: string; explanation: string; required: boolean }[];
+  checks: { instance_id: string; passed: boolean | null; status: string; explanation: string; summary_zh?: string|null; required: boolean }[];
   state_evidence: { status: string; reason: string };
 }
 interface Story {

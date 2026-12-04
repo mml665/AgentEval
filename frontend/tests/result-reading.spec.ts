@@ -44,7 +44,7 @@ test('summary distinguishes grading conclusions from plain answer previews and k
  const badges=await page.locator('.summary-badges .tag').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));expect(badges[0]).toBe(badges[1]);
  expect((await page.locator('.case-summary-table').boundingBox())!.y).toBeLessThan(650);
  await expect(page.getByLabel('当前项目',{exact:true}).locator('option:checked')).toHaveText('公开资料研究 · 开发诊断');
- await expect(page.getByRole('heading',{name:'GPT Researcher 资料研究 · 开发候选版本',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'GPT Researcher 资料研究',exact:true})).toBeVisible();await expect(page.locator('.page-heading')).toContainText('开发候选版本');
  f.setPassed(true);f.setReason('The answer is supported by the reference.');await page.getByRole('button',{name:'刷新任务',exact:true}).click();await expect(cell).toContainText('已完成的评分项均通过');await expect(cell).not.toContainText('诊断报告');
  f.setReason('');await page.getByRole('button',{name:'刷新任务',exact:true}).click();await expect(cell).toContainText('回答预览');await expect(cell).not.toContainText('##');await expect(cell).not.toContainText('|');
 });

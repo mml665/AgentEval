@@ -53,6 +53,15 @@ def test_persisted_failure_review_case_version_real_retest_compare_and_resolve(c
     verified=post(f"repair/drafts/{draft['id']}/verify",{'expected_revision':compared['draft']['revision'],'note':'自动开发测试已核对原始失败与本次真实复测的执行证据。'})
     assert verified['issue']['status']=='resolved'
     assert verified['formal_acceptance']=='not_assessed'
+    second=post(f"repair/drafts/{draft['id']}/retest",{**payload,'request_key':str(uuid4())})
+    assert second['id']!=result['id']
+    assert post(f"repair/drafts/{draft['id']}/retest",payload)['id']==result['id']
+    fresh=client.get(f'/api/v1/repair/executions/{e}',params={'grading_batch_id':batch}).json()
+    assert fresh['draft']['retest_run_id']==second['id'] and fresh['comparison'] is None
+    assert fresh['draft']['comparison_id'] is None
+    newer=post(f"repair/drafts/{draft['id']}/compare",{'expected_revision':fresh['draft']['revision'],'name':'第二次真实复测','change_note':'重复复测必须绑定新运行，不复用旧报告。'})
+    assert newer['id']!=compared['id'] and newer['report']['candidate']['run_id']==second['id']
+    assert client.get(f"/api/v1/regressions/{compared['id']}").status_code==200
     review(client,candidate['execution_id'],candidate['batch_id'],'unknown')
     context=client.get(f'/api/v1/repair/executions/{e}',params={'grading_batch_id':batch}).json()
     assert context['issue']['status']=='ready_for_retest'

@@ -1,0 +1,28 @@
+{
+  "kind": "real_judge_language_diagnostic_not_calibration",
+  "run_id": "41e5cf6a-ff28-4874-9995-bfd6298c40f5",
+  "manifest_hash": "4459257c21181badcdcf3512c6f520072056ff6cfd95d8a10c0f310a444f6c4f",
+  "agent_version_id": "c02289f8-cd2d-407e-8c1a-3c522f66b315",
+  "judge": {
+    "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "model": "qwen3.8-max",
+    "prompt_version": "judge-1.1-zh",
+    "max_calls": 32,
+    "enable_thinking": false
+  },
+  "checks": [
+    {
+      "explanation": "answer包含fastapi-features.md，reference中该文档相关度为1（大于零），满足命中条件。",
+      "summary_zh": "answer包含fastapi-features.md，reference中该文档相关度为1（大于零），满足命中条件。",
+      "status": "scored"
+    }
+  ],
+  "calls": [
+    {
+      "model": "qwen3.8-max",
+      "prompt_version": "judge-1.1-zh",
+      "status": "completed"
+    }
+  ],
+  "limitations": "Component input is fixed and complete. This does not prove full business-Agent substituted-task capture or human agreement."
+}

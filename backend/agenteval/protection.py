@@ -88,7 +88,7 @@ def redact(value, policy=None, path=(), depth=0):
     if hasattr(value, "isoformat"): return value.isoformat()
     if isinstance(value, dict):
         # JSON property names can themselves contain PII or reflected secrets.
-        return {text(str(k), policy): MARKER if str(k).lower() in FIELDS else redact(v, policy, path+(str(k),), depth+1) for k,v in value.items()}
+        return {text(str(k), policy): MARKER if str(k).lower() in FIELDS or (k == "summary_zh" and "explanation" in value and redact(value["explanation"], policy, path+("explanation",), depth+1) == MARKER) else redact(v, policy, path+(str(k),), depth+1) for k,v in value.items()}
     if isinstance(value, (list, tuple)): return [redact(v, policy, path+(str(i),), depth+1) for i,v in enumerate(value)]
     if isinstance(value, str):
         # OTel attributes often contain serialized JSON, rather than nested objects.
